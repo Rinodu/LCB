@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INFERNO — Limbus Company Story Archive</title>
+<meta name="description" content="Arsip cerita Limbus Company lengkap — Prolog, seluruh 11 Intervallo (I–VII), Canto I–X (termasuk Part III: Cogito & Epilog 10-5: The Smoke), tokoh, peta relasi interaktif, dan glosarium dalam Bahasa Indonesia.">
+<link rel="canonical" href="https://rinodu.github.io/LCB/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="INFERNO — Limbus Company Story Archive">
+<meta property="og:title" content="INFERNO — Limbus Company Story Archive">
+<meta property="og:description" content="Arsip naratif dan refleksi filosofis Limbus Company: Prolog, 11 Intervallo, hingga Canto X: The Gaze Bearing lengkap.">
+<meta property="og:url" content="https://rinodu.github.io/LCB/">
+<meta property="og:image" content="https://rinodu.github.io/LCB/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="INFERNO — Limbus Company Story Archive">
+<meta name="twitter:description" content="Arsip naratif dan refleksi filosofis Limbus Company: Prolog, 11 Intervallo, hingga Canto X lengkap.">
+<meta name="twitter:image" content="https://rinodu.github.io/LCB/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0b10' rx='16'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23c9a24b' stroke-width='5'/%3E%3Cline x1='50' y1='50' x2='50' y2='26' stroke='%23c9a24b' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='50' y1='50' x2='68' y2='58' stroke='%23c9a24b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   INFERNO — Limbus Company Story Archive
+   Design System & Motion Stylesheet (Waves 3–5 Overhaul)
+   Fonts: Cormorant Garamond (Display) + EB Garamond (Body)
+   ============================================================ */
+
+:root {
+  --ink: #08070b;
+  --ink-elevated: #110f16;
+  --ink-surface: rgba(19, 16, 25, 0.78);
+  --ink-surface-solid: #15121c;
+  --parchment: #efe7d6;
+  --parchment-soft: #cfc4ae;
+  --parchment-dim: #9b907b;
+  --line: rgba(201, 162, 75, 0.18);
+  --line-strong: rgba(201, 162, 75, 0.42);
+  --clock-gold: #c9a24b;
+  --clock-gold-bright: #e6c373;
+  --crimson: #9e2734;
+  --accent: #c9a24b;
+  --accent-rgb: 201, 162, 75;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+  --story-scale: 1.06;
+  --story-lh: 1.85;
+
+  --text-heading: clamp(1.45rem, 2.2vw, 1.95rem);
+  --text-body: 1.08rem;
+  --text-sm: 0.9rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--ink); color: var(--parchment); }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--parchment);
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -5%, rgba(var(--accent-rgb), 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 105%, rgba(158, 39, 52, 0.12), transparent 55%),
+    var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.6s var(--ease-out);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle archival grain & vignette */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 14vw 1.5vw rgba(0, 0, 0, 0.65);
+}
+
+/* Ambient Canvas & Particle Layers */
+#infernoCanvas, #burstCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#infernoCanvas { z-index: 0; opacity: 0.9; }
+#burstCanvas { z-index: 95; }
+
+/* Scroll Reading Progress Bar */
+#readProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--crimson), var(--accent), var(--clock-gold-bright));
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.7);
+  z-index: 120;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Splash Preloader */
+#splashScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: radial-gradient(circle at center, #14101c 0%, #07060a 72%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  cursor: pointer;
+}
+#splashScreen.hidden { display: none; }
+.splash-clock { width: 112px; height: 112px; }
+.splash-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--parchment);
+  padding-left: 0.24em;
+}
+.splash-sub {
+  font-size: var(--text-sm);
+  color: var(--parchment-dim);
+  letter-spacing: 0.08em;
+}
+
+/* Chapter Transition Curtain (GSAP + Anime.js) */
+#chapterTransition {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(20, 15, 24, 0.97), rgba(6, 5, 9, 0.99));
+  opacity: 0;
+  visibility: hidden;
+}
+#chapterTransition.active { visibility: visible; }
+.ct-ring {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1.2rem;
+}
+.ct-num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+.ct-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--parchment);
+  text-align: center;
+  padding: 0 1.5rem;
+}
+
+/* Sticky Masthead Navigation */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 3.5vw, 2.5rem);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out), backdrop-filter 0.35s var(--ease-out);
+}
+#navbar.scrolled {
+  background: rgba(10, 9, 14, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: none;
+  border: none;
+  color: var(--parchment);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-brand svg { width: 26px; height: 26px; flex-shrink: 0; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-link {
+  background: none;
+  border: none;
+  color: var(--parchment-soft);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--clock-gold-bright);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  color: var(--parchment-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  padding: 0.38rem 0.68rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.icon-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--parchment);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+.icon-btn.active {
+  border-color: var(--clock-gold);
+  color: var(--clock-gold-bright);
+  background: rgba(201, 162, 75, 0.16);
+}
+.kbd-hint {
+  font-size: 0.78rem;
+  color: var(--parchment-dim);
+  border: 1px solid var(--line);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* Main App Container */
+#appRoot {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+.page {
+  display: none;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5.5rem clamp(1rem, 4vw, 2.5rem) 5rem;
+}
+.page.active { display: block; }
+#page-index {
+  max-width: 1260px;
+  padding-top: 0;
+}
+
+/* Monumental Clockwork Hero Stage */
+.hero-stage {
+  position: relative;
+  min-height: min(78vh, 690px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6.2rem 1rem 3rem;
+}
+.hero-clock-wrap {
+  position: relative;
+  width: clamp(148px, 18vw, 200px);
+  height: clamp(148px, 18vw, 200px);
+  margin-bottom: 1.35rem;
+}
+.hero-clock-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 28px rgba(var(--accent-rgb), 0.32));
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 8.8vw, 7.6rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--parchment);
+  text-shadow: 0 12px 42px rgba(0, 0, 0, 0.7);
+  margin-bottom: 0.85rem;
+}
+.hero-sub {
+  max-width: 58ch;
+  color: var(--parchment-soft);
+  font-size: var(--text-body);
+  margin-bottom: 1.85rem;
+}
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #c9a24b, #9f792c);
+  color: #0b090e;
+  border: none;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+  padding: 0.7rem 1.45rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(201, 162, 75, 0.28);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(201, 162, 75, 0.42);
+}
+
+/* Continue Reading Banner */
+#continueBox {
+  display: none;
+  max-width: 820px;
+  margin: 0 auto 2.5rem;
+}
+#continueBox.show { display: block; }
+.continue-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.1rem 1.4rem;
+  background: linear-gradient(110deg, rgba(var(--accent-rgb), 0.14), rgba(18, 15, 24, 0.88));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+}
+.continue-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--clock-gold-bright);
+}
+.continue-meta {
+  font-size: var(--text-sm);
+  color: var(--clock-gold-bright);
+}
+.continue-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--parchment);
+}
+
+/* Archive Toolbar: Search + Segmented Filter */
+.archive-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0 1.6rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.2rem;
+}
+.search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+.search-wrap input {
+  width: 100%;
+  background: rgba(17, 15, 22, 0.85);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  padding: 0.62rem 1rem 0.62rem 2.4rem;
+  outline: none;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.search-wrap input:focus {
+  border-color: var(--clock-gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.15);
+}
+.search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--parchment-dim);
+  pointer-events: none;
+}
+.segmented-control {
+  display: inline-flex;
+  background: rgba(17, 15, 22, 0.85);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.22rem;
+  gap: 0.18rem;
+  flex-wrap: wrap;
+}
+.seg-tab {
+  background: none;
+  border: none;
+  color: var(--parchment-dim);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+.seg-tab:hover { color: var(--parchment); }
+.seg-tab.active {
+  background: rgba(201, 162, 75, 0.2);
+  color: var(--clock-gold-bright);
+  font-weight: 600;
+}
+
+/* Archive Group Sections */
+.arc-group {
+  margin-bottom: 3.4rem;
+}
+.arc-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.arc-group-title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  color: var(--parchment);
+}
+.arc-group-count {
+  font-size: var(--text-sm);
+  color: var(--parchment-dim);
+}
+
+/* Archive Cards Grid (3D Tilt + Portrait + Specular Glow) */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+.canto-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 224px;
+  padding: 1.35rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(24, 20, 32, 0.88), rgba(12, 10, 16, 0.94));
+  border: 1px solid var(--line);
+  cursor: pointer;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.canto-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(var(--card-rgb, 201, 162, 75), 0.22), transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out);
+}
+.canto-card:hover {
+  border-color: rgba(var(--card-rgb, 201, 162, 75), 0.65);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(var(--card-rgb, 201, 162, 75), 0.14);
+}
+.canto-card:hover::before { opacity: 1; }
+
+.card-bg-portrait {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 155px;
+  height: 190px;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.17;
+  filter: saturate(0.75) contrast(1.1);
+  pointer-events: none;
+  mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 20%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 20%, transparent 95%);
+  transition: opacity 0.32s var(--ease-out), transform 0.42s var(--ease-out);
+}
+.canto-card:hover .card-bg-portrait {
+  opacity: 0.34;
+  transform: scale(1.06) translateX(-4px);
+}
+
+.card-accent-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--card-accent, var(--clock-gold));
+  opacity: 0.85;
+}
+.card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+.card-num {
+  font-size: var(--text-sm);
+  color: var(--card-accent, var(--clock-gold-bright));
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.card-status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--parchment-dim);
+  font-size: var(--text-sm);
+}
+.card-status-icons .is-done { color: #7cc48c; }
+.card-status-icons .is-bm { color: var(--clock-gold-bright); }
+
+.card-body { position: relative; z-index: 2; max-width: 82%; }
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.52rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--parchment);
+  margin-bottom: 0.42rem;
+}
+.card-focus {
+  font-size: var(--text-sm);
+  color: var(--parchment-soft);
+  line-height: 1.48;
+}
+.card-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: var(--text-sm);
+  color: var(--parchment-dim);
+}
+.card-song { color: var(--clock-gold-bright); }
+
+/* Roadmap Preview Section */
+.roadmap-section {
+  margin-top: 3.5rem;
+  padding: 2rem clamp(1.2rem, 3vw, 2.2rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(24, 19, 32, 0.85), rgba(11, 10, 16, 0.92));
+  border: 1px solid var(--line-strong);
+  position: relative;
+  overflow: hidden;
+}
+.roadmap-bg-outis {
+  position: absolute;
+  right: 1rem;
+  bottom: -20px;
+  height: 290px;
+  opacity: 0.14;
+  pointer-events: none;
+  mask-image: linear-gradient(to left, rgba(0,0,0,0.9), transparent);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.9), transparent);
+}
+.roadmap-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.25rem;
+}
+.roadmap-item {
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: rgba(10, 9, 14, 0.65);
+  border-left: 2px solid var(--clock-gold);
+}
+.roadmap-meta {
+  font-size: var(--text-sm);
+  color: var(--clock-gold-bright);
+  margin-bottom: 0.3rem;
+}
+.roadmap-item h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--parchment);
+  margin-bottom: 0.4rem;
+}
+.roadmap-item p {
+  font-size: var(--text-sm);
+  color: var(--parchment-soft);
+}
+
+/* ============================================================
+   READER VIEW
+   ============================================================ */
+.reader-shell {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+}
+#sinnerBg {
+  position: fixed;
+  right: -3vw;
+  bottom: 0;
+  height: 82vh;
+  max-height: 760px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  filter: saturate(0.75) brightness(0.85);
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 35%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 35%, transparent 100%);
+  transition: opacity 0.7s var(--ease-out);
+}
+#sinnerBg.visible { opacity: 0.16; }
+
+.reader-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--parchment-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.back-btn:hover { border-color: var(--clock-gold); color: var(--parchment); }
+
+.reader-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.reader-header {
+  text-align: center;
+  padding: 1.5rem 0 2.4rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.2rem;
+}
+.reader-emblem {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 1rem;
+  color: var(--accent);
+}
+.reader-num {
+  font-size: var(--text-sm);
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  margin-bottom: 0.35rem;
+}
+.reader-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 3.9rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.06;
+  color: var(--parchment);
+  margin-bottom: 0.65rem;
+}
+.reader-focus {
+  color: var(--parchment-soft);
+  font-size: var(--text-body);
+  margin-bottom: 0.7rem;
+}
+.reader-meta-line {
+  font-size: var(--text-sm);
+  color: var(--parchment-dim);
+}
+
+/* Reader Table of Contents */
+.reader-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+.toc-link {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  color: var(--parchment-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.toc-link:hover { border-color: var(--accent); color: var(--parchment); }
+
+/* Story Body */
+.story-content {
+  font-size: calc(1.12rem * var(--story-scale));
+  line-height: var(--story-lh);
+  max-width: 65ch;
+  margin: 0 auto;
+}
+.story-section { margin-bottom: 2.6rem; }
+.story-section h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  color: var(--clock-gold-bright);
+  margin-bottom: 0.9rem;
+}
+.story-section p {
+  margin-bottom: 1.15rem;
+  color: var(--parchment);
+  text-align: left;
+}
+.xref-link {
+  color: var(--clock-gold-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 162, 75, 0.45);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.xref-link:hover { text-decoration-color: var(--clock-gold-bright); }
+mark.user-hl {
+  background: rgba(201, 162, 75, 0.32);
+  color: var(--parchment);
+  padding: 0.05rem 0.2rem;
+  border-radius: 3px;
+}
+
+/* Quote & Theme Song & Philosophy Panels */
+.reader-quote {
+  max-width: 62ch;
+  margin: 2.6rem auto;
+  padding: 1.6rem 1.8rem;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.1), transparent);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-style: italic;
+  color: var(--parchment);
+  line-height: 1.45;
+}
+.reader-quote .q-word { display: inline-block; margin-right: 0.28em; }
+
+.reader-panel {
+  max-width: 65ch;
+  margin: 2rem auto;
+  padding: 1.5rem 1.6rem;
+  border-radius: var(--radius-md);
+  background: var(--ink-surface);
+  border: 1px solid var(--line);
+}
+.reader-panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--clock-gold-bright);
+  margin-bottom: 0.7rem;
+}
+.reader-panel p {
+  color: var(--parchment-soft);
+  margin-bottom: 0.85rem;
+}
+.reader-panel p:last-child { margin-bottom: 0; }
+.notes-area {
+  width: 100%;
+  min-height: 100px;
+  background: rgba(8, 7, 11, 0.75);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  padding: 0.8rem 0.95rem;
+  resize: vertical;
+  outline: none;
+}
+.notes-area:focus { border-color: var(--clock-gold); }
+
+.reader-nav-footer {
+  max-width: 65ch;
+  margin: 3rem auto 1rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Focus Mode */
+body.focus-mode #navbar,
+body.focus-mode #sinnerBg { opacity: 0.12; }
+body.focus-mode #navbar:hover { opacity: 1; }
+
+/* Highlight Popup */
+#hlPopup {
+  position: fixed;
+  z-index: 150;
+  display: none;
+  background: var(--ink-surface-solid);
+  border: 1px solid var(--clock-gold);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.75rem;
+  color: var(--clock-gold-bright);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+/* ============================================================
+   SUBPAGES: PERSONS, DOSSIER, RELATIONS CONSTELLATION, TIMELINE,
+   GLOSSARY, QUOTES, LORE, STATS
+   ============================================================ */
+.subpage-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.2rem;
+  margin-bottom: 2.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.subpage-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--parchment);
+}
+.subpage-desc {
+  color: var(--parchment-soft);
+  max-width: 60ch;
+  margin-top: 0.4rem;
+}
+
+/* Persons Grid */
+.persons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.15rem;
+}
+.person-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--ink-surface);
+  border: 1px solid var(--line);
+  transition: border-color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+}
+.person-card.clickable { cursor: pointer; }
+.person-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+}
+.person-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+  background: #171320;
+}
+.person-initial {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 30% 30%, rgba(201, 162, 75, 0.24), #13101b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--clock-gold-bright);
+  flex-shrink: 0;
+}
+.person-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--parchment);
+  margin-bottom: 0.3rem;
+}
+.person-info p {
+  font-size: var(--text-sm);
+  color: var(--parchment-soft);
+  margin-bottom: 0.55rem;
+}
+.person-link-hint {
+  font-size: var(--text-sm);
+  color: var(--clock-gold-bright);
+}
+
+/* Interactive Constellation Graph */
+.constellation-wrap {
+  position: relative;
+  width: 100%;
+  height: min(68vh, 620px);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at center, #14111d 0%, #09080d 80%);
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+#constellationCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+#constellationCanvas:active { cursor: grabbing; }
+.constellation-hud {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+.constellation-card {
+  pointer-events: auto;
+  max-width: 380px;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(12, 10, 17, 0.92);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px);
+}
+.constellation-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--clock-gold-bright);
+  margin-bottom: 0.25rem;
+}
+.constellation-card p {
+  font-size: var(--text-sm);
+  color: var(--parchment-soft);
+}
+
+/* Timeline */
+.timeline-spine {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.tl-item {
+  position: relative;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--ink-surface);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -2.42rem;
+  top: 1.45rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tl-accent, var(--clock-gold));
+  box-shadow: 0 0 12px var(--tl-accent, var(--clock-gold));
+}
+.tl-item:hover {
+  border-color: var(--line-strong);
+  transform: translateX(4px);
+}
+.tl-num { font-size: var(--text-sm); color: var(--tl-accent, var(--clock-gold-bright)); font-weight: 600; }
+.tl-title { font-family: var(--font-display); font-size: 1.45rem; color: var(--parchment); }
+.tl-focus { font-size: var(--text-sm); color: var(--parchment-soft); margin-top: 0.2rem; }
+
+/* Glossary & Quotes & Lore */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.1rem;
+}
+.glossary-item, .quote-card, .lore-block {
+  padding: 1.3rem 1.45rem;
+  border-radius: var(--radius-md);
+  background: var(--ink-surface);
+  border: 1px solid var(--line);
+}
+.glossary-item h3, .lore-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--clock-gold-bright);
+  margin-bottom: 0.45rem;
+}
+.glossary-item p, .lore-block p { color: var(--parchment-soft); margin-bottom: 0.7rem; }
+.lore-block p:last-child { margin-bottom: 0; }
+.lore-stack { display: flex; flex-direction: column; gap: 1.2rem; max-width: 78ch; }
+
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.15rem;
+}
+.quote-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  border-left: 3px solid var(--q-accent, var(--clock-gold));
+}
+.quote-card blockquote {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--parchment);
+  line-height: 1.4;
+}
+.quote-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--parchment-dim);
+}
+
+/* Stats Dashboard */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+.stat-card {
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--ink-surface);
+  border: 1px solid var(--line);
+}
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--clock-gold-bright);
+  line-height: 1.05;
+}
+.stat-label { font-size: var(--text-sm); color: var(--parchment-soft); margin-top: 0.25rem; }
+
+/* Command Palette Modal (Ctrl+K) */
+#cmdOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: rgba(5, 4, 8, 0.76);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1rem 2rem;
+}
+#cmdOverlay.open { display: flex; }
+.cmd-dialog {
+  width: 100%;
+  max-width: 620px;
+  border-radius: var(--radius-md);
+  background: #13101a;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+.cmd-input-row input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  outline: none;
+}
+.cmd-results {
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 0.45rem;
+}
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.68rem 0.9rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--parchment);
+}
+.cmd-item:hover, .cmd-item.selected {
+  background: rgba(201, 162, 75, 0.16);
+}
+.cmd-item-sub { font-size: var(--text-sm); color: var(--parchment-dim); }
+
+/* Toast & Confirm Modal */
+#toastContainer {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 170;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.toast {
+  padding: 0.7rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: rgba(18, 15, 25, 0.94);
+  border: 1px solid var(--line-strong);
+  color: var(--parchment);
+  font-size: var(--text-sm);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* Footer */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 2.5rem) 3.2rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  color: var(--parchment-dim);
+}
+
+/* Responsive Mobile */
+@media (max-width: 760px) {
+  #navbar { padding: 0.65rem 0.75rem; gap: 0.5rem; }
+  .nav-brand { font-size: 1.15rem; letter-spacing: 0.1em; }
+  .nav-links { display: none; }
+  .kbd-hint { display: none; }
+  .nav-actions { gap: 0.3rem; }
+  .icon-btn { padding: 0.34rem 0.55rem; font-size: 0.84rem; }
+  .mobile-nav-strip {
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding: 0.55rem 0.9rem;
+    background: rgba(10, 9, 14, 0.92);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 52px;
+    z-index: 80;
+    scrollbar-width: none;
+  }
+  .mobile-nav-strip::-webkit-scrollbar { display: none; }
+  .hero-stage { min-height: 62vh; padding-top: 5.5rem; }
+  .archive-grid { grid-template-columns: 1fr; }
+  .continue-card { flex-direction: column; align-items: flex-start; }
+  .constellation-wrap { height: 56vh; }
+}
+@media (min-width: 761px) {
+  .mobile-nav-strip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="infernoCanvas" aria-hidden="true"></canvas>
+<canvas id="burstCanvas" aria-hidden="true"></canvas>
+<div id="readProgress" aria-hidden="true"></div>
+<img id="sinnerBg" alt="" aria-hidden="true">
+
+<!-- Cinematic Preloader (fast & click-to-skip) -->
+<div id="splashScreen" title="Klik untuk melewati">
+  <svg class="splash-clock" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="sp-draw" cx="60" cy="60" r="50" fill="none" stroke="#c9a24b" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <circle class="sp-draw" cx="60" cy="60" r="38" fill="none" stroke="#c9a24b" stroke-width="2"/>
+    <line class="sp-draw" x1="60" y1="60" x2="60" y2="28" stroke="#e6c373" stroke-width="2.5" stroke-linecap="round"/>
+    <line class="sp-draw" x1="60" y1="60" x2="84" y2="70" stroke="#9e2734" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="3.5" fill="#e6c373"/>
+  </svg>
+  <div class="splash-title">INFERNO</div>
+  <div class="splash-sub">Memutar jam arsip Limbus Company...</div>
+</div>
+
+<!-- Chapter Transition Curtain -->
+<div id="chapterTransition" aria-hidden="true">
+  <svg class="ct-ring" viewBox="0 0 120 120">
+    <circle class="ct-path" cx="60" cy="60" r="48" fill="none" stroke="#c9a24b" stroke-width="1.6"/>
+    <polygon class="ct-path" points="60,16 98,84 22,84" fill="none" stroke="#c9a24b" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="60" cy="60" r="4" fill="#e6c373"/>
+  </svg>
+  <div class="ct-num" id="ctNum">CANTO X</div>
+  <div class="ct-title" id="ctTitle">The Gaze Bearing</div>
+</div>
+
+<!-- Sticky Navigation -->
+<header id="navbar">
+  <button class="nav-brand" data-nav="index" aria-label="Beranda INFERNO">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="16" fill="none" stroke="#c9a24b" stroke-width="2"/>
+      <line x1="20" y1="20" x2="20" y2="9" stroke="#e6c373" stroke-width="2" stroke-linecap="round"/>
+      <line x1="20" y1="20" x2="29" y2="24" stroke="#9e2734" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>INFERNO</span>
+  </button>
+
+  <nav class="nav-links" aria-label="Navigasi utama">
+    <button class="nav-link active" data-nav="index">Arsip</button>
+    <button class="nav-link" data-nav="persons">Tokoh</button>
+    <button class="nav-link" data-nav="relations">Konstelasi</button>
+    <button class="nav-link" data-nav="timeline">Kronologi</button>
+    <button class="nav-link" data-nav="glossary">Glosarium</button>
+    <button class="nav-link" data-nav="quotes">Kutipan</button>
+    <button class="nav-link" data-nav="lobocorp">Lobotomy</button>
+    <button class="nav-link" data-nav="libraryruina">Ruina</button>
+    <button class="nav-link" data-nav="stats">Statistik</button>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="icon-btn" id="cmdTrigger" title="Pencarian cepat (Ctrl+K)">
+      <span>Cari</span>
+      <span class="kbd-hint">Ctrl K</span>
+    </button>
+    <button class="icon-btn" id="sfxToggle" title="Aktifkan/matikan efek suara jam">Suara</button>
+    <button class="icon-btn" id="motionToggle" title="Kurangi animasi">Gerak</button>
+  </div>
+</header>
+
+<div class="mobile-nav-strip" aria-label="Navigasi seluler">
+  <button class="nav-link active" data-nav="index">Arsip</button>
+  <button class="nav-link" data-nav="persons">Tokoh</button>
+  <button class="nav-link" data-nav="relations">Konstelasi</button>
+  <button class="nav-link" data-nav="timeline">Kronologi</button>
+  <button class="nav-link" data-nav="glossary">Glosarium</button>
+  <button class="nav-link" data-nav="quotes">Kutipan</button>
+  <button class="nav-link" data-nav="lobocorp">Lobotomy</button>
+  <button class="nav-link" data-nav="libraryruina">Ruina</button>
+  <button class="nav-link" data-nav="stats">Statistik</button>
+</div>
+
+<div id="appRoot">
+  <!-- PAGE: INDEX / ARCHIVE -->
+  <section id="page-index" class="page active">
+    <div class="hero-stage">
+      <div class="hero-clock-wrap" aria-hidden="true">
+        <svg class="hero-clock-svg" viewBox="0 0 220 220">
+          <g class="hc-outer">
+            <circle cx="110" cy="110" r="98" fill="none" stroke="#c9a24b" stroke-width="1.2" stroke-dasharray="3 7" opacity="0.7"/>
+            <circle cx="110" cy="110" r="88" fill="none" stroke="#c9a24b" stroke-width="1.6" opacity="0.85"/>
+          </g>
+          <g class="hc-mid">
+            <circle cx="110" cy="110" r="68" fill="none" stroke="#9e2734" stroke-width="1.2" stroke-dasharray="14 8" opacity="0.8"/>
+            <polygon points="110,28 181,151 39,151" fill="none" stroke="#c9a24b" stroke-width="1" opacity="0.38"/>
+            <polygon points="110,192 181,69 39,69" fill="none" stroke="#c9a24b" stroke-width="1" opacity="0.38"/>
+          </g>
+          <g class="hc-ticks" stroke="#e6c373" stroke-width="1.6" stroke-linecap="round">
+            <line x1="110" y1="22" x2="110" y2="33"/>
+            <line x1="198" y1="110" x2="187" y2="110"/>
+            <line x1="110" y1="198" x2="110" y2="187"/>
+            <line x1="22" y1="110" x2="33" y2="110"/>
+          </g>
+          <line class="hc-hand-min" x1="110" y1="110" x2="110" y2="48" stroke="#efe7d6" stroke-width="2.6" stroke-linecap="round"/>
+          <line class="hc-hand-hr" x1="110" y1="110" x2="152" y2="128" stroke="#9e2734" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="110" cy="110" r="5" fill="#e6c373"/>
+        </svg>
+      </div>
+      <h1 class="hero-title">INFERNO</h1>
+      <p class="hero-sub">Arsip cerita dan refleksi filosofis Limbus Company dalam Bahasa Indonesia — dari Prolog dan seluruh 11 Intervallo hingga Canto X lengkap.</p>
+      <div class="hero-cta-row">
+        <button class="btn-primary" id="heroJumpCantoX">Baca Canto X: The Gaze Bearing</button>
+      </div>
+    </div>
+
+    <div id="continueBox">
+      <div class="continue-card" id="continueCard">
+        <div>
+          <div class="continue-meta" id="continueMeta">Lanjutkan membaca</div>
+          <div class="continue-title" id="continueTitle">Selva Oscura</div>
+        </div>
+        <span class="person-link-hint">Buka kembali &rarr;</span>
+      </div>
+    </div>
+
+    <div class="archive-toolbar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">&#8981;</span>
+        <input type="search" id="archiveSearch" placeholder="Cari Canto, Intervallo, tokoh, atau kata kunci...">
+      </div>
+      <div class="segmented-control" id="arcFilter" role="tablist" aria-label="Filter arsip">
+        <button class="seg-tab active" data-filter="all" role="tab">Semua (22)</button>
+        <button class="seg-tab" data-filter="canto" role="tab">Canto I–X</button>
+        <button class="seg-tab" data-filter="intervallo" role="tab">Intervallo (11)</button>
+        <button class="seg-tab" data-filter="unread" role="tab">Belum Dibaca</button>
+        <button class="seg-tab" data-filter="bookmarked" role="tab">Bookmark</button>
+      </div>
+    </div>
+
+    <main id="archive"></main>
+
+    <section class="roadmap-section" id="roadmapSection"></section>
+  </section>
+
+  <!-- PAGE: READER -->
+  <section id="page-reader" class="page">
+    <div class="reader-shell">
+      <div class="reader-top-bar">
+        <button class="back-btn" data-nav="index">&larr; Kembali ke Arsip</button>
+        <div class="reader-tools">
+          <button class="icon-btn" id="btnFontDown" title="Perkecil huruf">A-</button>
+          <button class="icon-btn" id="btnFontUp" title="Perbesar huruf">A+</button>
+          <button class="icon-btn" id="btnFocusMode" title="Mode fokus membaca">Fokus</button>
+          <button class="icon-btn" id="btnBookmark" title="Simpan bookmark">Bookmark</button>
+          <button class="icon-btn" id="btnMarkRead" title="Tandai selesai dibaca">Tandai Selesai</button>
+        </div>
+      </div>
+
+      <header class="reader-header">
+        <div class="reader-emblem" id="rEmblem" aria-hidden="true"></div>
+        <div class="reader-num" id="rNum"></div>
+        <h1 class="reader-title" id="rTitle"></h1>
+        <p class="reader-focus" id="rFocus"></p>
+        <div class="reader-meta-line" id="rMeta"></div>
+      </header>
+
+      <nav class="reader-toc" id="rToc" aria-label="Daftar bagian"></nav>
+      <article class="story-content" id="rStory"></article>
+      <blockquote class="reader-quote" id="rQuote"></blockquote>
+
+      <div class="reader-panel" id="rThemePanel" style="display:none;">
+        <h3>Lagu Tema Puncak</h3>
+        <p id="rSongTitle" style="color:var(--parchment);font-weight:600;"></p>
+        <p id="rSongNote"></p>
+      </div>
+
+      <div class="reader-panel" id="rPhilosophy"></div>
+
+      <div class="reader-panel">
+        <h3>Catatan Pribadi</h3>
+        <textarea class="notes-area" id="rNotes" placeholder="Tulis teori, refleksi, atau detail favoritmu untuk bab ini (tersimpan otomatis di browser)..."></textarea>
+        <div id="notesSaved" style="font-size:var(--text-sm);color:var(--parchment-dim);margin-top:0.45rem;"></div>
+      </div>
+
+      <div class="reader-nav-footer" id="rFooterNav"></div>
+    </div>
+  </section>
+
+  <!-- PAGE: DRAMATIS PERSONAE -->
+  <section id="page-persons" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Dramatis Personae</h1>
+        <p class="subpage-desc">Dua puluh sembilan tokoh kunci dari Prolog, Intervallo, hingga Canto X. Klik karakter bertanda dossier untuk membuka profil sastra dan konflik batinnya.</p>
+      </div>
+      <button class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="persons-grid" id="personsGrid"></div>
+  </section>
+
+  <!-- PAGE: SINNER DOSSIER -->
+  <section id="page-sinner-detail" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1 id="sdTitle">Profil Sinner</h1>
+        <p class="subpage-desc" id="sdFocus"></p>
+      </div>
+      <button class="back-btn" data-nav="persons">&larr; Semua Tokoh</button>
+    </div>
+    <div class="lore-stack" id="sdBody"></div>
+  </section>
+
+  <!-- PAGE: INTERACTIVE CONSTELLATION GRAPH -->
+  <section id="page-relations" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Konstelasi Relasi</h1>
+        <p class="subpage-desc">Jaringan hubungan interaktif antar Sinner, antagonis, dan figur kunci hingga Canto X. Seret simpul untuk mengatur tata letak, arahkan kursor untuk menyorot ikatan, atau klik untuk membuka arsipnya.</p>
+      </div>
+      <button class="back-btn" id="resetGraphBtn">Atur Ulang Simpul</button>
+    </div>
+    <div class="constellation-wrap">
+      <canvas id="constellationCanvas"></canvas>
+      <div class="constellation-hud">
+        <div class="constellation-card" id="constellationInfo">
+          <h3>Pilih Simpul Tokoh</h3>
+          <p>Arahkan kursor atau klik salah satu bintang di konstelasi untuk melihat keterkaitan antar karakter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: TIMELINE -->
+  <section id="page-timeline" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Kronologi Inferno</h1>
+        <p class="subpage-desc">Urutan perjalanan bus Mephistopheles secara kronologis — termasuk seluruh 11 Intervallo di antara Canto I hingga Canto X.</p>
+      </div>
+      <button class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="timeline-spine" id="timelineWrap"></div>
+  </section>
+
+  <!-- PAGE: GLOSSARY -->
+  <section id="page-glossary" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Glosarium The City</h1>
+        <p class="subpage-desc">Istilah inti dunia Project Moon — dari Singularity dan Distortion hingga Grand Magasin Sisyphe dan Second Smoke War.</p>
+      </div>
+      <div class="search-wrap" style="max-width:300px;">
+        <span class="search-icon" aria-hidden="true">&#8981;</span>
+        <input type="search" id="glossarySearch" placeholder="Saring istilah...">
+      </div>
+    </div>
+    <div class="glossary-grid" id="glossaryWrap"></div>
+  </section>
+
+  <!-- PAGE: QUOTES -->
+  <section id="page-quotes" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Galeri Kutipan</h1>
+        <p class="subpage-desc">Dua puluh dua kutipan inti dari Prolog, setiap Intervallo, dan Canto I–X.</p>
+      </div>
+      <button class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="quotes-grid" id="quotesWrap"></div>
+  </section>
+
+  <!-- PAGE: LOBOTOMY CORP -->
+  <section id="page-lobocorp" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Lobotomy Corporation</h1>
+        <p class="subpage-desc">Fondasi pertama semesta Project Moon: siklus 50 hari, Cogito, Angela, dan lahirnya Seed of Light.</p>
+      </div>
+      <button class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="lore-stack" id="lobocorpContent"></div>
+  </section>
+
+  <!-- PAGE: LIBRARY OF RUINA -->
+  <section id="page-libraryruina" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Library of Ruina</h1>
+        <p class="subpage-desc">Sekuel langsung White Nights and Dark Days: Perpustakaan Angela, Roland, dan siklus balas dendam di The City.</p>
+      </div>
+      <button class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="lore-stack" id="libraryruinaContent"></div>
+  </section>
+
+  <!-- PAGE: STATS -->
+  <section id="page-stats" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Statistik Arsip</h1>
+        <p class="subpage-desc">Rekam jejak bacaan, bookmark, sorotan teks, dan catatan pribadimu di perangkat ini.</p>
+      </div>
+      <button class="back-btn" id="resetDataBtn">Reset Progres Lokal</button>
+    </div>
+    <div class="stats-grid" id="statsWrap"></div>
+    <div class="reader-panel" style="max-width:100%;">
+      <h3>Bookmark Tersimpan</h3>
+      <div id="bookmarksWrap"></div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <span>INFERNO — Arsip Naratif Limbus Company · Diperbarui 29 November 2026</span>
+  <span>Prolog · 11 Intervallo · Canto I–X · Roadmap 2027</span>
+</footer>
+
+<!-- Highlight Popup -->
+<button id="hlPopup" type="button">Sorot Teks</button>
+
+<!-- Command Palette (Ctrl+K) -->
+<div id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+  <div class="cmd-dialog">
+    <div class="cmd-input-row">
+      <span aria-hidden="true">&#8981;</span>
+      <input type="text" id="cmdInput" placeholder="Cari Canto, Intervallo, tokoh, atau istilah glosarium...">
+      <button class="icon-btn" id="cmdClose">Esc</button>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<div id="toastContainer" aria-live="polite"></div>
+
+<!-- Animation Engines: GSAP 3 + ScrollTrigger + Anime.js -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="content.js"></script>
+<script>
+// ============================================================
+// INFERNO — Limbus Company Story Archive
+// Core Application, GSAP 3 + ScrollTrigger + Anime.js Engine,
+// Canvas Inferno Embers, Physics Constellation Graph,
+// Command Palette (Ctrl+K), Reader & Web Audio Clockwork SFX
+// ============================================================
+
+(function () {
+  'use strict';
+
+  const STORAGE = {
+    read: 'inferno_read_v2',
+    bookmarks: 'inferno_bm_v2',
+    notes: 'inferno_notes_v2',
+    highlights: 'inferno_hl_v2',
+    lastPos: 'inferno_last_v2',
+    fontScale: 'inferno_font_v2',
+    sfx: 'inferno_sfx_v2',
+    reducedMotion: 'inferno_motion_v2'
+  };
+
+  let currentPage = 'index';
+  let currentCantoId = null;
+  let currentFilter = 'all';
+  let searchQuery = '';
+  let sfxEnabled = false;
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let audioCtx = null;
+  let accentRGB = [201, 162, 75];
+  let constellationRAF = null;
+
+  // ---------- Safe Storage Helpers ----------
+  function readJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) { return fallback; }
+  }
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+
+  const getReadSet = () => new Set(readJSON(STORAGE.read, []));
+  const saveReadSet = (s) => writeJSON(STORAGE.read, Array.from(s));
+  const getBookmarks = () => new Set(readJSON(STORAGE.bookmarks, []));
+  const saveBookmarks = (s) => writeJSON(STORAGE.bookmarks, Array.from(s));
+  const getNotes = () => readJSON(STORAGE.notes, {});
+  const saveNotes = (obj) => writeJSON(STORAGE.notes, obj);
+  const getHighlights = () => readJSON(STORAGE.highlights, {});
+  const saveHighlights = (obj) => writeJSON(STORAGE.highlights, obj);
+
+  function hexToRgb(hex) {
+    const clean = (hex || '#c9a24b').replace('#', '');
+    const n = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function setAccent(hex) {
+    const rgb = hexToRgb(hex || '#c9a24b');
+    accentRGB = rgb;
+    document.documentElement.style.setProperty('--accent', hex || '#c9a24b');
+    document.documentElement.style.setProperty('--accent-rgb', rgb.join(', '));
+  }
+
+  function estimateReadTime(canto) {
+    const words = (canto.sections || []).reduce((acc, s) =>
+      acc + (s.p || []).reduce((a, p) => a + p.split(/\s+/).length, 0), 0);
+    return Math.max(1, Math.round(words / 185));
+  }
+
+  function showToast(msg) {
+    const box = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    box.appendChild(el);
+    if (window.gsap && !reducedMotion) {
+      gsap.fromTo(el, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power3.out' });
+      setTimeout(() => {
+        gsap.to(el, { y: -10, opacity: 0, duration: 0.25, onComplete: () => el.remove() });
+      }, 2400);
+    } else {
+      setTimeout(() => el.remove(), 2500);
+    }
+  }
+
+  // ---------- Web Audio Procedural Clockwork SFX ----------
+  function ensureAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, dur, type, vol) {
+    if (!sfxEnabled) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(vol || 0.04, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur);
+  }
+
+  const sfxTick = () => playTone(680, 0.045, 'triangle', 0.03);
+  const sfxChime = () => {
+    playTone(392, 0.45, 'sine', 0.045);
+    setTimeout(() => playTone(587.33, 0.55, 'sine', 0.035), 90);
+  };
+
+  // ---------- Ambient Inferno Ember & Clockwork Canvas ----------
+  function initInfernoCanvas() {
+    const canvas = document.getElementById('infernoCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    const embers = [];
+    const COUNT = 58;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < COUNT; i++) {
+      embers.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.9 + Math.random() * 2.1,
+        vy: -0.18 - Math.random() * 0.48,
+        vx: (Math.random() - 0.5) * 0.25,
+        a: 0.15 + Math.random() * 0.55,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    let angle = 0;
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      if (!reducedMotion) {
+        angle += 0.0012;
+        // Faint giant background clockwork ring
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.36);
+        ctx.rotate(angle);
+        ctx.strokeStyle = `rgba(${accentRGB[0]},${accentRGB[1]},${accentRGB[2]},0.055)`;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 14]);
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.min(W, H) * 0.44, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Rising embers
+        for (const e of embers) {
+          e.phase += 0.02;
+          e.x += e.vx + Math.sin(e.phase) * 0.18;
+          e.y += e.vy;
+          if (e.y < -10) { e.y = H + 10; e.x = Math.random() * W; }
+          if (e.x < -10) e.x = W + 10;
+          if (e.x > W + 10) e.x = -10;
+          const alpha = e.a * (0.65 + 0.35 * Math.sin(e.phase * 1.4));
+          ctx.fillStyle = `rgba(${accentRGB[0]},${accentRGB[1]},${accentRGB[2]},${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- Celebratory Golden Burst (Canvas + Anime.js) ----------
+  function fireGoldenBurst(originX, originY) {
+    if (reducedMotion) return;
+    const canvas = document.getElementById('burstCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const cx = originX || canvas.width / 2;
+    const cy = originY || canvas.height / 2;
+    const particles = Array.from({ length: 34 }, (_, i) => {
+      const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
+      const dist = 50 + Math.random() * 110;
+      return {
+        x: cx, y: cy,
+        tx: cx + Math.cos(ang) * dist,
+        ty: cy + Math.sin(ang) * dist,
+        r: 2 + Math.random() * 2.6,
+        alpha: 1
+      };
+    });
+    if (window.anime) {
+      anime({
+        targets: particles,
+        x: p => p.tx,
+        y: p => p.ty,
+        alpha: 0,
+        r: 0.3,
+        duration: 850,
+        easing: 'easeOutExpo',
+        update: () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const p of particles) {
+            ctx.fillStyle = `rgba(${accentRGB[0]},${accentRGB[1]},${accentRGB[2]},${p.alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        },
+        complete: () => ctx.clearRect(0, 0, canvas.width, canvas.height)
+      });
+    }
+  }
+
+  // ---------- Custom SVG Emblem per Chapter ----------
+  function buildEmblemSvg(canto) {
+    const color = canto.accent || '#c9a24b';
+    const shapes = {
+      prologue: `<circle class="em-draw" cx="50" cy="50" r="38"/><line class="em-draw" x1="50" y1="50" x2="50" y2="20"/><line class="em-draw" x1="50" y1="50" x2="72" y2="62"/>`,
+      canto10: `<circle class="em-draw" cx="50" cy="50" r="38"/><line class="em-draw" x1="22" y1="50" x2="78" y2="50"/><polygon class="em-draw" points="50,18 68,50 50,82 32,50"/><circle cx="50" cy="50" r="4" fill="${color}"/>`,
+      intervallo: `<rect class="em-draw" x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle class="em-draw" cx="50" cy="50" r="18"/>`,
+      default: `<circle class="em-draw" cx="50" cy="50" r="38"/><polygon class="em-draw" points="50,15 80,72 20,72"/><circle class="em-draw" cx="50" cy="52" r="12"/>`
+    };
+    const inner = shapes[canto.id] || (canto.kind === 'intervallo' ? shapes.intervallo : shapes.default);
+    return `<svg viewBox="0 0 100 100" width="78" height="78" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  }
+
+  // ---------- Splash & Hero Clockwork Choreography ----------
+  function runSplashAndHero() {
+    const splash = document.getElementById('splashScreen');
+    let seen = false; try { seen = !!sessionStorage.getItem('inferno_splash_seen'); } catch (_) {}
+
+    function revealHero() {
+      splash.classList.add('hidden');
+      if (reducedMotion) return;
+
+      if (window.anime) {
+        anime({
+          targets: '.hc-outer',
+          rotate: 360,
+          duration: 42000,
+          easing: 'linear',
+          loop: true,
+          transformOrigin: '110px 110px'
+        });
+        anime({
+          targets: '.hc-mid',
+          rotate: -360,
+          duration: 30000,
+          easing: 'linear',
+          loop: true,
+          transformOrigin: '110px 110px'
+        });
+        anime({
+          targets: '.hc-hand-min',
+          rotate: [0, 360],
+          duration: 20000,
+          easing: 'linear',
+          loop: true,
+          transformOrigin: '110px 110px'
+        });
+      }
+      if (window.gsap) {
+        gsap.fromTo('.hero-clock-wrap', { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform,opacity' });
+        gsap.fromTo('.hero-title, .hero-sub, .hero-cta-row', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity' });
+      }
+    }
+
+    if (seen || reducedMotion) {
+      revealHero();
+      return;
+    }
+
+    try { sessionStorage.setItem('inferno_splash_seen', '1'); } catch (_) {}
+    let finished = false;
+    const dismiss = () => {
+      if (finished) return;
+      finished = true;
+      if (window.gsap) {
+        gsap.to(splash, { opacity: 0, duration: 0.28, ease: 'power2.inOut', onComplete: revealHero });
+      } else {
+        revealHero();
+      }
+    };
+    splash.addEventListener('click', dismiss);
+
+    if (window.anime) {
+      anime({
+        targets: '.sp-draw',
+        strokeDashoffset: [anime.setDashoffset, 0],
+        duration: 780,
+        delay: anime.stagger(90),
+        easing: 'easeInOutSine'
+      });
+    }
+    setTimeout(dismiss, 680);
+  }
+
+  // ---------- Page Switching ----------
+  function showPage(name, pushHash) {
+    currentPage = name;
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + name);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-link').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.nav === name);
+    });
+
+    const bg = document.getElementById('sinnerBg');
+    if (name !== 'reader') {
+      bg.classList.remove('visible');
+      document.body.classList.remove('focus-mode');
+      setAccent('#c9a24b');
+    }
+
+    if (name !== 'relations' && constellationRAF) {
+      cancelAnimationFrame(constellationRAF);
+      constellationRAF = null;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    if (name === 'index') { renderContinue(); renderArchive(); renderRoadmap(); }
+    if (name === 'persons') renderPersons();
+    if (name === 'relations') initConstellationGraph();
+    if (name === 'timeline') renderTimeline();
+    if (name === 'glossary') renderGlossary();
+    if (name === 'quotes') renderQuotes();
+    if (name === 'lobocorp') renderLore('lobocorpContent', LOBOCORP_CONTENT);
+    if (name === 'libraryruina') renderLore('libraryruinaContent', LIBRARYRUINA_CONTENT);
+    if (name === 'stats') renderStats();
+
+    if (pushHash !== false && name !== 'reader' && name !== 'sinner-detail') {
+      try { history.replaceState(null, '', '#' + name); } catch (_) {}
+    }
+
+    if (window.gsap && !reducedMotion && target && name !== 'index') {
+      gsap.fromTo(target, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', clearProps: 'transform,opacity' });
+    }
+  }
+
+  // ---------- Archive Rendering (Chronological Arc Groups + Intervallo Support) ----------
+  const ARC_GROUPS = [
+    {
+      title: 'Babak I — Selva Oscura hingga Calw',
+      ids: ['prologue', 'canto1', 'canto2', 'canto3', 'intervallo1']
+    },
+    {
+      title: 'Babak II — Cermin, Samudra & Pinggiran Kota',
+      ids: ['canto4', 'intervallo2', 'canto5', 'intervallo3a', 'intervallo3b']
+    },
+    {
+      title: 'Babak III — Badai, Kereta WARP & Mimpi',
+      ids: ['canto6', 'intervallo4a', 'intervallo4b', 'canto7', 'intervallo5a', 'intervallo5b']
+    },
+    {
+      title: 'Babak IV — Hongyuan, Benang & Grand Magasin Sisyphe',
+      ids: ['canto8', 'intervallo6', 'canto9', 'intervallo7a', 'intervallo7b', 'canto10']
+    }
+  ];
+
+  function renderContinue() {
+    const lastId = readJSON(STORAGE.lastPos, null);
+    const box = document.getElementById('continueBox');
+    const canto = lastId && CANTOS.find(c => c.id === lastId);
+    if (!canto) { box.classList.remove('show'); return; }
+    document.getElementById('continueMeta').textContent = `Lanjutkan membaca · ${canto.num}`;
+    document.getElementById('continueTitle').textContent = canto.title;
+    document.getElementById('continueCard').onclick = () => openCanto(canto.id);
+    box.classList.add('show');
+  }
+
+  function matchesFilter(canto, readSet, bmSet) {
+    if (currentFilter === 'canto' && canto.kind !== 'canto') return false;
+    if (currentFilter === 'intervallo' && canto.kind !== 'intervallo') return false;
+    if (currentFilter === 'unread' && readSet.has(canto.id)) return false;
+    if (currentFilter === 'bookmarked' && !bmSet.has(canto.id)) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const hay = [canto.num, canto.title, canto.focus, canto.song || '', canto.quote || '',
+        ...(canto.sections || []).map(s => s.h + ' ' + (s.p || []).join(' '))
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function renderArchive() {
+    const container = document.getElementById('archive');
+    const readSet = getReadSet();
+    const bmSet = getBookmarks();
+    const byId = Object.fromEntries(CANTOS.map(c => [c.id, c]));
+    let html = '';
+    let totalShown = 0;
+
+    ARC_GROUPS.forEach(group => {
+      const items = group.ids.map(id => byId[id]).filter(c => c && matchesFilter(c, readSet, bmSet));
+      if (!items.length) return;
+      totalShown += items.length;
+      html += `<section class="arc-group">
+        <div class="arc-group-header">
+          <h2 class="arc-group-title">${group.title}</h2>
+          <span class="arc-group-count">${items.length} bab</span>
+        </div>
+        <div class="archive-grid">
+          ${items.map(c => {
+            const rgb = hexToRgb(c.accent).join(', ');
+            const done = readSet.has(c.id);
+            const bm = bmSet.has(c.id);
+            const mins = estimateReadTime(c);
+            return `<article class="canto-card" data-id="${c.id}" style="--card-accent:${c.accent};--card-rgb:${rgb};">
+              <div class="card-accent-bar"></div>
+              ${c.image ? `<img class="card-bg-portrait" src="${c.image}" alt="" loading="lazy">` : ''}
+              <div class="card-top">
+                <span class="card-num">${c.num}</span>
+                <span class="card-status-icons">
+                  ${done ? '<span class="is-done" title="Selesai dibaca">&#10003;</span>' : ''}
+                  ${bm ? '<span class="is-bm" title="Di-bookmark">&#9733;</span>' : ''}
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${c.title}</h3>
+                <p class="card-focus">${c.focus}</p>
+              </div>
+              <div class="card-footer">
+                <span>${mins} mnt baca · ${(c.sections || []).length} bagian</span>
+                ${c.song ? `<span class="card-song">&#9834; ${c.song}</span>` : `<span>${c.sigil || ''}</span>`}
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </section>`;
+    });
+
+    if (!totalShown) {
+      html = `<div class="reader-panel" style="text-align:center;">
+        <h3>Tidak ada bab yang cocok</h3>
+        <p>Coba ubah kata kunci pencarian atau pilih filter lain.</p>
+      </div>`;
+    }
+    container.innerHTML = html;
+
+    // Bind card clicks, hover accent morph & 3D magnetic tilt (GSAP quickTo)
+    container.querySelectorAll('.canto-card').forEach(card => {
+      const canto = byId[card.dataset.id];
+      card.addEventListener('click', () => { sfxTick(); openCanto(canto.id); });
+
+      if (!reducedMotion && window.gsap) {
+        const rx = gsap.quickTo(card, 'rotateX', { duration: 0.35, ease: 'power3.out' });
+        const ry = gsap.quickTo(card, 'rotateY', { duration: 0.35, ease: 'power3.out' });
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          rx((0.5 - py) * 7);
+          ry((px - 0.5) * 9);
+        });
+        card.addEventListener('pointerenter', () => setAccent(canto.accent));
+        card.addEventListener('pointerleave', () => { rx(0); ry(0); });
+      }
+    });
+
+    // GSAP ScrollTrigger Staggered Card Reveal
+    if (window.gsap && window.ScrollTrigger && !reducedMotion) {
+      ScrollTrigger.getAll().forEach(t => t.kill());
+      ScrollTrigger.batch('.canto-card', {
+        start: 'top 92%',
+        once: true,
+        onEnter: batch => gsap.fromTo(batch,
+          { y: 26, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.055, ease: 'power3.out', clearProps: 'transform,opacity' }
+        )
+      });
+    }
+  }
+
+  function renderRoadmap() {
+    const sec = document.getElementById('roadmapSection');
+    if (!window.ROADMAP_PREVIEW) return;
+    sec.innerHTML = `
+      <img class="roadmap-bg-outis" src="images/Outis_StandingSprite.png" alt="" loading="lazy">
+      <div class="arc-group-header" style="border-bottom-color:var(--line);position:relative;z-index:2;">
+        <h2 class="arc-group-title">Cakrawala Berikutnya — ${ROADMAP_PREVIEW.season}</h2>
+        <span class="arc-group-count">Diverifikasi ${ROADMAP_PREVIEW.updatedAt}</span>
+      </div>
+      <div class="roadmap-grid">
+        ${ROADMAP_PREVIEW.items.map(it => `
+          <article class="roadmap-item">
+            <div class="roadmap-meta">${it.tag}</div>
+            <h3>${it.title}</h3>
+            <p>${it.desc}</p>
+          </article>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // ---------- Story Reader + Chapter Curtain Transition ----------
+  function applyXrefAndHighlights(text, cantoId) {
+    let safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const hls = getHighlights()[cantoId] || [];
+    hls.forEach(phrase => {
+      if (!phrase || phrase.length < 3) return;
+      const esc = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      safe = safe.replace(new RegExp(esc, 'g'), `<mark class="user-hl">${phrase}</mark>`);
+    });
+    Object.keys(XREF).sort((a, b) => b.length - a.length).forEach(name => {
+      if (XREF[name] === cantoId) return;
+      const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      safe = safe.replace(new RegExp(`\\b(${esc})\\b`, 'g'), `<span class="xref-link" data-xref="${XREF[name]}">$1</span>`);
+    });
+    return safe;
+  }
+
+  function openCanto(id, skipCurtain) {
+    const canto = CANTOS.find(c => c.id === id);
+    if (!canto) return;
+    currentCantoId = id;
+    writeJSON(STORAGE.lastPos, id);
+    try { history.replaceState(null, '', '#canto/' + id); } catch (_) {}
+
+    const renderNow = () => {
+      setAccent(canto.accent);
+      showPage('reader', false);
+
+      const bg = document.getElementById('sinnerBg');
+      if (canto.image) {
+        bg.src = canto.image;
+        bg.classList.add('visible');
+      } else {
+        bg.classList.remove('visible');
+      }
+
+      document.getElementById('rEmblem').innerHTML = buildEmblemSvg(canto);
+      document.getElementById('rNum').textContent = canto.num;
+      document.getElementById('rTitle').textContent = canto.title;
+      document.getElementById('rFocus').textContent = canto.focus;
+      document.getElementById('rMeta').textContent = `${estimateReadTime(canto)} menit baca · ${(canto.sections || []).length} bagian`;
+
+      // TOC
+      const toc = document.getElementById('rToc');
+      toc.innerHTML = (canto.sections || []).map((s, idx) =>
+        `<button class="toc-link" data-sec="sec-${idx}">${s.h}</button>`
+      ).join('');
+      toc.querySelectorAll('.toc-link').forEach(btn => {
+        btn.onclick = () => {
+          const el = document.getElementById(btn.dataset.sec);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      });
+
+      // Story Sections
+      const storyEl = document.getElementById('rStory');
+      storyEl.innerHTML = (canto.sections || []).map((s, idx) => `
+        <section class="story-section" id="sec-${idx}">
+          <h2>${s.h}</h2>
+          ${(s.p || []).map(p => `<p>${applyXrefAndHighlights(p, id)}</p>`).join('')}
+        </section>
+      `).join('');
+
+      storyEl.querySelectorAll('.xref-link').forEach(link => {
+        link.onclick = () => { sfxTick(); openCanto(link.dataset.xref); };
+      });
+
+      // Quote with kinetic word spans
+      const qEl = document.getElementById('rQuote');
+      if (canto.quote) {
+        qEl.style.display = 'block';
+        qEl.innerHTML = canto.quote.split(' ').map(w => `<span class="q-word">${w}</span>`).join('');
+      } else {
+        qEl.style.display = 'none';
+      }
+
+      // Theme song panel
+      const themePanel = document.getElementById('rThemePanel');
+      if (canto.song) {
+        themePanel.style.display = 'block';
+        document.getElementById('rSongTitle').textContent = `♪ ${canto.song} — Mili`;
+        document.getElementById('rSongNote').textContent = canto.songNote || '';
+      } else {
+        themePanel.style.display = 'none';
+      }
+
+      // Philosophy panel
+      const phil = document.getElementById('rPhilosophy');
+      phil.innerHTML = `<h3>Refleksi Filosofis</h3>` + (canto.philosophy || []).map(p => `<p>${p}</p>`).join('');
+
+      // Notes
+      const notesArea = document.getElementById('rNotes');
+      const allNotes = getNotes();
+      notesArea.value = allNotes[id] || '';
+      document.getElementById('notesSaved').textContent = allNotes[id] ? 'Catatan tersimpan di browser ini.' : '';
+
+      updateReaderActionButtons();
+
+      // Prev / Next chapter nav
+      const idx = CANTOS.findIndex(c => c.id === id);
+      const prev = CANTOS[idx - 1];
+      const next = CANTOS[idx + 1];
+      const foot = document.getElementById('rFooterNav');
+      foot.innerHTML = `
+        ${prev ? `<button class="back-btn" id="prevChapterBtn">&larr; ${prev.num}: ${prev.title}</button>` : '<span></span>'}
+        ${next ? `<button class="btn-primary" id="nextChapterBtn">${next.num}: ${next.title} &rarr;</button>` : '<button class="back-btn" data-nav="index">Selesai · Kembali ke Arsip</button>'}
+      `;
+      if (prev) document.getElementById('prevChapterBtn').onclick = () => openCanto(prev.id);
+      if (next) document.getElementById('nextChapterBtn').onclick = () => openCanto(next.id);
+      foot.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => showPage(b.dataset.nav));
+
+      // Anime.js Emblem Stroke Draw + Kinetic Quote
+      if (!reducedMotion && window.anime) {
+        anime({
+          targets: '#rEmblem .em-draw',
+          strokeDashoffset: [anime.setDashoffset, 0],
+          duration: 1100,
+          delay: anime.stagger(120),
+          easing: 'easeInOutQuad'
+        });
+        anime({
+          targets: '#rQuote .q-word',
+          opacity: [0, 1],
+          translateY: [10, 0],
+          delay: anime.stagger(35, { start: 250 }),
+          duration: 500,
+          easing: 'easeOutQuad'
+        });
+      }
+      if (!reducedMotion && window.gsap) {
+        gsap.fromTo('.story-section', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' });
+      }
+    };
+
+    if (skipCurtain || reducedMotion || !window.gsap) {
+      sfxChime();
+      renderNow();
+      return;
+    }
+
+    sfxChime();
+    const curtain = document.getElementById('chapterTransition');
+    document.getElementById('ctNum').textContent = canto.num;
+    document.getElementById('ctTitle').textContent = canto.title;
+    curtain.classList.add('active');
+
+    if (window.anime) {
+      anime({
+        targets: '.ct-path',
+        strokeDashoffset: [anime.setDashoffset, 0],
+        duration: 520,
+        easing: 'easeInOutSine'
+      });
+    }
+
+    const tl = gsap.timeline();
+    tl.fromTo(curtain, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: 'power2.out' })
+      .call(renderNow)
+      .to(curtain, { opacity: 0, duration: 0.38, delay: 0.24, ease: 'power2.in', onComplete: () => curtain.classList.remove('active') });
+  }
+
+  function updateReaderActionButtons() {
+    if (!currentCantoId) return;
+    const isRead = getReadSet().has(currentCantoId);
+    const isBm = getBookmarks().has(currentCantoId);
+    const btnRead = document.getElementById('btnMarkRead');
+    const btnBm = document.getElementById('btnBookmark');
+    btnRead.classList.toggle('active', isRead);
+    btnRead.textContent = isRead ? 'Selesai Dibaca ✓' : 'Tandai Selesai';
+    btnBm.classList.toggle('active', isBm);
+    btnBm.textContent = isBm ? 'Bookmark ★' : 'Bookmark';
+  }
+
+  // ---------- Dramatis Personae & Sinner Dossier ----------
+  function renderPersons() {
+    const grid = document.getElementById('personsGrid');
+    grid.innerHTML = PERSONS.map(p => {
+      const pic = PERSON_IMAGES[p.name];
+      const hasProfile = p.profileKey && SINNER_PROFILES[p.profileKey];
+      return `<article class="person-card ${hasProfile ? 'clickable' : ''}" data-profile="${hasProfile ? p.profileKey : ''}" data-name="${p.name}" data-canto="${(p.cantos && p.cantos[0]) || ''}">
+        ${pic
+          ? `<img class="person-avatar" src="${pic.img}" alt="${p.name}" style="object-position:${pic.pos};" loading="lazy">`
+          : `<div class="person-initial">${p.name.charAt(0)}</div>`}
+        <div class="person-info">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <span class="person-link-hint">${hasProfile ? 'Buka Dossier Lengkap →' : 'Buka Bab Terkait →'}</span>
+        </div>
+      </article>`;
+    }).join('');
+
+    grid.querySelectorAll('.person-card').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.onclick = () => {
+        sfxTick();
+        if (card.dataset.profile) {
+          openSinnerDetail(card.dataset.profile, card.dataset.name);
+        } else if (card.dataset.canto) {
+          openCanto(card.dataset.canto);
+        }
+      };
+    });
+  }
+
+  function openSinnerDetail(profileKey, displayName) {
+    const prof = SINNER_PROFILES[profileKey];
+    if (!prof) return;
+    document.getElementById('sdTitle').textContent = displayName || profileKey;
+    document.getElementById('sdFocus').textContent = 'Dossier karakter, akar sastra, dinamika relasi, dan konflik batin.';
+    const fields = [
+      ['Akar Sastra', prof.literaryOrigin],
+      ['Ringkasan Arc', prof.arcSummary],
+      ['Karakteristik', prof.traits],
+      ['Sikap terhadap Rekan', prof.towardOthers],
+      ['Relasi Utama', prof.relationships],
+      ['Konflik Batin', prof.innerConflict]
+    ];
+    document.getElementById('sdBody').innerHTML = fields
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<div class="lore-block"><h3>${k}</h3><p>${v}</p></div>`).join('');
+    showPage('sinner-detail', false);
+  }
+
+  // ---------- Interactive Physics Constellation Graph (Canvas) ----------
+  function initConstellationGraph() {
+    const canvas = document.getElementById('constellationCanvas');
+    const ctx = canvas.getContext('2d');
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const W = canvas.width = Math.max(320, rect.width);
+    const H = canvas.height = Math.max(320, rect.height);
+
+    const namesSet = new Set();
+    RELATIONS.forEach(([a, b]) => { namesSet.add(a); namesSet.add(b); });
+    const names = Array.from(namesSet);
+    const nodes = names.map((name, i) => {
+      const ang = (Math.PI * 2 * i) / names.length;
+      const rad = Math.min(W, H) * 0.34;
+      const p = PERSONS.find(x => x.name === name);
+      const isSinner = !!(p && p.profileKey);
+      return {
+        name,
+        x: W / 2 + Math.cos(ang) * rad,
+        y: H / 2 + Math.sin(ang) * rad,
+        vx: 0, vy: 0,
+        r: isSinner ? 9 : 6.5,
+        isSinner,
+        person: p
+      };
+    });
+    const nodeMap = Object.fromEntries(nodes.map(n => [n.name, n]));
+    const edges = RELATIONS.map(([a, b]) => ({ a: nodeMap[a], b: nodeMap[b] })).filter(e => e.a && e.b);
+
+    let hovered = null;
+    let dragging = null;
+
+    function updateInfo(node) {
+      const info = document.getElementById('constellationInfo');
+      if (!node) return;
+      const conns = edges.filter(e => e.a === node || e.b === node).map(e => e.a === node ? e.b.name : e.a.name);
+      info.innerHTML = `
+        <h3>${node.name}</h3>
+        <p>${(node.person && node.person.desc) || ''}</p>
+        <p style="margin-top:0.45rem;color:var(--clock-gold-bright);">Terhubung: ${conns.join(', ')}</p>
+      `;
+    }
+
+    function getNodeAt(mx, my) {
+      return nodes.find(n => Math.hypot(n.x - mx, n.y - my) <= n.r + 10);
+    }
+
+    canvas.onpointerdown = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const n = getNodeAt(e.clientX - r.left, e.clientY - r.top);
+      if (n) { dragging = n; updateInfo(n); sfxTick(); }
+    };
+    canvas.onpointermove = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      if (dragging) {
+        dragging.x = Math.max(24, Math.min(W - 24, mx));
+        dragging.y = Math.max(24, Math.min(H - 24, my));
+        dragging.vx = 0; dragging.vy = 0;
+      } else {
+        const hit = getNodeAt(mx, my);
+        if (hit !== hovered) {
+          hovered = hit;
+          if (hit) updateInfo(hit);
+        }
+      }
+    };
+    window.addEventListener('pointerup', () => { dragging = null; });
+    canvas.ondblclick = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const n = getNodeAt(e.clientX - r.left, e.clientY - r.top);
+      if (n && n.person) {
+        if (n.person.profileKey && SINNER_PROFILES[n.person.profileKey]) {
+          openSinnerDetail(n.person.profileKey, n.name);
+        } else if (n.person.cantos && n.person.cantos[0]) {
+          openCanto(n.person.cantos[0]);
+        }
+      }
+    };
+
+    document.getElementById('resetGraphBtn').onclick = () => {
+      nodes.forEach((n, i) => {
+        const ang = (Math.PI * 2 * i) / nodes.length;
+        const rad = Math.min(W, H) * 0.34;
+        n.x = W / 2 + Math.cos(ang) * rad;
+        n.y = H / 2 + Math.sin(ang) * rad;
+        n.vx = 0; n.vy = 0;
+      });
+    };
+
+    function tick() {
+      // Force-directed gentle physics
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const d = Math.hypot(dx, dy) || 1;
+          if (d < 130) {
+            const f = (130 - d) * 0.0025;
+            const fx = (dx / d) * f, fy = (dy / d) * f;
+            a.vx -= fx; a.vy -= fy;
+            b.vx += fx; b.vy += fy;
+          }
+        }
+      }
+      edges.forEach(({ a, b }) => {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const f = (d - 105) * 0.0022;
+        const fx = (dx / d) * f, fy = (dy / d) * f;
+        a.vx += fx; a.vy += fy;
+        b.vx -= fx; b.vy -= fy;
+      });
+      nodes.forEach(n => {
+        if (n === dragging) return;
+        n.vx += (W / 2 - n.x) * 0.00045;
+        n.vy += (H / 2 - n.y) * 0.00045;
+        n.vx *= 0.88; n.vy *= 0.88;
+        n.x = Math.max(28, Math.min(W - 28, n.x + n.vx));
+        n.y = Math.max(28, Math.min(H - 28, n.y + n.vy));
+      });
+
+      ctx.clearRect(0, 0, W, H);
+      edges.forEach(({ a, b }) => {
+        const active = hovered && (a === hovered || b === hovered);
+        ctx.strokeStyle = active ? 'rgba(230, 195, 115, 0.88)' : 'rgba(201, 162, 75, 0.22)';
+        ctx.lineWidth = active ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      });
+
+      nodes.forEach(n => {
+        const active = n === hovered || n === dragging;
+        ctx.fillStyle = n.isSinner ? '#e6c373' : '#a85560';
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, active ? n.r + 2.5 : n.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = active ? '#ffffff' : '#cfc4ae';
+        ctx.font = `${active ? '600 13px' : '12px'} "EB Garamond", serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(n.name, n.x, n.y - n.r - 6);
+      });
+
+      constellationRAF = requestAnimationFrame(tick);
+    }
+    if (constellationRAF) cancelAnimationFrame(constellationRAF);
+    constellationRAF = requestAnimationFrame(tick);
+  }
+
+  // ---------- Timeline, Glossary, Quotes, Lore, Stats ----------
+  function renderTimeline() {
+    const wrap = document.getElementById('timelineWrap');
+    wrap.innerHTML = CANTOS.map(c => `
+      <article class="tl-item" data-id="${c.id}" style="--tl-accent:${c.accent};">
+        <div class="tl-num">${c.num}</div>
+        <h3 class="tl-title">${c.title}</h3>
+        <p class="tl-focus">${c.focus}</p>
+      </article>
+    `).join('');
+    wrap.querySelectorAll('.tl-item').forEach(el => {
+      el.onclick = () => openCanto(el.dataset.id);
+    });
+    if (window.gsap && !reducedMotion) {
+      gsap.fromTo('.tl-item', { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, stagger: 0.035, ease: 'power3.out', clearProps: 'transform,opacity' });
+    }
+  }
+
+  function renderGlossary(filter) {
+    const q = (filter || '').toLowerCase();
+    const list = GLOSSARY.filter(g => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+    document.getElementById('glossaryWrap').innerHTML = list.map(g => `
+      <article class="glossary-item">
+        <h3>${g.term}</h3>
+        <p>${g.def}</p>
+      </article>
+    `).join('');
+  }
+
+  function renderQuotes() {
+    const wrap = document.getElementById('quotesWrap');
+    wrap.innerHTML = CANTOS.filter(c => c.quote).map(c => `
+      <article class="quote-card" style="--q-accent:${c.accent};">
+        <blockquote>${c.quote}</blockquote>
+        <div class="quote-card-foot">
+          <span>${c.num} · ${c.title}</span>
+          <button class="icon-btn copy-q-btn" data-q="${c.quote.replace(/"/g, '&quot;')}">Salin</button>
+        </div>
+      </article>
+    `).join('');
+    wrap.querySelectorAll('.copy-q-btn').forEach(btn => {
+      btn.onclick = () => {
+        navigator.clipboard?.writeText(btn.dataset.q);
+        showToast('Kutipan disalin ke papan klip.');
+      };
+    });
+  }
+
+  function renderLore(targetId, sections) {
+    document.getElementById(targetId).innerHTML = sections.map(s => `
+      <article class="lore-block">
+        <h3>${s.h}</h3>
+        ${s.p.map(p => `<p>${p}</p>`).join('')}
+      </article>
+    `).join('');
+  }
+
+  function renderStats() {
+    const readSet = getReadSet();
+    const bmSet = getBookmarks();
+    const notesCount = Object.values(getNotes()).filter(v => v && v.trim()).length;
+    const hlCount = Object.values(getHighlights()).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+    const pct = Math.round((readSet.size / CANTOS.length) * 100);
+
+    document.getElementById('statsWrap').innerHTML = `
+      <div class="stat-card"><div class="stat-val" data-count="${pct}">0%</div><div class="stat-label">Progres Arsip (${readSet.size}/${CANTOS.length} bab)</div></div>
+      <div class="stat-card"><div class="stat-val" data-count="${bmSet.size}">0</div><div class="stat-label">Bookmark Tersimpan</div></div>
+      <div class="stat-card"><div class="stat-val" data-count="${notesCount}">0</div><div class="stat-label">Bab dengan Catatan</div></div>
+      <div class="stat-card"><div class="stat-val" data-count="${hlCount}">0</div><div class="stat-label">Sorotan Teks</div></div>
+    `;
+
+    // Anime.js animated stat counters
+    document.querySelectorAll('.stat-val').forEach(el => {
+      const target = Number(el.dataset.count) || 0;
+      const isPct = el.textContent.includes('%');
+      if (window.anime && !reducedMotion) {
+        const obj = { v: 0 };
+        anime({
+          targets: obj,
+          v: target,
+          round: 1,
+          duration: 750,
+          easing: 'easeOutExpo',
+          update: () => { el.textContent = obj.v + (isPct ? '%' : ''); }
+        });
+      } else {
+        el.textContent = target + (isPct ? '%' : '');
+      }
+    });
+
+    const bmWrap = document.getElementById('bookmarksWrap');
+    const bmList = CANTOS.filter(c => bmSet.has(c.id));
+    bmWrap.innerHTML = bmList.length
+      ? bmList.map(c => `<div style="padding:0.55rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+          <span>${c.num} — ${c.title}</span>
+          <button class="icon-btn" data-open="${c.id}">Buka</button>
+        </div>`).join('')
+      : '<p>Belum ada bab yang ditandai dengan bookmark.</p>';
+    bmWrap.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openCanto(b.dataset.open));
+  }
+
+  // ---------- Command Palette (Ctrl+K) ----------
+  function initCommandPalette() {
+    const overlay = document.getElementById('cmdOverlay');
+    const input = document.getElementById('cmdInput');
+    const results = document.getElementById('cmdResults');
+    let selectedIdx = 0;
+    let items = [];
+
+    function buildIndex(q) {
+      const term = (q || '').trim().toLowerCase();
+      const out = [];
+      CANTOS.forEach(c => {
+        if (!term || (c.title + ' ' + c.num + ' ' + c.focus).toLowerCase().includes(term)) {
+          out.push({ title: `${c.num} — ${c.title}`, sub: c.focus, run: () => openCanto(c.id) });
+        }
+      });
+      PERSONS.forEach(p => {
+        if (!term || (p.name + ' ' + p.desc).toLowerCase().includes(term)) {
+          out.push({
+            title: p.name,
+            sub: 'Tokoh · Dramatis Personae',
+            run: () => p.profileKey && SINNER_PROFILES[p.profileKey] ? openSinnerDetail(p.profileKey, p.name) : openCanto(p.cantos[0])
+          });
+        }
+      });
+      GLOSSARY.forEach(g => {
+        if (!term || (g.term + ' ' + g.def).toLowerCase().includes(term)) {
+          out.push({ title: g.term, sub: 'Glosarium The City', run: () => { showPage('glossary'); document.getElementById('glossarySearch').value = g.term; renderGlossary(g.term); } });
+        }
+      });
+      return out.slice(0, 14);
+    }
+
+    function renderList() {
+      items = buildIndex(input.value);
+      selectedIdx = 0;
+      results.innerHTML = items.map((it, i) => `
+        <div class="cmd-item ${i === 0 ? 'selected' : ''}" data-i="${i}">
+          <span>${it.title}</span>
+          <span class="cmd-item-sub">${it.sub}</span>
+        </div>
+      `).join('') || '<div class="cmd-item">Tidak ada hasil.</div>';
+      results.querySelectorAll('.cmd-item[data-i]').forEach(el => {
+        el.onclick = () => { closeCmd(); items[Number(el.dataset.i)].run(); };
+      });
+    }
+
+    function openCmd() {
+      overlay.classList.add('open');
+      input.value = '';
+      renderList();
+      setTimeout(() => input.focus(), 20);
+    }
+    function closeCmd() { overlay.classList.remove('open'); }
+
+    document.getElementById('cmdTrigger').onclick = openCmd;
+    document.getElementById('cmdClose').onclick = closeCmd;
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCmd(); });
+    input.addEventListener('input', renderList);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); selectedIdx = Math.min(items.length - 1, selectedIdx + 1); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); selectedIdx = Math.max(0, selectedIdx - 1); }
+      if (e.key === 'Enter' && items[selectedIdx]) { e.preventDefault(); closeCmd(); items[selectedIdx].run(); return; }
+      results.querySelectorAll('.cmd-item').forEach((el, i) => el.classList.toggle('selected', i === selectedIdx));
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeCmd();
+    });
+  }
+
+  // ---------- Event Wiring & Bootstrap ----------
+  function initEvents() {
+    if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+    // Sticky nav scroll elevation + global reading progress
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      document.getElementById('navbar').classList.toggle('scrolled', y > 24);
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, (y / docH) * 100) : 0;
+      document.getElementById('readProgress').style.width = pct.toFixed(2) + '%';
+    }, { passive: true });
+
+    // Nav links
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => { sfxTick(); showPage(btn.dataset.nav); });
+    });
+
+    document.getElementById('heroJumpCantoX').onclick = () => openCanto('canto10');
+
+    // Archive Search & Filter
+    document.getElementById('archiveSearch').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderArchive();
+    });
+    document.querySelectorAll('#arcFilter .seg-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        sfxTick();
+        document.querySelectorAll('#arcFilter .seg-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = tab.dataset.filter;
+        renderArchive();
+      });
+    });
+
+    // Glossary search
+    document.getElementById('glossarySearch').addEventListener('input', (e) => renderGlossary(e.target.value));
+
+    // Reader controls
+    let fontScale = Number(readJSON(STORAGE.fontScale, 1.06)) || 1.06;
+    document.documentElement.style.setProperty('--story-scale', fontScale);
+    document.getElementById('btnFontUp').onclick = () => {
+      fontScale = Math.min(1.36, +(fontScale + 0.08).toFixed(2));
+      document.documentElement.style.setProperty('--story-scale', fontScale);
+      writeJSON(STORAGE.fontScale, fontScale);
+    };
+    document.getElementById('btnFontDown').onclick = () => {
+      fontScale = Math.max(0.86, +(fontScale - 0.08).toFixed(2));
+      document.documentElement.style.setProperty('--story-scale', fontScale);
+      writeJSON(STORAGE.fontScale, fontScale);
+    };
+    document.getElementById('btnFocusMode').onclick = (e) => {
+      const on = document.body.classList.toggle('focus-mode');
+      e.target.classList.toggle('active', on);
+      showToast(on ? 'Mode fokus diaktifkan.' : 'Mode fokus dimatikan.');
+    };
+    document.getElementById('btnBookmark').onclick = (e) => {
+      if (!currentCantoId) return;
+      const set = getBookmarks();
+      if (set.has(currentCantoId)) { set.delete(currentCantoId); showToast('Bookmark dihapus.'); }
+      else { set.add(currentCantoId); showToast('Ditambahkan ke bookmark.'); fireGoldenBurst(e.clientX, e.clientY); }
+      saveBookmarks(set);
+      updateReaderActionButtons();
+    };
+    document.getElementById('btnMarkRead').onclick = (e) => {
+      if (!currentCantoId) return;
+      const set = getReadSet();
+      if (set.has(currentCantoId)) { set.delete(currentCantoId); showToast('Status selesai dibatalkan.'); }
+      else { set.add(currentCantoId); showToast('Bab ditandai selesai dibaca!'); fireGoldenBurst(e.clientX, e.clientY); }
+      saveReadSet(set);
+      updateReaderActionButtons();
+    };
+
+    // Reader auto-save notes
+    document.getElementById('rNotes').addEventListener('input', (e) => {
+      if (!currentCantoId) return;
+      const notes = getNotes();
+      notes[currentCantoId] = e.target.value;
+      saveNotes(notes);
+      document.getElementById('notesSaved').textContent = 'Tersimpan otomatis.';
+    });
+
+    // Text highlight selection popup
+    const hlPopup = document.getElementById('hlPopup');
+    let pendingPhrase = '';
+    document.addEventListener('mouseup', () => {
+      if (currentPage !== 'reader') { hlPopup.style.display = 'none'; return; }
+      const sel = window.getSelection();
+      const txt = sel ? sel.toString().trim() : '';
+      if (txt.length >= 4 && txt.length <= 160 && document.getElementById('rStory').contains(sel.anchorNode)) {
+        pendingPhrase = txt;
+        const r = sel.getRangeAt(0).getBoundingClientRect();
+        hlPopup.style.left = Math.max(12, r.left + r.width / 2 - 48) + 'px';
+        hlPopup.style.top = Math.max(60, r.top - 42) + 'px';
+        hlPopup.style.display = 'block';
+      } else {
+        hlPopup.style.display = 'none';
+      }
+    });
+    hlPopup.onclick = () => {
+      if (!currentCantoId || !pendingPhrase) return;
+      const all = getHighlights();
+      all[currentCantoId] = Array.from(new Set([...(all[currentCantoId] || []), pendingPhrase]));
+      saveHighlights(all);
+      hlPopup.style.display = 'none';
+      window.getSelection()?.removeAllRanges();
+      openCanto(currentCantoId, true);
+      showToast('Sorotan teks disimpan.');
+    };
+
+    // SFX & Motion toggles
+    sfxEnabled = !!readJSON(STORAGE.sfx, false);
+    const sfxBtn = document.getElementById('sfxToggle');
+    sfxBtn.classList.toggle('active', sfxEnabled);
+    sfxBtn.onclick = () => {
+      sfxEnabled = !sfxEnabled;
+      writeJSON(STORAGE.sfx, sfxEnabled);
+      sfxBtn.classList.toggle('active', sfxEnabled);
+      if (sfxEnabled) sfxChime();
+      showToast(sfxEnabled ? 'Efek suara jam aktif.' : 'Efek suara dimatikan.');
+    };
+
+    const motionBtn = document.getElementById('motionToggle');
+    motionBtn.classList.toggle('active', !reducedMotion);
+    motionBtn.onclick = () => {
+      reducedMotion = !reducedMotion;
+      writeJSON(STORAGE.reducedMotion, reducedMotion);
+      motionBtn.classList.toggle('active', !reducedMotion);
+      showToast(reducedMotion ? 'Mode animasi minimal aktif.' : 'Animasi penuh aktif.');
+    };
+
+    // Reset local data
+    document.getElementById('resetDataBtn').onclick = () => {
+      Object.values(STORAGE).forEach(k => localStorage.removeItem(k));
+      renderStats();
+      showToast('Progres lokal telah direset.');
+    };
+
+    // Hash routing support
+    const hash = location.hash;
+    if (hash.startsWith('#canto/')) {
+      openCanto(hash.replace('#canto/', ''), true);
+    } else if (hash.length > 1 && document.getElementById('page-' + hash.slice(1))) {
+      showPage(hash.slice(1), false);
+    } else {
+      renderContinue();
+      renderArchive();
+      renderRoadmap();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initInfernoCanvas();
+    initCommandPalette();
+    initEvents();
+    runSplashAndHero();
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Tak Ditemukan — INFERNO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0b10' rx='16'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23c9a24b' stroke-width='5'/%3E%3Cline x1='50' y1='50' x2='50' y2='26' stroke='%23c9a24b' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='50' y1='50' x2='68' y2='58' stroke='%23c9a24b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #08070b; --parchment: #efe7d6; --dim: #9b907b; --gold: #c9a24b; --crimson: #9e2734; }
+  body {
+    background: radial-gradient(circle at 50% 35%, rgba(201,162,75,0.12), transparent 55%), var(--ink);
+    color: var(--parchment);
+    font-family: 'EB Garamond', Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+  .wrap { position: relative; z-index: 2; text-align: center; max-width: 520px; }
+  .seal { width: 96px; height: 96px; margin: 0 auto 1.4rem; }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.6rem, 6vw, 3.8rem);
+    font-style: italic;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+  }
+  p { color: var(--dim); font-size: 1.08rem; line-height: 1.65; margin-bottom: 1.8rem; }
+  a {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    background: linear-gradient(135deg, #c9a24b, #9f792c);
+    color: #09080c;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="s-ring" cx="60" cy="60" r="46" fill="none" stroke="#c9a24b" stroke-width="2" stroke-dasharray="6 5" />
+      <circle cx="60" cy="60" r="34" fill="none" stroke="#c9a24b" stroke-width="1.5" opacity="0.7" />
+      <line x1="60" y1="60" x2="60" y2="30" stroke="#e6c373" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="60" y1="60" x2="82" y2="70" stroke="#9e2734" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="60" cy="60" r="3.5" fill="#e6c373" />
+    </svg>
+    <h1>Koridor 404</h1>
+    <p>Halaman yang kau tuju menghilang di balik Backdoor Mephistopheles. Putar balik jammu dan kembali ke arsip utama INFERNO.</p>
+    <a href="./index.html">Kembali ke Arsip INFERNO</a>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <script>
+    if (window.anime) {
+      anime({ targets: '.s-ring', rotate: 360, duration: 24000, easing: 'linear', loop: true, transformOrigin: '60px 60px' });
+      anime({ targets: '.wrap > *', translateY: [18, 0], opacity: [0, 1], delay: anime.stagger(110), duration: 750, easing: 'easeOutExpo' });
+    }
+  </script>
+</body>
+</html>
