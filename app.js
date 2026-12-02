@@ -562,9 +562,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const nodeNames = Array.from(new Set(window.RELATIONS.flatMap(r => [r[0], r[1]]).filter(Boolean)));
-    const imgs = window.PERSON_IMAGES || {};
-    const innerNames = nodeNames.filter(n => !!imgs[n]);
-    const outerNames = nodeNames.filter(n => !imgs[n]);
+    const sinnerSet = new Set((window.PERSONS || []).filter(p => p.profileKey).map(p => p.name));
+    const innerNames = nodeNames.filter(n => sinnerSet.has(n));
+    const outerNames = nodeNames.filter(n => !sinnerSet.has(n));
 
     const cx = w / 2;
     const cy = h / 2;

@@ -1567,58 +1567,35 @@ const PERSONS = [
 ];
 
 const PERSON_IMAGES = {
-  "Dante": {
-    "img": "images/dante.png",
-    "pos": "60% 10%"
-  },
-  "Faust": {
-    "img": "images/Faust_StandingSprite.png",
-    "pos": "27% 8%"
-  },
-  "Gregor": {
-    "img": "images/gregor.png",
-    "pos": "58% 7%"
-  },
-  "Rodion": {
-    "img": "images/rodion.png",
-    "pos": "38% 8%"
-  },
-  "Sinclair": {
-    "img": "images/sinclair.png",
-    "pos": "62% 21%"
-  },
-  "Yi Sang": {
-    "img": "images/yisang.png",
-    "pos": "48% 6%"
-  },
-  "Ishmael": {
-    "img": "images/ishmael.png",
-    "pos": "62% 8%"
-  },
-  "Heathcliff": {
-    "img": "images/heathcliff.png",
-    "pos": "36% 9%"
-  },
-  "Don Quixote / Sancho": {
-    "img": "images/donquixote.png",
-    "pos": "42% 32%"
-  },
-  "Hong Lu": {
-    "img": "images/honglu.png",
-    "pos": "75% 15%"
-  },
-  "Ryoshu": {
-    "img": "images/ryoshu.png",
-    "pos": "59% 9%"
-  },
-  "Meursault": {
-    "img": "images/Meursault_StandingSprite.png",
-    "pos": "48% 10%"
-  },
-  "Outis": {
-    "img": "images/Outis_StandingSprite.png",
-    "pos": "48% 10%"
-  }
+  "Dante":                  { img: "images/avatars/dante.png",      pos: "50% 50%" },
+  "Vergilius":              { img: "images/avatars/vergilius.png",  pos: "50% 50%" },
+  "Faust":                  { img: "images/avatars/faust.png",      pos: "50% 50%" },
+  "Gregor":                 { img: "images/avatars/gregor.png",     pos: "50% 50%" },
+  "Hermann":                { img: "images/avatars/hermann.png",    pos: "50% 50%" },
+  "Rodion":                 { img: "images/avatars/rodion.png",     pos: "50% 50%" },
+  "Sonya":                  { img: "images/avatars/sonya.png",      pos: "50% 50%" },
+  "Sinclair":               { img: "images/avatars/sinclair.png",   pos: "50% 50%" },
+  "Kromer":                 { img: "images/avatars/kromer.svg",     pos: "50% 50%" },
+  "Yi Sang":                { img: "images/avatars/yisang.png",     pos: "50% 50%" },
+  "Dongrang":               { img: "images/avatars/dongrang.png",   pos: "50% 50%" },
+  "Ishmael":                { img: "images/avatars/ishmael.png",    pos: "50% 50%" },
+  "Ahab":                   { img: "images/avatars/ahab.png",       pos: "50% 50%" },
+  "Heathcliff":             { img: "images/avatars/heathcliff.png", pos: "50% 50%" },
+  "Catherine":              { img: "images/avatars/catherine.png",  pos: "50% 50%" },
+  "Don Quixote / Sancho":   { img: "images/avatars/donquixote.png", pos: "50% 50%" },
+  "Hong Lu":                { img: "images/avatars/honglu.png",     pos: "50% 50%" },
+  "Jia Huan":               { img: "images/avatars/jiahuan.svg",    pos: "50% 50%" },
+  "Ryoshu":                 { img: "images/avatars/ryoshu.png",     pos: "50% 50%" },
+  "Rien":                   { img: "images/avatars/rien.png",       pos: "50% 50%" },
+  "Sang Yi":                { img: "images/avatars/sangyi.png",     pos: "50% 50%" },
+  "Meursault":              { img: "images/avatars/meursault.png",  pos: "50% 50%" },
+  "Outis":                  { img: "images/avatars/outis.png",      pos: "50% 50%" },
+  "Jeanne":                 { img: "images/avatars/jeanne.svg",     pos: "50% 50%" },
+  "The Chaplain (Maurice)": { img: "images/avatars/chaplain.svg",   pos: "50% 50%" },
+  "Carmen":                 { img: "images/avatars/carmen.png",     pos: "50% 50%" },
+  "Bamboo-hatted Kim":      { img: "images/avatars/kim.png",        pos: "50% 50%" },
+  "Hohenheim":              { img: "images/avatars/hohenheim.svg",  pos: "50% 50%" },
+  "Heinrich":               { img: "images/avatars/heinrich.svg",   pos: "50% 50%" }
 };
 
 // ============================================================
