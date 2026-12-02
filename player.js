@@ -8,7 +8,7 @@
   const LS_AUTOPLAY = 'limbus-autoplay';
 
   let loopEnabled = localStorage.getItem(LS_LOOP) !== 'false';
-  let autoplayEnabled = localStorage.getItem(LS_AUTOPLAY) === 'true';
+  let autoplayEnabled = localStorage.getItem(LS_AUTOPLAY) !== 'false';
   let currentChapterMount = null;
   let currentCanto = null;
   let currentTrack = null; // { title, artist, videoId, note, chapterId }
@@ -97,7 +97,7 @@
             <div class="theme-track-title">${track.title}</div>
             <div class="theme-track-artist">${track.artist || 'Mili'}</div>
           </div>
-          <div class="audio-eq ${isDockedHere ? 'playing' : ''}" aria-hidden="true">
+          <div class="audio-eq ${isDockedHere || autoplayEnabled ? 'playing' : ''}" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
@@ -129,6 +129,7 @@
     if (!isDockedHere) {
       const frameBox = panelEl.querySelector('#chapterYtFrame');
       if (frameBox) frameBox.appendChild(createIframe(track.videoId, track.title, false));
+      if (window.InfernoMotion) window.InfernoMotion.setAudioPlaying(autoplayEnabled, canto.accent);
     } else {
       const restoreBtn = panelEl.querySelector('#btnRestoreFromDock');
       if (restoreBtn) {
