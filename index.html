@@ -1,404 +1,413 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>INFERNO — Limbus Company Story Archive</title>
-  <meta name="description" content="Arsip cerita Limbus Company lengkap — Prolog, seluruh 11 Intervallo (I–VII), Canto I–X (termasuk Part III: Cogito &amp; Epilog 10-5: The Smoke), tokoh, peta relasi interaktif, dan glosarium dalam Bahasa Indonesia.">
-  <link rel="canonical" href="https://rinodu.github.io/LCB/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INFERNO — Limbus Company Story Archive</title>
+<meta name="description" content="Arsip cerita Limbus Company lengkap — Prolog, seluruh 11 Intervallo (I–VII), Canto I–X (termasuk Part III: Cogito & Epilog 10-5: The Smoke), tokoh, peta relasi interaktif, dan glosarium dalam Bahasa Indonesia.">
+<link rel="canonical" href="https://rinodu.github.io/LCB/">
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="INFERNO — Limbus Company Story Archive">
-  <meta property="og:title" content="INFERNO — Limbus Company Story Archive">
-  <meta property="og:description" content="Arsip naratif dan refleksi filosofis Limbus Company: Prolog, 11 Intervallo, hingga Canto X: The Gaze Bearing lengkap.">
-  <meta property="og:url" content="https://rinodu.github.io/LCB/">
-  <meta property="og:image" content="https://rinodu.github.io/LCB/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="INFERNO — Limbus Company Story Archive">
+<meta property="og:title" content="INFERNO — Limbus Company Story Archive">
+<meta property="og:description" content="Arsip naratif dan refleksi filosofis Limbus Company: Prolog, 11 Intervallo, hingga Canto X: The Gaze Bearing lengkap.">
+<meta property="og:url" content="https://rinodu.github.io/LCB/">
+<meta property="og:image" content="https://rinodu.github.io/LCB/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="INFERNO — Limbus Company Story Archive">
-  <meta name="twitter:description" content="Arsip naratif dan refleksi filosofis Limbus Company: Prolog, 11 Intervallo, hingga Canto X lengkap.">
-  <meta name="twitter:image" content="https://rinodu.github.io/LCB/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="INFERNO — Limbus Company Story Archive">
+<meta name="twitter:description" content="Arsip naratif dan refleksi filosofis Limbus Company: Prolog, 11 Intervallo, hingga Canto X lengkap.">
+<meta name="twitter:image" content="https://rinodu.github.io/LCB/og-image.png">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0b10' rx='16'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23c9a24b' stroke-width='5'/%3E%3Cline x1='50' y1='50' x2='50' y2='26' stroke='%23c9a24b' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='50' y1='50' x2='68' y2='58' stroke='%23c9a24b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0b10' rx='16'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23c9a24b' stroke-width='5'/%3E%3Cline x1='50' y1='50' x2='50' y2='26' stroke='%23c9a24b' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='50' y1='50' x2='68' y2='58' stroke='%23c9a24b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Ambient & Effect Canvases -->
-  <canvas id="infernoCanvas" aria-hidden="true"></canvas>
-  <canvas id="burstCanvas" aria-hidden="true"></canvas>
-  <div id="readProgress" aria-hidden="true"><div id="readProgressFill"></div></div>
-  <img id="sinnerBg" alt="" aria-hidden="true">
+<canvas id="infernoCanvas" aria-hidden="true"></canvas>
+<canvas id="burstCanvas" aria-hidden="true"></canvas>
+<div id="readProgress" aria-hidden="true"></div>
+<img id="sinnerBg" alt="" aria-hidden="true">
 
-  <!-- Cinematic Preloader -->
-  <div id="splashScreen" title="Klik untuk melewati">
-    <svg class="splash-clock" viewBox="0 0 120 120" aria-hidden="true">
-      <circle class="sp-draw" cx="60" cy="60" r="50" fill="none" stroke="#c9a24b" stroke-width="1.4" stroke-dasharray="4 4"/>
-      <circle class="sp-draw" cx="60" cy="60" r="38" fill="none" stroke="#c9a24b" stroke-width="2"/>
-      <line class="sp-draw" x1="60" y1="60" x2="60" y2="28" stroke="#e6c373" stroke-width="2.5" stroke-linecap="round"/>
-      <line class="sp-draw" x1="60" y1="60" x2="84" y2="70" stroke="#9e2734" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="60" cy="60" r="3.5" fill="#e6c373"/>
+<!-- Cinematic Preloader (fast & click-to-skip) -->
+<div id="splashScreen" title="Klik untuk melewati">
+  <svg class="splash-clock" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="sp-draw" cx="60" cy="60" r="50" fill="none" stroke="#c9a24b" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <circle class="sp-draw" cx="60" cy="60" r="38" fill="none" stroke="#c9a24b" stroke-width="2"/>
+    <line class="sp-draw" x1="60" y1="60" x2="60" y2="28" stroke="#e6c373" stroke-width="2.5" stroke-linecap="round"/>
+    <line class="sp-draw" x1="60" y1="60" x2="84" y2="70" stroke="#9e2734" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="3.5" fill="#e6c373"/>
+  </svg>
+  <div class="splash-title">INFERNO</div>
+  <div class="splash-sub">Memutar jam arsip Limbus Company...</div>
+</div>
+
+<!-- Chapter Transition Curtain -->
+<div id="chapterTransition" aria-hidden="true">
+  <svg class="ct-ring" viewBox="0 0 120 120">
+    <circle class="ct-path" cx="60" cy="60" r="48" fill="none" stroke="#c9a24b" stroke-width="1.6"/>
+    <polygon class="ct-path" points="60,16 98,84 22,84" fill="none" stroke="#c9a24b" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="60" cy="60" r="4" fill="#e6c373"/>
+  </svg>
+  <div class="ct-num" id="ctNum">CANTO X</div>
+  <div class="ct-title" id="ctTitle">The Gaze Bearing</div>
+</div>
+
+<!-- Sticky Navigation -->
+<header id="navbar">
+  <button type="button" class="nav-brand" data-nav="index" aria-label="Beranda INFERNO">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="16" fill="none" stroke="#c9a24b" stroke-width="2"/>
+      <line x1="20" y1="20" x2="20" y2="9" stroke="#e6c373" stroke-width="2" stroke-linecap="round"/>
+      <line x1="20" y1="20" x2="29" y2="24" stroke="#9e2734" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    <div class="splash-title">INFERNO</div>
-    <div class="splash-sub">Memutar jam arsip Limbus Company...</div>
-  </div>
+    <span>INFERNO</span>
+  </button>
 
-  <!-- Chapter Transition Curtain -->
-  <div id="chapterCurtain" aria-hidden="true">
-    <svg class="ct-ring" viewBox="0 0 120 120">
-      <circle class="ct-path" cx="60" cy="60" r="48" fill="none" stroke="#c9a24b" stroke-width="1.6"/>
-      <polygon class="ct-path" points="60,16 98,84 22,84" fill="none" stroke="#c9a24b" stroke-width="1.2" opacity="0.7"/>
-      <circle cx="60" cy="60" r="4" fill="#e6c373"/>
-    </svg>
-    <div class="ct-num" id="ctNum">CANTO X</div>
-    <div class="ct-title" id="ctTitle">The Gaze Bearing</div>
-  </div>
-
-  <!-- Sticky Navigation -->
-  <header id="navbar">
-    <button class="nav-brand" data-nav="index" aria-label="Beranda INFERNO">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="16" fill="none" stroke="#c9a24b" stroke-width="2"/>
-        <line x1="20" y1="20" x2="20" y2="9" stroke="#e6c373" stroke-width="2" stroke-linecap="round"/>
-        <line x1="20" y1="20" x2="29" y2="24" stroke="#9e2734" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <span>INFERNO</span>
-    </button>
-
-    <nav class="nav-links" aria-label="Navigasi utama">
-      <button class="nav-link active" data-nav="index">Arsip</button>
-      <button class="nav-link" data-nav="persons">Tokoh</button>
-      <button class="nav-link" data-nav="relations">Konstelasi</button>
-      <button class="nav-link" data-nav="timeline">Kronologi</button>
-      <button class="nav-link" data-nav="glossary">Glosarium</button>
-      <button class="nav-link" data-nav="quotes">Kutipan</button>
-      <button class="nav-link" data-nav="lobocorp">Lobotomy</button>
-      <button class="nav-link" data-nav="libraryruina">Ruina</button>
-      <button class="nav-link" data-nav="stats">Statistik</button>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="icon-btn" id="btnJukebox" title="Buka Jukebox OST">
-        <span>OST</span>
-      </button>
-      <button class="icon-btn" id="btnCmdPalette" title="Pencarian cepat (Ctrl+K)">
-        <span>Cari</span>
-        <span class="kbd-hint">Ctrl K</span>
-      </button>
-      <button class="icon-btn" id="btnMotionToggle" title="Kurangi animasi">Gerak</button>
-      <button class="icon-btn" id="btnSettings" title="Pengaturan tampilan &amp; audio" aria-expanded="false" aria-controls="settingsPopover">Setelan</button>
-    </div>
-  </header>
-
-  <!-- Settings Popover -->
-  <aside id="settingsPopover" class="settings-popover" role="dialog" aria-label="Pengaturan INFERNO" hidden>
-    <div class="settings-row">
-      <span>Ukuran Teks Cerita</span>
-      <div class="settings-controls">
-        <button class="icon-btn" id="popFontDown" type="button">A-</button>
-        <span id="popFontVal">106%</span>
-        <button class="icon-btn" id="popFontUp" type="button">A+</button>
-      </div>
-    </div>
-    <div class="settings-row">
-      <span>Tipografi Bacaan</span>
-      <button class="icon-btn" id="popFontFamily" type="button">Serif</button>
-    </div>
-    <div class="settings-row">
-      <span>Efek Suara Jam</span>
-      <button class="icon-btn" id="popSfxToggle" type="button">Aktif</button>
-    </div>
-    <div class="settings-row">
-      <span>Mode Gerak</span>
-      <button class="icon-btn" id="popMotionToggle" type="button">Penuh</button>
-    </div>
-  </aside>
-
-  <!-- Mobile Navigation Strip -->
-  <nav class="mobile-nav-strip" aria-label="Navigasi seluler">
-    <button class="nav-link active" data-nav="index">Arsip</button>
-    <button class="nav-link" data-nav="persons">Tokoh</button>
-    <button class="nav-link" data-nav="relations">Konstelasi</button>
-    <button class="nav-link" data-nav="timeline">Kronologi</button>
-    <button class="nav-link" data-nav="glossary">Glosarium</button>
-    <button class="nav-link" data-nav="quotes">Kutipan</button>
-    <button class="nav-link" data-nav="lobocorp">Lobotomy</button>
-    <button class="nav-link" data-nav="libraryruina">Ruina</button>
-    <button class="nav-link" data-nav="stats">Statistik</button>
+  <nav class="nav-links" aria-label="Navigasi utama">
+    <button type="button" class="nav-link active" data-nav="index">Arsip</button>
+    <button type="button" class="nav-link" data-nav="persons">Tokoh</button>
+    <button type="button" class="nav-link" data-nav="relations">Konstelasi</button>
+    <button type="button" class="nav-link" data-nav="timeline">Kronologi</button>
+    <button type="button" class="nav-link" data-nav="glossary">Glosarium</button>
+    <button type="button" class="nav-link" data-nav="quotes">Kutipan</button>
+    <button type="button" class="nav-link" data-nav="lobocorp">Lobotomy</button>
+    <button type="button" class="nav-link" data-nav="libraryruina">Ruina</button>
+    <button type="button" class="nav-link" data-nav="stats">Statistik</button>
   </nav>
 
-  <!-- Main Application Root -->
-  <main id="appRoot">
-    <!-- PAGE 1: INDEX / ARCHIVE -->
-    <section id="page-index" class="page active">
-      <div class="hero-stage">
-        <div class="hero-clock-wrap" aria-hidden="true">
-          <svg class="hero-clock-svg" viewBox="0 0 220 220">
-            <g class="hc-outer">
-              <circle cx="110" cy="110" r="98" fill="none" stroke="#c9a24b" stroke-width="1.2" stroke-dasharray="3 7" opacity="0.7"/>
-              <circle cx="110" cy="110" r="88" fill="none" stroke="#c9a24b" stroke-width="1.6" opacity="0.85"/>
-            </g>
-            <g class="hc-mid">
-              <circle cx="110" cy="110" r="68" fill="none" stroke="#9e2734" stroke-width="1.2" stroke-dasharray="14 8" opacity="0.8"/>
-              <polygon points="110,28 181,151 39,151" fill="none" stroke="#c9a24b" stroke-width="1" opacity="0.38"/>
-              <polygon points="110,192 181,69 39,69" fill="none" stroke="#c9a24b" stroke-width="1" opacity="0.38"/>
-            </g>
-            <g class="hc-ticks" stroke="#e6c373" stroke-width="1.6" stroke-linecap="round">
-              <line x1="110" y1="22" x2="110" y2="33"/>
-              <line x1="198" y1="110" x2="187" y2="110"/>
-              <line x1="110" y1="198" x2="110" y2="187"/>
-              <line x1="22" y1="110" x2="33" y2="110"/>
-            </g>
-            <line class="hc-hand-min" x1="110" y1="110" x2="110" y2="48" stroke="#efe7d6" stroke-width="2.6" stroke-linecap="round"/>
-            <line class="hc-hand-hr" x1="110" y1="110" x2="152" y2="128" stroke="#9e2734" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="110" cy="110" r="5" fill="#e6c373"/>
-          </svg>
-        </div>
-        <h1 class="hero-title">INFERNO</h1>
-        <p class="hero-sub">Arsip cerita dan refleksi filosofis Limbus Company dalam Bahasa Indonesia — dari Prolog dan seluruh 11 Intervallo hingga Canto X lengkap.</p>
-        <div class="hero-cta-row">
-          <button class="btn-primary" id="heroJumpCantoX">Baca Canto X: The Gaze Bearing</button>
-          <button class="btn-secondary" id="heroOpenJukebox">Putar OST Arsip</button>
-        </div>
-      </div>
+  <div class="nav-actions">
+    <button type="button" class="icon-btn" id="btnJukebox" title="Buka OST Jukebox">
+      <span>&#9834; OST</span>
+      <span class="nav-jukebox-count" id="jukeboxCount">21</span>
+    </button>
+    <button type="button" class="icon-btn" id="cmdTrigger" title="Pencarian cepat (Ctrl+K)">
+      <span>Cari</span>
+      <span class="kbd-hint">Ctrl K</span>
+    </button>
+    <button type="button" class="icon-btn" id="btnSettings" title="Pengaturan tampilan & suara">Setelan</button>
+  </div>
+</header>
 
-      <div id="continueBox">
-        <div class="continue-card" id="continueCard" role="button" tabindex="0">
-          <div>
-            <div class="continue-meta" id="continueMeta">Lanjutkan membaca</div>
-            <div class="continue-title" id="continueTitle">Selva Oscura</div>
-          </div>
-          <span class="person-link-hint">Buka kembali &rarr;</span>
-        </div>
-      </div>
-
-      <div class="archive-toolbar">
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">&#8981;</span>
-          <input type="search" id="archiveSearch" placeholder="Cari Canto, Intervallo, tokoh, atau kata kunci...">
-        </div>
-        <div class="segmented-control" id="arcFilter" role="tablist" aria-label="Filter arsip">
-          <button class="seg-tab active" data-filter="all" role="tab">Semua</button>
-          <button class="seg-tab" data-filter="canto" role="tab">Canto I–X</button>
-          <button class="seg-tab" data-filter="intervallo" role="tab">Intervallo</button>
-          <button class="seg-tab" data-filter="unread" role="tab">Belum Dibaca</button>
-          <button class="seg-tab" data-filter="bookmarked" role="tab">Bookmark</button>
-        </div>
-      </div>
-
-      <div id="archive"></div>
-
-      <section class="roadmap-section" id="roadmapSection" aria-label="Peta Jalan Arsip"></section>
-    </section>
-
-    <!-- PAGE 2: READER -->
-    <section id="page-reader" class="page">
-      <div class="reader-shell">
-        <div class="reader-top-bar" id="rActionBar">
-          <button class="back-btn" data-nav="index">&larr; Kembali ke Arsip</button>
-          <div class="reader-tools">
-            <button class="icon-btn" id="btnFontDown" title="Perkecil huruf">A-</button>
-            <button class="icon-btn" id="btnFontUp" title="Perbesar huruf">A+</button>
-            <button class="icon-btn" id="btnFontFamily" title="Ganti jenis huruf">Serif</button>
-            <button class="icon-btn" id="btnFocusMode" title="Mode fokus membaca">Fokus</button>
-            <button class="icon-btn" id="btnBookmark" title="Simpan bookmark">Bookmark</button>
-            <button class="icon-btn" id="btnMarkRead" title="Tandai selesai dibaca">Tandai Selesai</button>
-          </div>
-        </div>
-
-        <header class="reader-header" id="rHeader"></header>
-
-        <div class="reader-layout">
-          <aside class="reader-toc-rail">
-            <nav class="reader-toc" id="rMiniToc" aria-label="Daftar bagian"></nav>
-          </aside>
-
-          <div class="reader-main-col">
-            <article class="story-content" id="rStoryBody"></article>
-
-            <blockquote class="reader-quote" id="rQuotePanel"></blockquote>
-
-            <section class="reader-panel" id="rThemePanel" hidden></section>
-
-            <section class="reader-panel" id="rPhilosophyPanel"></section>
-
-            <section class="reader-panel" id="rNotesBox">
-              <h3>Catatan Pribadi</h3>
-              <textarea class="notes-area" id="rNotes" placeholder="Tulis teori, refleksi, atau detail favoritmu untuk bab ini (tersimpan otomatis di browser)..."></textarea>
-              <div id="notesSaved" class="notes-status"></div>
-            </section>
-
-            <nav class="reader-nav-footer" id="rFooterNav" aria-label="Navigasi bab"></nav>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 3: DRAMATIS PERSONAE -->
-    <section id="page-persons" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1>Dramatis Personae</h1>
-          <p class="subpage-desc">Tokoh-tokoh kunci dari Prolog, Intervallo, hingga Canto X. Klik karakter bertanda dossier untuk membuka profil sastra dan konflik batinnya.</p>
-        </div>
-        <button class="back-btn" data-nav="index">&larr; Arsip</button>
-      </div>
-      <div class="persons-grid" id="personsGrid"></div>
-    </section>
-
-    <!-- PAGE 4: SINNER DETAIL -->
-    <section id="page-sinner-detail" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1 id="sdTitle">Profil Sinner</h1>
-          <p class="subpage-desc" id="sdFocus"></p>
-        </div>
-        <button class="back-btn" data-nav="persons">&larr; Semua Tokoh</button>
-      </div>
-      <div class="lore-stack" id="sdBody"></div>
-    </section>
-
-    <!-- PAGE 5: INTERACTIVE CONSTELLATION GRAPH -->
-    <section id="page-relations" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1>Konstelasi Relasi</h1>
-          <p class="subpage-desc">Jaringan hubungan interaktif antar Sinner, antagonis, dan figur kunci hingga Canto X. Seret simpul untuk mengatur tata letak, arahkan kursor untuk menyorot ikatan, atau klik untuk membuka arsipnya.</p>
-        </div>
-        <button class="back-btn" id="resetGraphBtn">Atur Ulang Simpul</button>
-      </div>
-      <div class="constellation-wrap">
-        <canvas id="constellationCanvas"></canvas>
-        <div class="constellation-hud">
-          <div class="constellation-card" id="constellationInfo">
-            <h3>Pilih Simpul Tokoh</h3>
-            <p>Arahkan kursor atau klik salah satu bintang di konstelasi untuk melihat keterkaitan antar karakter.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 6: TIMELINE -->
-    <section id="page-timeline" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1>Kronologi Inferno</h1>
-          <p class="subpage-desc">Urutan perjalanan bus Mephistopheles secara kronologis — termasuk seluruh 11 Intervallo di antara Canto I hingga Canto X.</p>
-        </div>
-        <button class="back-btn" data-nav="index">&larr; Arsip</button>
-      </div>
-      <div class="timeline-spine" id="timelineWrap"></div>
-    </section>
-
-    <!-- PAGE 7: GLOSSARY -->
-    <section id="page-glossary" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1>Glosarium The City</h1>
-          <p class="subpage-desc">Istilah inti dunia Project Moon — dari Singularity dan Distortion hingga Grand Magasin Sisyphe dan Second Smoke War.</p>
-        </div>
-        <div class="search-wrap" style="max-width:300px;">
-          <span class="search-icon" aria-hidden="true">&#8981;</span>
-          <input type="search" id="glossarySearch" placeholder="Saring istilah...">
-        </div>
-      </div>
-      <div class="glossary-grid" id="glossaryWrap"></div>
-    </section>
-
-    <!-- PAGE 8: QUOTES -->
-    <section id="page-quotes" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1>Galeri Kutipan</h1>
-          <p class="subpage-desc">Kutipan inti dari Prolog, setiap Intervallo, dan Canto I–X.</p>
-        </div>
-        <button class="back-btn" data-nav="index">&larr; Arsip</button>
-      </div>
-      <div class="quotes-grid" id="quotesWrap"></div>
-    </section>
-
-    <!-- PAGE 9: LOBOTOMY CORP -->
-    <section id="page-lobocorp" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1>Lobotomy Corporation</h1>
-          <p class="subpage-desc">Fondasi pertama semesta Project Moon: siklus 50 hari, Cogito, Angela, dan lahirnya Seed of Light.</p>
-        </div>
-        <button class="back-btn" data-nav="index">&larr; Arsip</button>
-      </div>
-      <div class="lore-stack" id="lobocorpContent"></div>
-    </section>
-
-    <!-- PAGE 10: LIBRARY OF RUINA -->
-    <section id="page-libraryruina" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1>Library of Ruina</h1>
-          <p class="subpage-desc">Sekuel langsung White Nights and Dark Days: Perpustakaan Angela, Roland, dan siklus balas dendam di The City.</p>
-        </div>
-        <button class="back-btn" data-nav="index">&larr; Arsip</button>
-      </div>
-      <div class="lore-stack" id="libraryruinaContent"></div>
-    </section>
-
-    <!-- PAGE 11: STATS -->
-    <section id="page-stats" class="page">
-      <div class="subpage-header">
-        <div>
-          <h1>Statistik Arsip</h1>
-          <p class="subpage-desc">Rekam jejak bacaan, bookmark, sorotan teks, dan catatan pribadimu di perangkat ini.</p>
-        </div>
-        <button class="back-btn" id="resetDataBtn">Reset Progres Lokal</button>
-      </div>
-      <div class="stats-grid" id="statsWrap"></div>
-      <div class="reader-panel" style="max-width:100%;">
-        <h3>Bookmark Tersimpan</h3>
-        <div id="bookmarksWrap"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <span>INFERNO — Arsip Naratif Limbus Company · Diperbarui 2026</span>
-    <span>Prolog · 11 Intervallo · Canto I–X · Roadmap 2027</span>
-  </footer>
-
-  <!-- Highlight Popup -->
-  <button id="hlPopup" type="button">Sorot Teks</button>
-
-  <!-- Command Palette (Ctrl+K) -->
-  <div id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
-    <div class="cmd-dialog">
-      <div class="cmd-input-row">
-        <span aria-hidden="true">&#8981;</span>
-        <input type="text" id="cmdInput" placeholder="Cari Canto, Intervallo, tokoh, atau istilah glosarium...">
-        <button class="icon-btn" id="cmdClose" type="button">Esc</button>
-      </div>
-      <div class="cmd-results" id="cmdResults"></div>
+<div id="settingsPopover" class="settings-popover" role="dialog" aria-label="Pengaturan">
+  <div class="settings-row">
+    <span>Ukuran Teks</span>
+    <div class="settings-controls">
+      <button type="button" class="icon-btn" id="popFontDown">A-</button>
+      <button type="button" class="icon-btn" id="popFontUp">A+</button>
     </div>
   </div>
+  <div class="settings-row">
+    <span>Gaya Huruf</span>
+    <button type="button" class="icon-btn" id="popFontFamily">Serif</button>
+  </div>
+  <div class="settings-row">
+    <span>Efek Suara Jam</span>
+    <button type="button" class="icon-btn" id="sfxToggle">Suara: ON</button>
+  </div>
+  <div class="settings-row">
+    <span>Animasi</span>
+    <button type="button" class="icon-btn" id="motionToggle">Gerak: ON</button>
+  </div>
+</div>
 
-  <!-- Jukebox Modal & Mini-Player Dock (managed by player.js) -->
-  <div id="jukeboxModal" role="dialog" aria-modal="true" aria-label="INFERNO OST Jukebox" hidden></div>
-  <div id="miniPlayerDock" aria-label="Pemutar OST Mini" hidden></div>
+<div class="mobile-nav-strip" aria-label="Navigasi seluler">
+  <button type="button" class="nav-link active" data-nav="index">Arsip</button>
+  <button type="button" class="nav-link" data-nav="persons">Tokoh</button>
+  <button type="button" class="nav-link" data-nav="relations">Konstelasi</button>
+  <button type="button" class="nav-link" data-nav="timeline">Kronologi</button>
+  <button type="button" class="nav-link" data-nav="glossary">Glosarium</button>
+  <button type="button" class="nav-link" data-nav="quotes">Kutipan</button>
+  <button type="button" class="nav-link" data-nav="lobocorp">Lobotomy</button>
+  <button type="button" class="nav-link" data-nav="libraryruina">Ruina</button>
+  <button type="button" class="nav-link" data-nav="stats">Statistik</button>
+</div>
 
-  <!-- Toast Notifications -->
-  <div id="toastHost" aria-live="polite"></div>
+<div id="appRoot">
+  <!-- PAGE: INDEX / ARCHIVE -->
+  <section id="page-index" class="page active">
+    <div class="hero-stage">
+      <div class="hero-clock-wrap" aria-hidden="true">
+        <svg class="hero-clock-svg" viewBox="0 0 220 220">
+          <g class="hc-outer">
+            <circle cx="110" cy="110" r="98" fill="none" stroke="#c9a24b" stroke-width="1.2" stroke-dasharray="3 7" opacity="0.7"/>
+            <circle cx="110" cy="110" r="88" fill="none" stroke="#c9a24b" stroke-width="1.6" opacity="0.85"/>
+          </g>
+          <g class="hc-mid">
+            <circle cx="110" cy="110" r="68" fill="none" stroke="#9e2734" stroke-width="1.2" stroke-dasharray="14 8" opacity="0.8"/>
+            <polygon points="110,28 181,151 39,151" fill="none" stroke="#c9a24b" stroke-width="1" opacity="0.38"/>
+            <polygon points="110,192 181,69 39,69" fill="none" stroke="#c9a24b" stroke-width="1" opacity="0.38"/>
+          </g>
+          <g class="hc-ticks" stroke="#e6c373" stroke-width="2" stroke-linecap="round">
+            <line x1="110" y1="22" x2="110" y2="33"/>
+            <line x1="110" y1="187" x2="110" y2="198"/>
+            <line x1="22" y1="110" x2="33" y2="110"/>
+            <line x1="187" y1="110" x2="198" y2="110"/>
+          </g>
+          <line class="hc-hand-min" x1="110" y1="110" x2="110" y2="44" stroke="#efe7d6" stroke-width="2.4" stroke-linecap="round"/>
+          <line class="hc-hand-hr" x1="110" y1="110" x2="152" y2="130" stroke="#9e2734" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="110" cy="110" r="5" fill="#e6c373"/>
+        </svg>
+      </div>
+      <div class="hero-eyebrow">Limbus Company · Arsip Naratif Bahasa Indonesia</div>
+      <h1 class="hero-title">INFERNO</h1>
+      <p class="hero-sub">Kumpulan ringkasan cerita, analisis sastra, dan refleksi filosofis perjalanan Dua Belas Pendosa — dari Prolog, seluruh 11 Intervallo, hingga Canto X: The Gaze Bearing.</p>
+      <div class="hero-stats-row">
+        <span class="hero-stat-pill">22 Bab Lengkap</span>
+        <span class="hero-stat-pill">21 Lagu YouTube OST</span>
+        <span class="hero-stat-pill">13 Profil Sinner</span>
+      </div>
+      <div class="hero-cta-row">
+        <button type="button" class="btn-primary" id="heroStartBtn">Mulai Membaca</button>
+        <button type="button" class="btn-jukebox-hero" id="heroJukeboxBtn">&#9834; Putar OST Jukebox</button>
+      </div>
+    </div>
 
-  <!-- Scripts: GSAP + ScrollTrigger + Anime.js -> content.js -> animations.js -> player.js -> app.js -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
-  <script src="content.js"></script>
-  <script src="animations.js"></script>
-  <script src="player.js"></script>
-  <script src="app.js"></script>
+    <div id="continueBox"></div>
+
+    <div class="archive-toolbar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">&#8981;</span>
+        <input type="search" id="archiveSearch" placeholder="Cari bab, Sinner, lagu tema, atau kata kunci...">
+      </div>
+      <div class="segmented-control" id="arcFilter" role="tablist" aria-label="Filter bab">
+        <button type="button" class="seg-tab active" data-filter="all">Semua (22)</button>
+        <button type="button" class="seg-tab" data-filter="canto">Prolog &amp; Canto</button>
+        <button type="button" class="seg-tab" data-filter="intervallo">Intervallo (11)</button>
+        <button type="button" class="seg-tab" data-filter="bookmark">Bookmark</button>
+        <button type="button" class="seg-tab" data-filter="unread">Belum Dibaca</button>
+      </div>
+    </div>
+
+    <main id="archive"></main>
+    <section class="roadmap-section" id="roadmapSection"></section>
+  </section>
+
+  <!-- PAGE: READER -->
+  <section id="page-reader" class="page">
+    <div class="reader-shell">
+      <div class="reader-top-bar">
+        <button type="button" class="back-btn" data-nav="index">&larr; Kembali ke Arsip</button>
+        <div class="reader-tools">
+          <button type="button" class="icon-btn" id="btnFontDown" title="Perkecil huruf">A-</button>
+          <button type="button" class="icon-btn" id="btnFontUp" title="Perbesar huruf">A+</button>
+          <button type="button" class="icon-btn" id="btnFocusMode" title="Mode fokus membaca">Fokus</button>
+          <button type="button" class="icon-btn" id="btnBookmark" title="Simpan bookmark">Bookmark</button>
+          <button type="button" class="icon-btn" id="btnMarkRead" title="Tandai selesai dibaca">Tandai Selesai</button>
+        </div>
+      </div>
+
+      <header class="reader-header">
+        <div class="reader-emblem" id="rEmblem" aria-hidden="true"></div>
+        <div class="reader-num" id="rNum"></div>
+        <h1 class="reader-title" id="rTitle"></h1>
+        <p class="reader-subtitle" id="rSubtitle"></p>
+        <p class="reader-focus" id="rFocus"></p>
+        <div class="reader-meta-line" id="rMeta"></div>
+      </header>
+
+      <nav class="reader-toc" id="rToc" aria-label="Daftar bagian"></nav>
+      <article class="story-content" id="rStory"></article>
+      <blockquote class="reader-quote" id="rQuote"></blockquote>
+
+      <div class="reader-panel" id="rThemePanel" style="display:none;"></div>
+
+      <div class="reader-panel" id="rPhilosophy"></div>
+
+      <div class="reader-panel">
+        <h3>Catatan Pribadi</h3>
+        <textarea class="notes-area" id="rNotes" placeholder="Tulis teori, refleksi, atau detail favoritmu untuk bab ini (tersimpan otomatis di browser)..."></textarea>
+        <div id="notesSaved" style="font-size:var(--text-sm);color:var(--parchment-dim);margin-top:0.45rem;"></div>
+      </div>
+
+      <div class="reader-nav-footer" id="rFooterNav"></div>
+    </div>
+  </section>
+
+  <!-- PAGE: DRAMATIS PERSONAE -->
+  <section id="page-persons" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Dramatis Personae</h1>
+        <p class="subpage-desc">Dua puluh sembilan tokoh kunci dari Prolog, Intervallo, hingga Canto X. Klik karakter bertanda dossier untuk membuka profil sastra dan konflik batinnya.</p>
+      </div>
+      <button type="button" class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="persons-grid" id="personsGrid"></div>
+  </section>
+
+  <!-- PAGE: SINNER DETAIL -->
+  <section id="page-sinner-detail" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1 id="sdTitle">Dossier Sinner</h1>
+        <p class="subpage-desc" id="sdFocus"></p>
+      </div>
+      <button type="button" class="back-btn" data-nav="persons">&larr; Dramatis Personae</button>
+    </div>
+    <div id="sdBody"></div>
+  </section>
+
+  <!-- PAGE: CONSTELLATION RELATIONS -->
+  <section id="page-relations" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Konstelasi Relasi</h1>
+        <p class="subpage-desc">Jaringan hubungan interaktif antar Sinner, antagonis, dan figur kunci hingga Canto X. Seret simpul untuk mengatur tata letak, atau klik untuk membuka arsipnya.</p>
+      </div>
+      <button type="button" class="back-btn" id="resetGraphBtn">Atur Ulang Simpul</button>
+    </div>
+    <div class="constellation-wrap">
+      <canvas id="constellationCanvas"></canvas>
+      <div class="constellation-hud">
+        <div class="constellation-card" id="constellationInfo">
+          <h3>Pilih Simpul Tokoh</h3>
+          <p>Arahkan kursor atau klik salah satu bintang di konstelasi untuk melihat keterkaitan antar karakter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE: TIMELINE -->
+  <section id="page-timeline" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Kronologi Inferno</h1>
+        <p class="subpage-desc">Urutan perjalanan bus Mephistopheles secara kronologis — termasuk seluruh 11 Intervallo di antara Canto I hingga Canto X.</p>
+      </div>
+      <button type="button" class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="timeline-spine" id="timelineWrap"></div>
+  </section>
+
+  <!-- PAGE: GLOSSARY -->
+  <section id="page-glossary" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Glosarium The City</h1>
+        <p class="subpage-desc">Istilah inti dunia Project Moon — dari Singularity dan Distortion hingga Grand Magasin Sisyphe dan Second Smoke War.</p>
+      </div>
+      <div class="search-wrap" style="max-width:300px;">
+        <span class="search-icon" aria-hidden="true">&#8981;</span>
+        <input type="search" id="glossarySearch" placeholder="Saring istilah...">
+      </div>
+    </div>
+    <div class="glossary-grid" id="glossaryWrap"></div>
+  </section>
+
+  <!-- PAGE: QUOTES -->
+  <section id="page-quotes" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Galeri Kutipan</h1>
+        <p class="subpage-desc">Dua puluh dua kutipan inti dari Prolog, setiap Intervallo, dan Canto I–X.</p>
+      </div>
+      <button type="button" class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="quotes-grid" id="quotesWrap"></div>
+  </section>
+
+  <!-- PAGE: LOBOTOMY CORP -->
+  <section id="page-lobocorp" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Lobotomy Corporation</h1>
+        <p class="subpage-desc">Fondasi pertama semesta Project Moon: siklus 50 hari, Cogito, Angela, dan lahirnya Seed of Light.</p>
+      </div>
+      <button type="button" class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="lore-stack" id="lobocorpContent"></div>
+    <div id="lobocorpOst"></div>
+  </section>
+
+  <!-- PAGE: LIBRARY OF RUINA -->
+  <section id="page-libraryruina" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Library of Ruina</h1>
+        <p class="subpage-desc">Sekuel langsung White Nights and Dark Days: Perpustakaan Angela, Roland, dan siklus balas dendam di The City.</p>
+      </div>
+      <button type="button" class="back-btn" data-nav="index">&larr; Arsip</button>
+    </div>
+    <div class="lore-stack" id="libraryruinaContent"></div>
+    <div id="libraryruinaOst"></div>
+  </section>
+
+  <!-- PAGE: STATS -->
+  <section id="page-stats" class="page">
+    <div class="subpage-header">
+      <div>
+        <h1>Statistik Arsip</h1>
+        <p class="subpage-desc">Rekam jejak bacaan, bookmark, sorotan teks, dan catatan pribadimu di perangkat ini.</p>
+      </div>
+      <button type="button" class="back-btn" id="resetDataBtn">Reset Progres Lokal</button>
+    </div>
+    <div class="stats-grid" id="statsWrap"></div>
+    <div class="reader-panel" style="max-width:100%;">
+      <h3>Bookmark Tersimpan</h3>
+      <div id="bookmarksWrap"></div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <span>INFERNO — Arsip Naratif Limbus Company · Diperbarui Desember 2026</span>
+  <span>Prolog · 11 Intervallo · Canto I–X · 21 YouTube OST</span>
+</footer>
+
+<!-- Highlight Popup -->
+<button id="hlPopup" type="button">Sorot Teks</button>
+
+<!-- Command Palette (Ctrl+K) -->
+<div id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+  <div class="cmd-dialog">
+    <div class="cmd-input-row">
+      <span aria-hidden="true">&#8981;</span>
+      <input type="text" id="cmdInput" placeholder="Cari Canto, Intervallo, lagu, tokoh, atau istilah glosarium...">
+      <button type="button" class="icon-btn" id="cmdClose">Esc</button>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<!-- OST Jukebox Drawer -->
+<div id="jukeboxModal" role="dialog" aria-modal="true" aria-label="OST Jukebox">
+  <div class="jukebox-backdrop"></div>
+  <div class="jukebox-drawer">
+    <div class="jukebox-header">
+      <div>
+        <div class="jukebox-eyebrow">Arsip Audio Project Moon</div>
+        <h2 class="jukebox-title" id="jukeboxTitle">OST Jukebox</h2>
+      </div>
+      <button type="button" class="icon-btn" id="jukeboxCloseBtn" aria-label="Tutup Jukebox">&times;</button>
+    </div>
+    <div class="jukebox-toolbar">
+      <input type="search" class="jukebox-search" id="jukeboxSearch" placeholder="Cari judul lagu, artis, atau bab...">
+      <div class="jukebox-era-pills" id="jukeboxEraPills"></div>
+    </div>
+    <div class="jukebox-body" id="jukeboxBody"></div>
+  </div>
+</div>
+
+<!-- Floating Mini-Player Dock -->
+<div id="miniPlayerDock" aria-label="Mini-Player OST"></div>
+
+<div id="toastContainer" aria-live="polite"></div>
+
+<!-- Animation Engines: GSAP 3 + ScrollTrigger + Anime.js -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="content.js"></script>
+<script src="animations.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

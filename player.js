@@ -1,706 +1,437 @@
-(function (global) {
+/* ============================================================
+   INFERNO — YouTube Soundtrack & Jukebox Controller (window.InfernoPlayer)
+   ============================================================ */
+(function () {
   'use strict';
 
-  const STORAGE_LOOP = 'limbus-loop';
-  const STORAGE_AUTOPLAY = 'limbus-autoplay';
+  const LS_LOOP = 'limbus-loop';
+  const LS_AUTOPLAY = 'limbus-autoplay';
 
-  const state = {
-    initialized: false,
-    ytApiReady: false,
-    ytApiLoading: false,
-    ytPlayer: null,
-    miniYtPlayer: null,
-    currentTrack: null,
-    currentCanto: null,
-    isPlaying: false,
-    isDocked: false,
-    loop: true,
-    autoplay: false,
-    chapterMountEl: null,
-    jukeboxOpen: false,
-    jukeboxFilter: '',
-    jukeboxEra: 'ALL',
-    options: {}
-  };
+  let loopEnabled = localStorage.getItem(LS_LOOP) !== 'false';
+  let autoplayEnabled = localStorage.getItem(LS_AUTOPLAY) === 'true';
+  let currentChapterMount = null;
+  let currentCanto = null;
+  let currentTrack = null; // { title, artist, videoId, note, chapterId }
+  let dockedTrack = null;
+  let dockCollapsed = false;
+  let jukeboxEra = 'Semua';
+  let jukeboxQuery = '';
+  let onOpenChapterCb = null;
 
-  function readBoolStorage(key, defaultVal) {
-    try {
-      const val = global.localStorage.getItem(key);
-      if (val === null) return defaultVal;
-      return val === 'true';
-    } catch (_) {
-      return defaultVal;
-    }
-  }
-
-  function writeBoolStorage(key, val) {
-    try {
-      global.localStorage.setItem(key, val ? 'true' : 'false');
-    } catch (_) {
-      // Ignore storage errors in restricted contexts
-    }
-  }
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function buildEmbedUrl(videoId, { autoplay, loop }) {
-    const params = new URLSearchParams({
-      autoplay: autoplay ? '1' : '0',
-      playsinline: '1',
-      loop: loop ? '1' : '0',
-      rel: '0',
-      modestbranding: '1',
-      enablejsapi: '1'
-    });
-    if (loop) {
-      params.set('playlist', videoId);
-    }
-    return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
-  }
-
-  function loadYouTubeIframeAPI() {
-    if (global.YT && global.YT.Player) {
-      state.ytApiReady = true;
-      return;
-    }
-    if (state.ytApiLoading) return;
-    state.ytApiLoading = true;
-
-    const prevCallback = global.onYouTubeIframeAPIReady;
-    global.onYouTubeIframeAPIReady = function () {
-      state.ytApiReady = true;
-      state.ytApiLoading = false;
-      if (typeof prevCallback === 'function') {
-        try { prevCallback(); } catch (_) {}
+  function getAllTracks() {
+    const map = new Map();
+    const list = Array.isArray(window.SOUNDTRACKS) ? window.SOUNDTRACKS : [];
+    for (const t of list) {
+      if (t && t.videoId && !map.has(t.videoId)) {
+        map.set(t.videoId, { ...t });
       }
-      attachYTPlayerIfNeeded();
-    };
-
-    const existing = document.querySelector('script[src*="youtube.com/iframe_api"]');
-    if (!existing) {
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      tag.async = true;
-      document.head.appendChild(tag);
     }
-  }
-
-  function attachYTPlayerIfNeeded() {
-    if (!state.ytApiReady || !global.YT || !global.YT.Player) return;
-
-    const chapterIframe = document.getElementById('infernoChapterIframe');
-    if (chapterIframe && !state.ytPlayer) {
-      try {
-        state.ytPlayer = new global.YT.Player('infernoChapterIframe', {
-          events: {
-            onStateChange: function (e) {
-              if (e.data === global.YT.PlayerState.PLAYING) {
-                setPlayingState(true, state.currentTrack?.accent);
-              } else if (
-                e.data === global.YT.PlayerState.PAUSED ||
-                e.data === global.YT.PlayerState.ENDED
-              ) {
-                setPlayingState(false);
-              }
-            }
-          }
+    const cantos = Array.isArray(window.CANTOS) ? window.CANTOS : [];
+    for (const c of cantos) {
+      if (c && c.videoId && !map.has(c.videoId)) {
+        map.set(c.videoId, {
+          id: 'canto-' + c.id,
+          era: c.group === 'intervallo' ? 'Limbus Company — Intervallo' : 'Limbus Company — Prolog & Canto',
+          title: c.song || c.title,
+          artist: c.songArtist || 'Mili',
+          chapterId: c.id,
+          videoId: c.videoId,
+          note: c.songNote || c.num
         });
-      } catch (_) {}
-    }
-
-    const miniIframe = document.getElementById('infernoMiniIframe');
-    if (miniIframe && !state.miniYtPlayer) {
-      try {
-        state.miniYtPlayer = new global.YT.Player('infernoMiniIframe', {
-          events: {
-            onStateChange: function (e) {
-              if (e.data === global.YT.PlayerState.PLAYING) {
-                setPlayingState(true, state.currentTrack?.accent);
-              } else if (
-                e.data === global.YT.PlayerState.PAUSED ||
-                e.data === global.YT.PlayerState.ENDED
-              ) {
-                setPlayingState(false);
-              }
-            }
-          }
-        });
-      } catch (_) {}
-    }
-  }
-
-  function setPlayingState(playing, accent) {
-    state.isPlaying = Boolean(playing);
-    const color = accent || state.currentTrack?.accent || '#c9a24b';
-    if (global.InfernoMotion && typeof global.InfernoMotion.setAudioPlaying === 'function') {
-      global.InfernoMotion.setAudioPlaying(state.isPlaying, color);
-    }
-    updatePlayButtonsUI();
-  }
-
-  function sendIframeCommand(iframeEl, func) {
-    if (!iframeEl || !iframeEl.contentWindow) return;
-    try {
-      iframeEl.contentWindow.postMessage(
-        JSON.stringify({ event: 'command', func: func, args: '' }),
-        '*'
-      );
-    } catch (_) {}
-  }
-
-  function togglePlayPause() {
-    const targetPlayer = state.isDocked ? state.miniYtPlayer : state.ytPlayer;
-    const targetIframe = document.getElementById(
-      state.isDocked ? 'infernoMiniIframe' : 'infernoChapterIframe'
-    );
-
-    if (state.isPlaying) {
-      if (targetPlayer && typeof targetPlayer.pauseVideo === 'function') {
-        targetPlayer.pauseVideo();
-      } else {
-        sendIframeCommand(targetIframe, 'pauseVideo');
       }
-      setPlayingState(false);
-    } else {
-      if (targetPlayer && typeof targetPlayer.playVideo === 'function') {
-        targetPlayer.playVideo();
-      } else {
-        sendIframeCommand(targetIframe, 'playVideo');
-      }
-      setPlayingState(true, state.currentTrack?.accent);
     }
+    return Array.from(map.values());
   }
 
-  function updatePlayButtonsUI() {
-    const chapterBtn = document.getElementById('btnChapterPlayPause');
-    if (chapterBtn) {
-      chapterBtn.textContent = state.isPlaying ? '⏸ Jeda' : '▶ Putar';
-      chapterBtn.setAttribute('aria-pressed', state.isPlaying ? 'true' : 'false');
-    }
-    const miniBtn = document.getElementById('btnMiniPlayPause');
-    if (miniBtn) {
-      miniBtn.textContent = state.isPlaying ? '⏸' : '▶';
-      miniBtn.setAttribute('aria-label', state.isPlaying ? 'Jeda' : 'Putar');
-    }
+  function buildEmbedUrl(videoId, forceAutoplay) {
+    const auto = forceAutoplay || autoplayEnabled ? 1 : 0;
+    const loop = loopEnabled ? 1 : 0;
+    const params = [
+      `autoplay=${auto}`,
+      'playsinline=1',
+      `loop=${loop}`,
+      `playlist=${encodeURIComponent(videoId)}`,
+      'rel=0',
+      'modestbranding=1',
+      'enablejsapi=1'
+    ].join('&');
+    return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params}`;
   }
 
-  function getTracksForCanto(canto) {
-    if (!canto) return [];
-    if (Array.isArray(canto.tracks) && canto.tracks.length > 0) {
-      return canto.tracks
-        .filter((t) => t && t.videoId)
-        .map((t) => ({
-          title: t.title || canto.song || 'Tema Musik',
-          artist: t.artist || canto.songArtist || 'Project Moon / Mili',
-          role: t.role || '',
-          note: t.note || canto.songNote || '',
-          videoId: t.videoId,
-          accent: canto.accent || '#c9a24b',
-          source: canto.num ? `${canto.num} — ${canto.title}` : canto.title
-        }));
-    }
-    if (canto.videoId) {
-      return [
-        {
-          title: canto.song || 'Tema Musik',
-          artist: canto.songArtist || 'Project Moon / Mili',
-          role: 'Tema Utama',
-          note: canto.songNote || '',
-          videoId: canto.videoId,
-          accent: canto.accent || '#c9a24b',
-          source: canto.num ? `${canto.num} — ${canto.title}` : canto.title
-        }
-      ];
-    }
-    return [];
-  }
-
-  function destroyChapterIframe() {
-    if (state.ytPlayer && typeof state.ytPlayer.destroy === 'function') {
-      try { state.ytPlayer.destroy(); } catch (_) {}
-    }
-    state.ytPlayer = null;
-    const mount = document.getElementById('playerMount');
-    if (mount) {
-      mount.innerHTML = '';
-    }
-  }
-
-  function destroyMiniIframe() {
-    if (state.miniYtPlayer && typeof state.miniYtPlayer.destroy === 'function') {
-      try { state.miniYtPlayer.destroy(); } catch (_) {}
-    }
-    state.miniYtPlayer = null;
-    const dock = document.getElementById('miniPlayerDock');
-    if (dock) {
-      dock.innerHTML = '';
-      dock.classList.remove('active', 'show');
-      dock.hidden = true;
-    }
-    state.isDocked = false;
-  }
-
-  function renderChapterIframe(track) {
-    const mount = document.getElementById('playerMount');
-    if (!mount || !track || !track.videoId) return;
-
-    // Ensure two YouTube videos never play simultaneously
-    if (state.isDocked) {
-      destroyMiniIframe();
-    }
-    destroyChapterIframe();
-
+  function createIframe(videoId, title, forceAutoplay) {
     const iframe = document.createElement('iframe');
-    iframe.id = 'infernoChapterIframe';
-    iframe.title = track.title || 'Tema Musik';
+    iframe.src = buildEmbedUrl(videoId, forceAutoplay);
+    iframe.title = title || 'Limbus Company YouTube Soundtrack';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
     iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
     iframe.setAttribute('allowfullscreen', '');
-    iframe.src = buildEmbedUrl(track.videoId, {
-      autoplay: state.autoplay,
-      loop: state.loop
-    });
-    mount.appendChild(iframe);
-
-    state.currentTrack = track;
-    if (state.autoplay) {
-      setPlayingState(true, track.accent);
-    } else {
-      setPlayingState(false);
-    }
-    attachYTPlayerIfNeeded();
+    return iframe;
   }
 
-  function mountChapterPlayer(mountEl, canto) {
-    const target = mountEl || document.getElementById('rThemePanel');
-    if (!target) return;
-
-    state.chapterMountEl = target;
-    state.currentCanto = canto;
-    const tracks = getTracksForCanto(canto);
-
-    if (tracks.length === 0) {
-      destroyChapterIframe();
-      target.innerHTML = `
-        <div class="theme-panel-label">Tema Musik</div>
-        <p class="no-song">Belum ada tema musik terverifikasi untuk bab ini.</p>
-      `;
-      if (!state.isDocked) {
-        setPlayingState(false);
-      }
-      return;
-    }
-
-    const activeTrack = tracks[0];
-    const pillsHtml =
-      tracks.length > 1
-        ? `<div class="theme-track-pills" role="tablist" aria-label="Pilih Trek">
-            ${tracks
-              .map(
-                (t, idx) => `
-              <button type="button" class="theme-track-pill${idx === 0 ? ' active' : ''}" data-track-idx="${idx}">
-                ${escapeHtml(t.title)}${t.role ? ` <span class="pill-role">(${escapeHtml(t.role)})</span>` : ''}
-              </button>`
-              )
-              .join('')}
-          </div>`
-        : '';
-
-    target.innerHTML = `
-      <div class="theme-panel-header">
-        <div class="theme-panel-label">Tema Musik</div>
-        <div class="theme-panel-song" id="themeTrackTitle">${escapeHtml(activeTrack.title)}</div>
-        <div class="theme-panel-artist" id="themeTrackArtist">${escapeHtml(activeTrack.artist)}</div>
-        <div class="theme-panel-note" id="themeTrackNote">${escapeHtml(activeTrack.note)}</div>
-      </div>
-      ${pillsHtml}
-      <div class="player-box ratio-16x9" id="playerMount"></div>
-      <div class="player-controls" id="chapterPlayerControls">
-        <button type="button" class="player-btn" id="btnChapterPlayPause" aria-pressed="false">▶ Putar</button>
-        <button type="button" class="player-btn${state.loop ? ' active' : ''}" id="btnChapterLoop" aria-pressed="${state.loop ? 'true' : 'false'}">
-          🔁 Loop: ${state.loop ? 'ON' : 'OFF'}
-        </button>
-        <button type="button" class="player-btn${state.autoplay ? ' active' : ''}" id="btnChapterAutoplay" aria-pressed="${state.autoplay ? 'true' : 'false'}">
-          ⚡ Autoplay: ${state.autoplay ? 'ON' : 'OFF'}
-        </button>
-        <button type="button" class="player-btn" id="btnDockMiniPlayer">📌 Putar di Mini-Player</button>
-        <a class="player-btn player-ext-link" id="linkOpenYoutube" href="https://www.youtube.com/watch?v=${encodeURIComponent(activeTrack.videoId)}" target="_blank" rel="noopener noreferrer">
-          Buka di YouTube ↗
-        </a>
-      </div>
-    `;
-
-    renderChapterIframe(activeTrack);
-
-    // Wire track selector pills
-    target.querySelectorAll('.theme-track-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-track-idx'));
-        const chosen = tracks[idx];
-        if (!chosen) return;
-
-        target.querySelectorAll('.theme-track-pill').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const titleEl = document.getElementById('themeTrackTitle');
-        const artistEl = document.getElementById('themeTrackArtist');
-        const noteEl = document.getElementById('themeTrackNote');
-        const ytLink = document.getElementById('linkOpenYoutube');
-        if (titleEl) titleEl.textContent = chosen.title;
-        if (artistEl) artistEl.textContent = chosen.artist;
-        if (noteEl) noteEl.textContent = chosen.note;
-        if (ytLink) ytLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(chosen.videoId)}`;
-
-        renderChapterIframe(chosen);
-      });
-    });
-
-    // Wire controls
-    const btnPlay = document.getElementById('btnChapterPlayPause');
-    if (btnPlay) {
-      btnPlay.addEventListener('click', () => {
-        state.isDocked = false;
-        togglePlayPause();
-      });
-    }
-
-    const btnLoop = document.getElementById('btnChapterLoop');
-    if (btnLoop) {
-      btnLoop.addEventListener('click', () => {
-        state.loop = !state.loop;
-        writeBoolStorage(STORAGE_LOOP, state.loop);
-        btnLoop.classList.toggle('active', state.loop);
-        btnLoop.setAttribute('aria-pressed', state.loop ? 'true' : 'false');
-        btnLoop.textContent = `🔁 Loop: ${state.loop ? 'ON' : 'OFF'}`;
-        if (state.currentTrack && !state.isDocked) {
-          renderChapterIframe(state.currentTrack);
-        }
-      });
-    }
-
-    const btnAuto = document.getElementById('btnChapterAutoplay');
-    if (btnAuto) {
-      btnAuto.addEventListener('click', () => {
-        state.autoplay = !state.autoplay;
-        writeBoolStorage(STORAGE_AUTOPLAY, state.autoplay);
-        btnAuto.classList.toggle('active', state.autoplay);
-        btnAuto.setAttribute('aria-pressed', state.autoplay ? 'true' : 'false');
-        btnAuto.textContent = `⚡ Autoplay: ${state.autoplay ? 'ON' : 'OFF'}`;
-      });
-    }
-
-    const btnDock = document.getElementById('btnDockMiniPlayer');
-    if (btnDock) {
-      btnDock.addEventListener('click', () => {
-        if (state.currentTrack) {
-          playTrack(state.currentTrack);
-        }
-      });
-    }
-  }
-
-  function renderMiniPlayer(track) {
-    let dock = document.getElementById('miniPlayerDock');
-    if (!dock) {
-      dock = document.createElement('aside');
-      dock.id = 'miniPlayerDock';
-      document.body.appendChild(dock);
-    }
-
-    destroyChapterIframe();
-    if (state.miniYtPlayer && typeof state.miniYtPlayer.destroy === 'function') {
-      try { state.miniYtPlayer.destroy(); } catch (_) {}
-      state.miniYtPlayer = null;
-    }
-
-    state.isDocked = true;
-    state.currentTrack = track;
-
-    dock.hidden = false;
-    dock.classList.add('active', 'show');
-    dock.innerHTML = `
-      <div class="mini-player-inner">
-        <div class="mini-player-video">
-          <iframe
-            id="infernoMiniIframe"
-            title="${escapeHtml(track.title)}"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowfullscreen
-            src="${buildEmbedUrl(track.videoId, { autoplay: true, loop: state.loop })}">
-          </iframe>
-        </div>
-        <div class="mini-player-meta">
-          <div class="mini-player-title">${escapeHtml(track.title)}</div>
-          <div class="mini-player-artist">${escapeHtml(track.artist || 'Project Moon / Mili')}</div>
-        </div>
-        <div class="mini-player-actions">
-          <button type="button" class="mini-btn" id="btnMiniPlayPause" aria-label="Jeda">⏸</button>
-          <a class="mini-btn" href="https://www.youtube.com/watch?v=${encodeURIComponent(track.videoId)}" target="_blank" rel="noopener noreferrer" title="Buka di YouTube">↗</a>
-          <button type="button" class="mini-btn" id="btnMiniClose" aria-label="Tutup Mini-Player">✕</button>
-        </div>
-      </div>
-    `;
-
-    const btnPlay = document.getElementById('btnMiniPlayPause');
-    if (btnPlay) {
-      btnPlay.addEventListener('click', togglePlayPause);
-    }
-    const btnClose = document.getElementById('btnMiniClose');
-    if (btnClose) {
-      btnClose.addEventListener('click', () => {
-        destroyMiniIframe();
-        setPlayingState(false);
-      });
-    }
-
-    setPlayingState(true, track.accent);
-    attachYTPlayerIfNeeded();
-  }
-
-  function playTrack(trackObj) {
-    if (!trackObj || !trackObj.videoId) return;
-    renderMiniPlayer(trackObj);
+  function updateNavbarCount() {
+    const badge = document.getElementById('jukeboxCount');
+    if (badge) badge.textContent = String(getAllTracks().length);
   }
 
   function stopChapterPlayer() {
-    destroyChapterIframe();
-    if (!state.isDocked) {
-      setPlayingState(false);
+    if (currentChapterMount) {
+      const frame = currentChapterMount.querySelector('.yt-player-frame');
+      if (frame) frame.innerHTML = '';
     }
   }
 
-  function collectAllTracks() {
-    const seen = new Set();
-    const list = [];
+  function renderChapterTheater(panelEl, canto, track) {
+    currentChapterMount = panelEl;
+    currentCanto = canto;
+    currentTrack = track;
 
-    if (Array.isArray(global.SOUNDTRACKS)) {
-      global.SOUNDTRACKS.forEach((t) => {
-        if (!t || !t.videoId || seen.has(t.videoId)) return;
-        seen.add(t.videoId);
-        list.push({
-          title: t.title || 'Untitled Track',
-          artist: t.artist || 'Project Moon / Mili',
-          era: t.era || 'Limbus Company',
-          source: t.source || t.canto || '',
-          note: t.note || '',
-          videoId: t.videoId,
-          accent: t.accent || '#c9a24b'
-        });
-      });
-    }
+    const isDockedHere = dockedTrack && dockedTrack.videoId === track.videoId;
+    const tracksList = Array.isArray(canto.tracks) && canto.tracks.length ? canto.tracks : null;
 
-    if (Array.isArray(global.CANTOS)) {
-      global.CANTOS.forEach((c) => {
-        if (!c) return;
-        const era =
-          c.group === 'intervallo'
-            ? 'Limbus Company — Intervallo'
-            : 'Limbus Company — Prolog & Canto';
-        const cantoTracks = getTracksForCanto(c);
-        cantoTracks.forEach((t) => {
-          if (!t.videoId || seen.has(t.videoId)) return;
-          seen.add(t.videoId);
-          list.push({
-            title: t.title,
-            artist: t.artist,
-            era: era,
-            source: t.source,
-            note: t.note,
-            videoId: t.videoId,
-            accent: t.accent
-          });
-        });
-      });
-    }
-
-    return list;
-  }
-
-  function renderJukeboxContent() {
-    const modal = document.getElementById('jukeboxModal');
-    if (!modal) return;
-
-    const allTracks = collectAllTracks();
-    const eras = ['ALL', ...Array.from(new Set(allTracks.map((t) => t.era)))];
-    const query = state.jukeboxFilter.trim().toLowerCase();
-
-    const filtered = allTracks.filter((t) => {
-      if (state.jukeboxEra !== 'ALL' && t.era !== state.jukeboxEra) return false;
-      if (!query) return true;
-      return (
-        t.title.toLowerCase().includes(query) ||
-        t.artist.toLowerCase().includes(query) ||
-        t.source.toLowerCase().includes(query) ||
-        t.era.toLowerCase().includes(query)
-      );
-    });
-
-    const grouped = new Map();
-    filtered.forEach((t) => {
-      if (!grouped.has(t.era)) grouped.set(t.era, []);
-      grouped.get(t.era).push(t);
-    });
-
-    let groupsHtml = '';
-    if (grouped.size === 0) {
-      groupsHtml = `<p class="jukebox-empty">Tidak ada lagu yang cocok dengan pencarian.</p>`;
-    } else {
-      grouped.forEach((tracks, eraName) => {
-        groupsHtml += `
-          <section class="jukebox-era-group">
-            <h3 class="jukebox-era-title">${escapeHtml(eraName)}</h3>
-            <div class="jukebox-track-list">
-              ${tracks
-                .map((t) => {
-                  const isActive = state.currentTrack && state.currentTrack.videoId === t.videoId;
-                  return `
-                    <button type="button" class="jukebox-track-item${isActive ? ' active' : ''}" data-video-id="${escapeHtml(t.videoId)}">
-                      <div class="jukebox-track-main">
-                        <span class="jukebox-track-title">${escapeHtml(t.title)}</span>
-                        <span class="jukebox-track-artist">${escapeHtml(t.artist)}${t.source ? ` · ${escapeHtml(t.source)}` : ''}</span>
-                      </div>
-                      <span class="jukebox-track-play">${isActive && state.isPlaying ? '⏸' : '▶'}</span>
-                    </button>`;
-                })
-                .join('')}
-            </div>
-          </section>
-        `;
-      });
-    }
-
-    modal.innerHTML = `
-      <div class="jukebox-backdrop" data-jukebox-close="true"></div>
-      <div class="jukebox-drawer" role="dialog" aria-modal="true" aria-label="OST Jukebox">
-        <header class="jukebox-header">
+    panelEl.style.display = 'block';
+    panelEl.innerHTML = `
+      <div class="theme-theater">
+        <div class="theme-theater-header">
           <div>
-            <div class="jukebox-eyebrow">Arsip Audio Project Moon</div>
-            <h2 class="jukebox-title">OST Jukebox (${allTracks.length} Lagu)</h2>
+            <div class="theme-eyebrow">Tema Musik · YouTube OST</div>
+            <div class="theme-track-title">${track.title}</div>
+            <div class="theme-track-artist">${track.artist || 'Mili'}</div>
           </div>
-          <button type="button" class="jukebox-close-btn" id="btnCloseJukebox" aria-label="Tutup Jukebox">✕</button>
-        </header>
-        <div class="jukebox-toolbar">
-          <input type="search" id="jukeboxSearchInput" class="jukebox-search" placeholder="Cari judul lagu, artis, atau Canto..." value="${escapeHtml(state.jukeboxFilter)}" />
-          <div class="jukebox-era-pills">
-            ${eras
-              .map(
-                (era) => `
-              <button type="button" class="jukebox-era-pill${state.jukeboxEra === era ? ' active' : ''}" data-era="${escapeHtml(era)}">
-                ${era === 'ALL' ? 'Semua Era' : escapeHtml(era)}
-              </button>`
-              )
-              .join('')}
+          <div class="audio-eq ${isDockedHere ? 'playing' : ''}" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
-        <div class="jukebox-body">${groupsHtml}</div>
+        ${track.note ? `<p class="theme-track-note">${track.note}</p>` : ''}
+        ${tracksList ? `
+          <div class="track-pills">
+            ${tracksList.map((t, idx) => `
+              <button type="button" class="track-pill ${t.videoId === track.videoId ? 'active' : ''}" data-track-idx="${idx}">
+                ♪ ${t.title}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${isDockedHere ? `
+          <div class="yt-docked-placeholder">
+            <p>Lagu ini sedang diputar di <strong>Mini-Player Dock</strong>.</p>
+            <button type="button" class="player-btn active" id="btnRestoreFromDock">Kembalikan ke Halaman</button>
+          </div>
+        ` : `<div class="yt-player-frame" id="chapterYtFrame"></div>`}
+        <div class="player-controls">
+          <button type="button" class="player-btn ${loopEnabled ? 'active' : ''}" id="btnToggleLoop">Loop: ${loopEnabled ? 'ON' : 'OFF'}</button>
+          <button type="button" class="player-btn ${autoplayEnabled ? 'active' : ''}" id="btnToggleAuto">Autoplay: ${autoplayEnabled ? 'ON' : 'OFF'}</button>
+          <button type="button" class="player-btn" id="btnDockMini">Putar di Mini-Player</button>
+          <a class="player-btn" href="https://www.youtube.com/watch?v=${encodeURIComponent(track.videoId)}" target="_blank" rel="noopener noreferrer">Buka di YouTube &#8599;</a>
+        </div>
       </div>
     `;
 
-    const closeBtn = document.getElementById('btnCloseJukebox');
-    if (closeBtn) closeBtn.addEventListener('click', closeJukebox);
+    if (!isDockedHere) {
+      const frameBox = panelEl.querySelector('#chapterYtFrame');
+      if (frameBox) frameBox.appendChild(createIframe(track.videoId, track.title, false));
+    } else {
+      const restoreBtn = panelEl.querySelector('#btnRestoreFromDock');
+      if (restoreBtn) {
+        restoreBtn.onclick = () => {
+          closeMiniPlayer();
+          renderChapterTheater(panelEl, canto, track);
+        };
+      }
+    }
 
-    modal.querySelectorAll('[data-jukebox-close="true"]').forEach((el) => {
-      el.addEventListener('click', closeJukebox);
-    });
-
-    const searchInput = document.getElementById('jukeboxSearchInput');
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        state.jukeboxFilter = e.target.value;
-        renderJukeboxContent();
-        const freshInput = document.getElementById('jukeboxSearchInput');
-        if (freshInput) {
-          freshInput.focus();
-          freshInput.setSelectionRange(freshInput.value.length, freshInput.value.length);
-        }
+    if (tracksList) {
+      panelEl.querySelectorAll('.track-pill').forEach(btn => {
+        btn.onclick = () => {
+          const picked = tracksList[Number(btn.dataset.trackIdx)];
+          if (picked && picked.videoId) {
+            renderChapterTheater(panelEl, canto, { ...picked, chapterId: canto.id });
+          }
+        };
       });
     }
 
-    modal.querySelectorAll('.jukebox-era-pill').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.jukeboxEra = btn.getAttribute('data-era') || 'ALL';
-        renderJukeboxContent();
+    const loopBtn = panelEl.querySelector('#btnToggleLoop');
+    if (loopBtn) {
+      loopBtn.onclick = () => {
+        loopEnabled = !loopEnabled;
+        localStorage.setItem(LS_LOOP, String(loopEnabled));
+        renderChapterTheater(panelEl, canto, track);
+      };
+    }
+
+    const autoBtn = panelEl.querySelector('#btnToggleAuto');
+    if (autoBtn) {
+      autoBtn.onclick = () => {
+        autoplayEnabled = !autoplayEnabled;
+        localStorage.setItem(LS_AUTOPLAY, String(autoplayEnabled));
+        renderChapterTheater(panelEl, canto, track);
+      };
+    }
+
+    const dockBtn = panelEl.querySelector('#btnDockMini');
+    if (dockBtn) {
+      dockBtn.onclick = () => {
+        playInMiniPlayer(track);
+        renderChapterTheater(panelEl, canto, track);
+      };
+    }
+  }
+
+  function mountChapterPlayer(panelEl, canto) {
+    if (!panelEl) return;
+    stopChapterPlayer();
+    currentChapterMount = panelEl;
+    currentCanto = canto;
+
+    if (!canto || !canto.videoId) {
+      panelEl.style.display = 'block';
+      panelEl.innerHTML = `
+        <div class="theme-theater">
+          <div class="theme-eyebrow">Tema Musik</div>
+          <p class="theme-track-note">Belum ada lagu tema YouTube khusus untuk bab ini. Kamu tetap bisa memutar seluruh soundtrack Project Moon lewat Jukebox.</p>
+          <div class="player-controls">
+            <button type="button" class="player-btn active" id="btnOpenJukeboxInline">&#9834; Buka OST Jukebox</button>
+          </div>
+        </div>
+      `;
+      const jbBtn = panelEl.querySelector('#btnOpenJukeboxInline');
+      if (jbBtn) jbBtn.onclick = () => openJukebox();
+      return;
+    }
+
+    const track = {
+      title: canto.song || canto.title,
+      artist: canto.songArtist || 'Mili',
+      videoId: canto.videoId,
+      note: canto.songNote || '',
+      chapterId: canto.id
+    };
+    renderChapterTheater(panelEl, canto, track);
+  }
+
+  function playInMiniPlayer(trackObj) {
+    if (!trackObj || !trackObj.videoId) return;
+    stopChapterPlayer();
+    dockedTrack = { ...trackObj };
+    dockCollapsed = false;
+
+    const dock = document.getElementById('miniPlayerDock');
+    if (!dock) return;
+    dock.classList.add('open');
+    dock.innerHTML = `
+      <div class="mini-dock-head">
+        <div class="audio-eq playing" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="mini-dock-meta">
+          <div class="mini-dock-title">${trackObj.title}</div>
+          <div class="mini-dock-artist">${trackObj.artist || 'Mili'}</div>
+        </div>
+        <div class="mini-dock-actions">
+          ${trackObj.chapterId ? `<button type="button" class="mini-dock-btn" id="miniOpenChap" title="Buka bab">Bab</button>` : ''}
+          <button type="button" class="mini-dock-btn" id="miniToggleCollapse" title="Lipat/Buka video">_</button>
+          <button type="button" class="mini-dock-btn" id="miniClose" title="Tutup player">&times;</button>
+        </div>
+      </div>
+      <div class="mini-dock-video" id="miniDockVideo"></div>
+    `;
+
+    const videoBox = dock.querySelector('#miniDockVideo');
+    if (videoBox) videoBox.appendChild(createIframe(trackObj.videoId, trackObj.title, true));
+
+    const openChapBtn = dock.querySelector('#miniOpenChap');
+    if (openChapBtn && typeof onOpenChapterCb === 'function') {
+      openChapBtn.onclick = () => onOpenChapterCb(trackObj.chapterId);
+    }
+
+    const colBtn = dock.querySelector('#miniToggleCollapse');
+    if (colBtn) {
+      colBtn.onclick = () => {
+        dockCollapsed = !dockCollapsed;
+        videoBox.classList.toggle('collapsed', dockCollapsed);
+      };
+    }
+
+    const closeBtn = dock.querySelector('#miniClose');
+    if (closeBtn) closeBtn.onclick = closeMiniPlayer;
+
+    if (window.InfernoMotion) window.InfernoMotion.setAudioPlaying(true);
+    if (currentChapterMount && currentCanto && currentTrack && currentTrack.videoId === trackObj.videoId) {
+      renderChapterTheater(currentChapterMount, currentCanto, currentTrack);
+    }
+    renderJukeboxBody();
+  }
+
+  function closeMiniPlayer() {
+    dockedTrack = null;
+    const dock = document.getElementById('miniPlayerDock');
+    if (dock) {
+      dock.classList.remove('open');
+      dock.innerHTML = '';
+    }
+    if (window.InfernoMotion) window.InfernoMotion.setAudioPlaying(false);
+    renderJukeboxBody();
+  }
+
+  function renderJukeboxBody() {
+    const modal = document.getElementById('jukeboxModal');
+    if (!modal || !modal.classList.contains('open')) return;
+    const body = modal.querySelector('#jukeboxBody');
+    const pillsWrap = modal.querySelector('#jukeboxEraPills');
+    const titleEl = modal.querySelector('#jukeboxTitle');
+    if (!body) return;
+
+    const all = getAllTracks();
+    if (titleEl) titleEl.textContent = `OST Jukebox (${all.length} Lagu)`;
+
+    const eras = ['Semua', ...Array.from(new Set(all.map(t => t.era || 'Lainnya')))];
+    if (pillsWrap) {
+      pillsWrap.innerHTML = eras.map(era => `
+        <button type="button" class="track-pill ${jukeboxEra === era ? 'active' : ''}" data-era="${era}">${era.replace('Limbus Company — ', '')}</button>
+      `).join('');
+      pillsWrap.querySelectorAll('.track-pill').forEach(btn => {
+        btn.onclick = () => {
+          jukeboxEra = btn.dataset.era;
+          renderJukeboxBody();
+        };
       });
+    }
+
+    const q = jukeboxQuery.trim().toLowerCase();
+    const filtered = all.filter(t => {
+      if (jukeboxEra !== 'Semua' && (t.era || 'Lainnya') !== jukeboxEra) return false;
+      if (!q) return true;
+      return `${t.title} ${t.artist} ${t.note || ''}`.toLowerCase().includes(q);
     });
 
-    modal.querySelectorAll('.jukebox-track-item').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const vid = btn.getAttribute('data-video-id');
-        const track = allTracks.find((t) => t.videoId === vid);
-        if (track) {
-          playTrack(track);
-          renderJukeboxContent();
-        }
-      });
+    if (!filtered.length) {
+      body.innerHTML = `<p class="theme-track-note">Tidak ada lagu yang cocok dengan pencarian.</p>`;
+      return;
+    }
+
+    const grouped = new Map();
+    for (const t of filtered) {
+      const era = t.era || 'Lainnya';
+      if (!grouped.has(era)) grouped.set(era, []);
+      grouped.get(era).push(t);
+    }
+
+    body.innerHTML = Array.from(grouped.entries()).map(([era, tracks]) => `
+      <div class="jukebox-era-group">
+        <div class="jukebox-era-title">${era}</div>
+        <div class="jukebox-track-list">
+          ${tracks.map(t => {
+            const isPlaying = dockedTrack && dockedTrack.videoId === t.videoId;
+            return `
+              <div class="jukebox-track-item ${isPlaying ? 'active' : ''}">
+                <div class="jukebox-track-info">
+                  <div class="jukebox-track-name">${t.title}</div>
+                  <div class="jukebox-track-sub">${t.artist}${t.note ? ' · ' + t.note : ''}</div>
+                </div>
+                <div class="jukebox-track-actions">
+                  <button type="button" class="player-btn ${isPlaying ? 'active' : ''}" data-play-vid="${t.videoId}">
+                    ${isPlaying ? 'Diputar' : '&#9654; Putar'}
+                  </button>
+                  ${t.chapterId ? `<button type="button" class="player-btn" data-open-chap="${t.chapterId}">Bab</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    body.querySelectorAll('[data-play-vid]').forEach(btn => {
+      btn.onclick = () => {
+        const track = all.find(x => x.videoId === btn.dataset.playVid);
+        if (track) playInMiniPlayer(track);
+      };
+    });
+
+    body.querySelectorAll('[data-open-chap]').forEach(btn => {
+      btn.onclick = () => {
+        const chapId = btn.dataset.openChap;
+        closeJukebox();
+        if (typeof onOpenChapterCb === 'function') onOpenChapterCb(chapId);
+      };
     });
   }
 
   function openJukebox() {
-    let modal = document.getElementById('jukeboxModal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'jukeboxModal';
-      document.body.appendChild(modal);
-    }
-    state.jukeboxOpen = true;
-    modal.hidden = false;
-    modal.classList.add('open', 'show');
-    renderJukeboxContent();
+    const modal = document.getElementById('jukeboxModal');
+    if (!modal) return;
+    modal.classList.add('open');
+    document.body.classList.add('jukebox-open');
+    renderJukeboxBody();
+    const search = modal.querySelector('#jukeboxSearch');
+    if (search) setTimeout(() => search.focus(), 60);
   }
 
   function closeJukebox() {
     const modal = document.getElementById('jukeboxModal');
-    state.jukeboxOpen = false;
-    if (modal) {
-      modal.classList.remove('open', 'show');
-      modal.hidden = true;
-    }
+    if (modal) modal.classList.remove('open');
+    document.body.classList.remove('jukebox-open');
   }
 
-  function init(options) {
-    if (state.initialized) return;
-    state.initialized = true;
-    state.options = options || {};
-    state.loop = readBoolStorage(STORAGE_LOOP, true);
-    state.autoplay = readBoolStorage(STORAGE_AUTOPLAY, false);
-
-    loadYouTubeIframeAPI();
-
-    if (!document.getElementById('miniPlayerDock')) {
-      const dock = document.createElement('aside');
-      dock.id = 'miniPlayerDock';
-      dock.hidden = true;
-      document.body.appendChild(dock);
-    }
-
-    if (!document.getElementById('jukeboxModal')) {
-      const modal = document.createElement('div');
-      modal.id = 'jukeboxModal';
-      modal.hidden = true;
-      document.body.appendChild(modal);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.jukeboxOpen) {
-        closeJukebox();
-      }
+  function renderLoreTracks(containerEl, eraName) {
+    if (!containerEl) return;
+    const tracks = getAllTracks().filter(t => t.era === eraName);
+    if (!tracks.length) return;
+    containerEl.innerHTML = `
+      <div class="lore-ost-strip">
+        <h3>&#9834; Soundtrack Resmi — ${eraName}</h3>
+        <div class="lore-ost-grid">
+          ${tracks.map(t => `
+            <div class="jukebox-track-item">
+              <div class="jukebox-track-info">
+                <div class="jukebox-track-name">${t.title}</div>
+                <div class="jukebox-track-sub">${t.artist}</div>
+              </div>
+              <button type="button" class="player-btn" data-lore-vid="${t.videoId}">&#9654; Putar</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    containerEl.querySelectorAll('[data-lore-vid]').forEach(btn => {
+      btn.onclick = () => {
+        const track = tracks.find(x => x.videoId === btn.dataset.loreVid);
+        if (track) playInMiniPlayer(track);
+      };
     });
   }
 
-  global.InfernoPlayer = {
+  function init(options) {
+    onOpenChapterCb = options && options.onOpenChapter ? options.onOpenChapter : null;
+    updateNavbarCount();
+
+    const modal = document.getElementById('jukeboxModal');
+    if (modal) {
+      const backdrop = modal.querySelector('.jukebox-backdrop');
+      const closeBtn = modal.querySelector('#jukeboxCloseBtn');
+      const search = modal.querySelector('#jukeboxSearch');
+      if (backdrop) backdrop.onclick = closeJukebox;
+      if (closeBtn) closeBtn.onclick = closeJukebox;
+      if (search) {
+        search.addEventListener('input', () => {
+          jukeboxQuery = search.value || '';
+          renderJukeboxBody();
+        });
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeJukebox();
+    });
+  }
+
+  window.InfernoPlayer = {
     init,
     mountChapterPlayer,
-    playTrack,
     stopChapterPlayer,
+    playInMiniPlayer,
+    closeMiniPlayer,
     openJukebox,
-    closeJukebox
+    closeJukebox,
+    renderLoreTracks,
+    getAllTracks
   };
-})(window);
+})();

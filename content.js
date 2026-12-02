@@ -131,7 +131,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "Sisa Perang Asap & Lengan Serangga",
-    "sinnerKey": "gregor",
+    "sinnerKey": "canto1",
     "atmosphere": "embers",
     "songArtist": "ProjectMoon Official",
     "videoId": "SupBa5JJuO0",
@@ -205,7 +205,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "Kasino Salju & Rasa Bersalah yang Dibekukan",
-    "sinnerKey": "rodion",
+    "sinnerKey": "canto2",
     "atmosphere": "frost",
     "songArtist": "Mili / ProjectMoon",
     "videoId": "jbGYIP2IXCw",
@@ -275,7 +275,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "Inkuisisi, Iman, dan Dua Dunia Sinclair",
-    "sinnerKey": "sinclair",
+    "sinnerKey": "canto3",
     "atmosphere": "embers",
     "songArtist": "Mili",
     "tracks": [
@@ -338,7 +338,7 @@ const CANTOS = [
     "kind": "intervallo",
     "group": "intervallo",
     "subtitle": "Restoran Ayam & Distorsi Koki",
-    "sinnerKey": "ryoshu",
+    "sinnerKey": "canto9",
     "atmosphere": "embers",
     "songArtist": "ProjectMoon / Studio EIM",
     "videoId": "Z_nhFWdbdDQ",
@@ -408,7 +408,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "Cermin Kaca, Liga Sembilan, dan Sayap yang Terbang",
-    "sinnerKey": "yisang",
+    "sinnerKey": "canto4",
     "atmosphere": "gold-wings",
     "songArtist": "Mili",
     "tracks": [
@@ -462,7 +462,7 @@ const CANTOS = [
     "kind": "intervallo",
     "group": "intervallo",
     "subtitle": "Pantai Terakhir Sebelum Great Lake",
-    "sinnerKey": "ishmael",
+    "sinnerKey": "canto5",
     "atmosphere": "abyssal-rain",
     "videoId": null
   },
@@ -520,7 +520,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "Paus Pucat, Kompas, dan Obsesi Ahab",
-    "sinnerKey": "ishmael",
+    "sinnerKey": "canto5",
     "atmosphere": "abyssal-rain",
     "songArtist": "Mili",
     "tracks": [
@@ -574,7 +574,7 @@ const CANTOS = [
     ],
     "group": "intervallo",
     "subtitle": "Pabrik Hadiah Gnome di Outskirts",
-    "sinnerKey": "donquixote",
+    "sinnerKey": "canto7",
     "atmosphere": "frost",
     "videoId": null
   },
@@ -619,7 +619,7 @@ const CANTOS = [
     ],
     "group": "intervallo",
     "subtitle": "Pedang Blade Lineage & Monolith",
-    "sinnerKey": "heathcliff",
+    "sinnerKey": "canto6",
     "atmosphere": "ash",
     "songArtist": "ProjectMoon Official",
     "videoId": "CaFH0VX9yZE",
@@ -683,7 +683,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "Badai Petir di Wuthering Heights",
-    "sinnerKey": "heathcliff",
+    "sinnerKey": "canto6",
     "atmosphere": "violet-storm",
     "songArtist": "Mili",
     "tracks": [
@@ -737,7 +737,7 @@ const CANTOS = [
     ],
     "group": "intervallo",
     "subtitle": "Pencurian Waktu di Distrik Monokrom",
-    "sinnerKey": "rodion",
+    "sinnerKey": "canto2",
     "atmosphere": "clockwork",
     "songArtist": "ProjectMoon Official",
     "videoId": "Tn-0PjW5WfI",
@@ -792,7 +792,7 @@ const CANTOS = [
     ],
     "group": "intervallo",
     "subtitle": "Gerbong Sunyi & Bangkitnya Sancho",
-    "sinnerKey": "donquixote",
+    "sinnerKey": "canto7",
     "atmosphere": "neon-warp",
     "songArtist": "ProjectMoon / Studio EIM",
     "videoId": "rJIXDZEMLX8",
@@ -856,7 +856,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "Taman Hiburan Darah & Mimpi Sang Ksatria",
-    "sinnerKey": "donquixote",
+    "sinnerKey": "canto7",
     "atmosphere": "carnival-sparks",
     "songArtist": "Mili",
     "tracks": [
@@ -955,7 +955,7 @@ const CANTOS = [
     ],
     "group": "intervallo",
     "subtitle": "Malam Sweeper & Heishou Pack di District 8",
-    "sinnerKey": "honglu",
+    "sinnerKey": "canto8",
     "atmosphere": "jade-mist",
     "songArtist": "ProjectMoon Official",
     "videoId": "LO9d25om1JM",
@@ -1023,7 +1023,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "Istana Hongyuan & Saksi yang Membisu",
-    "sinnerKey": "honglu",
+    "sinnerKey": "canto8",
     "atmosphere": "jade-mist",
     "songArtist": "Mili",
     "tracks": [
@@ -1077,7 +1077,7 @@ const CANTOS = [
     "kind": "intervallo",
     "group": "intervallo",
     "subtitle": "Tiga Puluh Hari Ujian Hierarch Hongyuan",
-    "sinnerKey": "sinclair",
+    "sinnerKey": "canto3",
     "atmosphere": "jade-mist",
     "videoId": null
   },
@@ -1130,7 +1130,7 @@ const CANTOS = [
     "kind": "canto",
     "group": "canto",
     "subtitle": "House of Spiders & Lukisan Neraka",
-    "sinnerKey": "ryoshu",
+    "sinnerKey": "canto9",
     "atmosphere": "crimson-threads",
     "songArtist": "Mili",
     "tracks": [
@@ -1184,7 +1184,7 @@ const CANTOS = [
     "kind": "intervallo",
     "group": "intervallo",
     "subtitle": "Pemakaman Markas & Koridor Kenangan",
-    "sinnerKey": "ryoshu",
+    "sinnerKey": "canto9",
     "atmosphere": "crimson-threads",
     "videoId": null
   },
@@ -1229,7 +1229,7 @@ const CANTOS = [
     "kind": "intervallo",
     "group": "intervallo",
     "subtitle": "Foto Distorsi & Penangkapan Meursault",
-    "sinnerKey": "meursault",
+    "sinnerKey": "canto10",
     "atmosphere": "solar-glare",
     "videoId": null
   },
@@ -1288,7 +1288,7 @@ const CANTOS = [
     ],
     "group": "canto",
     "subtitle": "Pengadilan N Corp, Cogito & Matahari District 14",
-    "sinnerKey": "meursault",
+    "sinnerKey": "canto10",
     "atmosphere": "solar-glare",
     "songArtist": "Mili",
     "videoId": "paIa7Iu3Lu4",
@@ -2241,3 +2241,12 @@ const SOUNDTRACKS = [
     "note": "Tema Yan — Index"
   }
 ];
+
+
+if (typeof window !== 'undefined') {
+  Object.assign(window, {
+    CANTOS, ROADMAP_PREVIEW, PERSONS, PERSON_IMAGES, XREF,
+    RELATIONS, GLOSSARY, LOBOCORP_CONTENT, LIBRARYRUINA_CONTENT,
+    SINNER_PROFILES, SOUNDTRACKS
+  });
+}
