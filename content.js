@@ -56,14 +56,29 @@ const CANTOS = [
       }
     ],
     "quote": "“Aku hanya perlu mengikuti bintang mereka.”",
-    "song": null,
-    "songNote": null,
+    "song": "In Hell We Live, Lament",
+    "songNote": "Tema pembuka Limbus Company — ratapan para Sinner yang melangkah bersama menuju Inferno.",
     "philosophy": [
       "Prolog ini membuka pertanyaan filosofis paling mendasar dari seluruh cerita: <strong>siapa 'aku' begitu ingatan dan identitas lama dihapus secara paksa?</strong> Dante secara sukarela melepas kepalanya sendiri — sebuah tindakan yang secara harfiah memutus apa yang dalam filsafat disebut continuity of personal identity, yaitu konsep tentang apa yang membuat 'dirimu hari ini' tetap bisa dianggap sama dengan 'dirimu kemarin', meski ingatan dan tubuh terus berubah.",
       "Ini menggemakan problem klasik dalam filsafat pikiran: kalau ingatan, wajah, bahkan suara aslimu semuanya hilang, apa yang sebenarnya tersisa dari 'diri'? Faust menjawab pertanyaan itu secara tidak langsung lewat konsep <strong>Aspect</strong> — menyiratkan bahwa identitas sejati bukan terletak pada ingatan atau bentuk fisik, melainkan pada sesuatu yang jauh lebih dalam, sesuatu yang bahkan bisa 'diukir ulang' dari awal.",
       "Belum ada tema musik Mili untuk Canto ini, jadi tidak ada lirik yang bisa dianalisis di sini. Tapi keheningan itu sendiri sebetulnya cocok dengan temanya: Dante, di titik cerita ini, memang belum punya suara sendiri. Yang tersisa hanya detak jam."
     ],
-    "kind": "prologue"
+    "kind": "prologue",
+    "group": "prolog",
+    "subtitle": "Hutan Gelap & Kelahiran Sang Manajer",
+    "sinnerKey": "dante",
+    "atmosphere": "ash",
+    "songArtist": "Mili feat. KIHOW",
+    "videoId": "Ea8VCdy7LfM",
+    "tracks": [
+      {
+        "title": "In Hell We Live, Lament",
+        "artist": "Mili feat. KIHOW",
+        "role": "Main Theme",
+        "videoId": "Ea8VCdy7LfM",
+        "note": "Tema pembuka Limbus Company — ratapan para Sinner yang melangkah bersama menuju Inferno."
+      }
+    ]
   },
   {
     "id": "canto1",
@@ -106,14 +121,29 @@ const CANTOS = [
       }
     ],
     "quote": "“Nama yang tersisa hanyalah nama yang kau pilih untuk terus dipanggil.”",
-    "song": null,
-    "songNote": null,
+    "song": "Pass On (Sarajinae) — Gregor Ver.",
+    "songNote": "Lagu penutup Canto I yang dibawakan Gregor — tentang kenangan perang yang tak pernah benar-benar padam.",
     "philosophy": [
       "Referensi Gregor ke 'The Metamorphosis' karya Franz Kafka bukan sekadar hiasan estetik — itu justru inti filosofis dari karakternya. Dalam cerita Kafka, tokoh Gregor Samsa terbangun dan mendapati dirinya berubah menjadi serangga raksasa, dan yang paling menyakitkan darinya bukan transformasi fisik itu sendiri, melainkan <strong>bagaimana keluarganya mulai memandangnya sebagai beban, bukan lagi sebagai manusia</strong>. Gregor di Limbus Company mengalami versi korporat dari alienasi yang sama persis: tubuhnya diubah paksa demi kepentingan eksperimen, dan identitasnya sebagai manusia perlahan-lahan dikorbankan demi fungsi semata.",
       "Ini terhubung langsung dengan gagasan filsafat eksistensialis tentang <strong>objektifikasi</strong> — yaitu ketika seseorang direduksi menjadi sekadar alat atau instrumen (dalam kasus Gregor: alat uji coba lengan prostetik), bukan lagi diperlakukan sebagai subjek yang punya nilai kemanusiaan sendiri. Penolakannya yang bertahun-tahun untuk memotong apel itu, sekecil apapun, sebenarnya adalah bentuk perlawanan terakhir yang masih tersisa dari otonomi dirinya sendiri.",
       "Belum ada tema musik Mili untuk Canto ini, tapi kesunyian itu sendiri terasa relevan dengan ceritanya: Gregor memang karakter yang jarang punya suara untuk protes secara terbuka — yang tersisa hanyalah tindakan diam yang menahan diri, bukan kata-kata."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "Sisa Perang Asap & Lengan Serangga",
+    "sinnerKey": "gregor",
+    "atmosphere": "embers",
+    "songArtist": "ProjectMoon Official",
+    "videoId": "SupBa5JJuO0",
+    "tracks": [
+      {
+        "title": "Pass On (Sarajinae) — Gregor Ver.",
+        "artist": "ProjectMoon Official",
+        "role": "Main Theme",
+        "videoId": "SupBa5JJuO0",
+        "note": "Lagu penutup Canto I yang dibawakan Gregor — tentang kenangan perang yang tak pernah benar-benar padam."
+      }
+    ]
   },
   {
     "id": "canto2",
@@ -165,14 +195,29 @@ const CANTOS = [
       }
     ],
     "quote": "“Bicara tanpa bertindak hanyalah kelaparan yang dibungkus kata-kata indah.”",
-    "song": null,
-    "songNote": null,
+    "song": "Pass On (Sarajinae) — Rodion Ver.",
+    "songNote": "Lagu penutup Canto II versi Rodion — menyembunyikan luka di balik tawa dan taruhan.",
     "philosophy": [
       "Nama 'Rodion' bukanlah pilihan acak — ini referensi langsung ke Rodion Raskolnikov, tokoh utama novel 'Crime and Punishment' karya Dostoevsky, seorang mahasiswa miskin yang membunuh seorang pegadaian korup atas nama teorinya sendiri: bahwa 'orang luar biasa' berhak melampaui hukum moral biasa demi kebaikan yang lebih besar. Rodion di Limbus Company mewarisi dilema moral yang sama persis — pembunuhan rentenir yang dia lakukan bukan lahir dari haus darah, melainkan dari frustrasi mendalam terhadap ketidakadilan yang terus dibiarkan berlangsung.",
       "Konfrontasinya dengan Sonya menghadirkan pertanyaan filosofis klasik: <strong>apakah cukup punya niat baik dan diskusi panjang, tanpa pernah disertai tindakan konkret?</strong> Ini adalah kritik terhadap apa yang oleh sebagian filsuf disebut 'armchair activism' — kepedulian yang berhenti sebatas wacana dan tidak pernah benar-benar turun ke tindakan nyata. Namun di sisi lain, tindakan sepihak Rodion (membunuh) juga dipertanyakan dalam cerita ini: apakah kekerasan yang dilakukan seorang individu pernah benar-benar menjadi solusi, atau justru hanya mengulang kekerasan sistemik itu dalam skala yang lebih kecil?",
       "Belum ada tema musik Mili untuk Canto ini, tetapi dialog tajam antara Rodion dan Sonya soal 'bicara versus bertindak' sudah cukup membawa bobot emosional layaknya sebuah lirik lagu, bahkan tanpa iringan nada sama sekali."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "Kasino Salju & Rasa Bersalah yang Dibekukan",
+    "sinnerKey": "rodion",
+    "atmosphere": "frost",
+    "songArtist": "Mili / ProjectMoon",
+    "videoId": "jbGYIP2IXCw",
+    "tracks": [
+      {
+        "title": "Pass On (Sarajinae) — Rodion Ver.",
+        "artist": "Mili / ProjectMoon",
+        "role": "Main Theme",
+        "videoId": "jbGYIP2IXCw",
+        "note": "Lagu penutup Canto II versi Rodion — menyembunyikan luka di balik tawa dan taruhan."
+      }
+    ]
   },
   {
     "id": "canto3",
@@ -227,7 +272,21 @@ const CANTOS = [
       "Ketakutan tersembunyi Sinclair sebenarnya adalah bentuk <strong>keberanian epistemik</strong> yang jarang sekali diberi ruang untuk berkembang: dia diam-diam curiga bahwa 'kemajuan' yang dirayakan begitu meriah oleh semua orang di sekitarnya sebenarnya adalah sebuah kehilangan yang disamarkan rapi. Manipulasi yang dilakukan Kromer justru memanfaatkan ketakutan yang sebenarnya valid itu — mengubah kerentanan emosional Sinclair menjadi alat kontrol atas dirinya. Ini pola yang sayangnya cukup umum terjadi: predator emosional sering kali menyamar sebagai 'satu-satunya orang yang benar-benar mengerti'.",
       "Belum ada tema musik Mili untuk Canto ini, tetapi cuaca ekstrem yang menyambar setiap kali masa lalu Sinclair disinggung berfungsi layaknya sebuah 'lirik' visual tersendiri — badai sebagai representasi emosi yang tidak pernah sanggup diucapkan dengan kata-kata."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "Inkuisisi, Iman, dan Dua Dunia Sinclair",
+    "sinnerKey": "sinclair",
+    "atmosphere": "embers",
+    "songArtist": "Mili",
+    "tracks": [
+      {
+        "title": "Between Two Worlds",
+        "artist": "Mili",
+        "role": "Main Theme",
+        "videoId": "lu8i-OyjLYk",
+        "note": "Lagu Mili yang mengiringi pertarungan penutup Canto III."
+      }
+    ]
   },
   {
     "id": "intervallo1",
@@ -267,8 +326,8 @@ const CANTOS = [
       }
     ],
     "quote": "“Selama ini kukira ibu suka ayam. Ternyata dia cuma suka pizza.”",
-    "song": null,
-    "songNote": null,
+    "song": "Hell's Chicken Boss Battle Theme",
+    "songNote": "Tema pertarungan bos Intervallo I di balik dapur penuh api dan kekacauan.",
     "philosophy": [
       "Intervallo ini secara sengaja dirancang sebagai jeda komedik — semacam 'penawar rasa' di antara trauma berat Calw (Canto III) dan beban psikologis yang menanti di Canto IV. Tapi di balik seluruh leluconnya, ada mekanisme yang sebenarnya cukup gelap: 'Concept Incinerator' bukan cuma menghancurkan sebuah benda, melainkan turut menghapus <strong>ingatan dan bukti bahwa benda itu pernah ada</strong> — cara yang jauh lebih senyap, namun dengan caranya sendiri justru lebih kejam, dibandingkan kekerasan fisik yang biasa mewarnai Canto-Canto utama.",
       "Judulnya sendiri, 'Hell's Chicken', kemungkinan besar merupakan pelesetan dari acara televisi 'Hell's Kitchen', yang sekaligus menegaskan nada satirnya. Di baliknya ada sindiran ringan tentang korporasi besar (dalam hal ini didukung Wing K Corp) yang mencuri resep dari usaha kecil independen, lalu menghapus seluruh jejaknya demi mematikan saingan — gema kecil dari tema kekuasaan korporat yang justru ditangani jauh lebih serius pada Canto III sebelumnya, lewat Inkuisisi K Corp yang meluluhlantakkan Calw.",
@@ -276,7 +335,22 @@ const CANTOS = [
       "Belum ada tema musik Mili yang bisa dipastikan untuk chapter ini — kemungkinan besar temanya justru digarap oleh Studio EIM, bukan Mili — sehingga tidak dicantumkan di sini sampai ada sumber yang benar-benar bisa memastikannya."
     ],
     "image": "images/ryoshu.png",
-    "kind": "intervallo"
+    "kind": "intervallo",
+    "group": "intervallo",
+    "subtitle": "Restoran Ayam & Distorsi Koki",
+    "sinnerKey": "ryoshu",
+    "atmosphere": "embers",
+    "songArtist": "ProjectMoon / Studio EIM",
+    "videoId": "Z_nhFWdbdDQ",
+    "tracks": [
+      {
+        "title": "Hell's Chicken Boss Battle Theme",
+        "artist": "ProjectMoon / Studio EIM",
+        "role": "Intervallo OST",
+        "videoId": "Z_nhFWdbdDQ",
+        "note": "Tema pertarungan bos Intervallo I di balik dapur penuh api dan kekacauan."
+      }
+    ]
   },
   {
     "id": "canto4",
@@ -331,7 +405,21 @@ const CANTOS = [
       "Sang Yi — versi 'ideal' dari dirinya sendiri — menghadirkan sebuah kritik filosofis yang cukup tajam: apakah mencapai <strong>versi paling sempurna dari diri kita</strong> justru bisa berarti kehilangan empati dan koneksi kemanusiaan yang sesungguhnya? Sang Yi sukses secara materi, tetapi bersikap apatis terhadap penderitaan orang lain di sekitarnya — sebuah peringatan bahwa 'ideal' yang dikejar tanpa hati justru bisa berubah menjadi penjara baru, bukan pembebasan seperti yang dibayangkan.",
       "Lagu 'Fly, My Wings' diputar tepat di momen dia berhenti menunggu izin dari siapa pun untuk mulai terbang. Temanya selaras sempurna dengan filosofi Camus tentang absurd hero — bukan menunggu dunia menjadi adil terlebih dahulu baru bertindak, melainkan memilih untuk tetap terbang <strong>meski</strong> dunia belum sepenuhnya siap menerimanya. Sayap itu sendiri bukan hadiah dari luar; ia selalu ada di sana, hanya menunggu untuk akhirnya diakui sebagai miliknya sendiri."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "Cermin Kaca, Liga Sembilan, dan Sayap yang Terbang",
+    "sinnerKey": "yisang",
+    "atmosphere": "gold-wings",
+    "songArtist": "Mili",
+    "tracks": [
+      {
+        "title": "Fly, My Wings",
+        "artist": "Mili",
+        "role": "Main Theme",
+        "videoId": "_PSjoVXFGAQ",
+        "note": "Dimainkan tepat di momen Yi Sang memanifestasikan sayapnya."
+      }
+    ]
   },
   {
     "id": "intervallo2",
@@ -345,15 +433,22 @@ const CANTOS = [
       {
         "h": "Misi musim panas di tepi Great Lake",
         "p": [
-          "Menjelang perjalanan menuju District 21 dan perairan Great Lake yang penuh aturan mematikan, LCB harus memodifikasi bus Mephistopheles agar mampu berlayar. Mereka menepi di pantai tercemar yang dipenuhi rongsokan dan makhluk Trash Crab, lalu bertemu kru Molar Boatworks — Olga, Mika, dan Rain — yang selamat dari era Library of Ruina dan kini membangun bengkel kapal di pinggiran kota.",
-          "Untuk mendapatkan suku cadang dan modifikasi perahu, para Sinner harus membersihkan pantai dari kawanan kepiting mutan serta menghadapi ketegangan internal yang kian terasa dari Ishmael. Di balik nuansa pantai yang sekilas terasa seperti episode liburan, kecemasan Ishmael terhadap Great Lake mulai retak dan meledak."
+          "Menjelang perjalanan menuju District 21 dan perairan Great Lake yang penuh aturan mematikan, LCB harus memodifikasi bus Mephistopheles agar mampu berlayar. Mereka menepi di pantai tercemar yang dipenuhi rongsokan kapal dan makhluk Trash Crab, lalu bertemu kru Molar Boatworks — Olga, Mika, dan Rain — yang selamat dari era Library of Ruina dan kini membangun bengkel kapal di pinggiran kota.",
+          "Untuk mendapatkan suku cadang dan modifikasi perahu, para Sinner harus membersihkan pantai dari kawanan kepiting mutan. Di permukaan, episode ini tampak seperti jeda musim panas yang ringan — Don Quixote dan Hong Lu bahkan sempat menikmati suasana pantai — namun di balik itu, kecemasan Ishmael terhadap Great Lake mulai retak dan meledak."
+        ]
+      },
+      {
+        "h": "Benturan antara ketidaktahuan dan trauma laut",
+        "p": [
+          "Sementara Sinner lain menganggap laut sebagai sekadar medan misi baru yang bisa diselesaikan dengan kekuatan brute-force seperti biasa, Ishmael tahu betul betapa kejamnya hukum U Corp, perubahan arus yang tak masuk akal, dan bahaya para Whale serta Calamity yang menghuni perairan gelap di luar pelabuhan.",
+          "Ketegangan memuncak ketika Ishmael meledak pada rekan-rekannya yang ia anggap terlalu santai dan tidak siap mati. Bagi Dante, ledakan ini menjadi sinyal pertama bahwa ada Sinner yang tidak bisa lagi diarahkan hanya dengan instruksi manajerial standar."
         ]
       },
       {
         "h": "Retakan sebelum badai Paus Pucat",
         "p": [
-          "S.E.A. berfungsi sebagai transisi emosional yang penting menuju Canto V. Sementara Sinner lain masih menganggap laut sebagai sekadar medan misi baru, Ishmael tahu betul betapa kejamnya hukum U Corp dan bahaya para Whale yang menghuni arus gelap di luar pelabuhan.",
-          "Dengan bantuan Molar Boatworks, Mephistopheles akhirnya siap meluncur ke Great Lake. Di titik ini, Dante mulai menyadari bahwa Ishmael memikul obsesi yang tak bisa diredam hanya dengan perintah manajerial biasa."
+          "S.E.A. berfungsi sebagai transisi emosional yang krusial menuju Canto V. Dengan bantuan teknis Molar Boatworks, Mephistopheles akhirnya dilengkapi lambung amfibi dan siap meluncur ke Great Lake.",
+          "Namun, keberangkatan mereka tidak membawa rasa lega. Justru di tepi pantai inilah Dante menyadari bahwa Ishmael memikul obsesi dan dendam masa lalu yang jauh lebih berat daripada kontrak LCB mana pun — sebuah badai pribadi yang menunggu di tengah samudra."
         ]
       }
     ],
@@ -364,7 +459,12 @@ const CANTOS = [
       "S.E.A. menempatkan kecemasan Ishmael sebagai pengetahuan yang lahir dari pengalaman, sementara kelompok lain ingin bergerak sebelum merasa siap. Mereka tetap berangkat sambil membawa ketegangan itu.",
       "Perubahan Mephistopheles menjadi kapal terjadi lewat kerja kolektif, tetapi hubungan para Sinner masih perlu waktu untuk menyesuaikan diri dengan risiko yang sama."
     ],
-    "kind": "intervallo"
+    "kind": "intervallo",
+    "group": "intervallo",
+    "subtitle": "Pantai Terakhir Sebelum Great Lake",
+    "sinnerKey": "ishmael",
+    "atmosphere": "abyssal-rain",
+    "videoId": null
   },
   {
     "id": "canto5",
@@ -417,7 +517,21 @@ const CANTOS = [
       "Ini terhubung langsung dengan kritik yang relevan bagi banyak karakter lain di Limbus Company — sebuah gema dari Ahab sendiri, dari Otto di Honkai Impact 3rd, atau dari Kromer di Canto III: <strong>obsesi terhadap satu sumber 'kejahatan' tunggal seringkali sebenarnya adalah cara untuk menghindari kompleksitas penderitaan yang sesungguhnya berlapis-lapis</strong>, bukan berasal dari satu penyebab tunggal saja.",
       "Judul lagu 'Compass' (kompas) sendiri menjadi metafora sentral dalam cerita ini: Ishmael akhirnya menyadari bahwa kompas moralnya selama ini justru diarahkan oleh Ahab, bukan oleh dirinya sendiri. Titik baliknya bukanlah mengalahkan Ahab secara fisik, melainkan <strong>mengambil kembali kompas itu</strong> — memilih arah hidupnya sendiri, alih-alih terus mengikuti arah yang selama ini ditentukan oleh orang yang pernah begitu dia kagumi."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "Paus Pucat, Kompas, dan Obsesi Ahab",
+    "sinnerKey": "ishmael",
+    "atmosphere": "abyssal-rain",
+    "songArtist": "Mili",
+    "tracks": [
+      {
+        "title": "Compass",
+        "artist": "Mili",
+        "role": "Main Theme",
+        "videoId": "92E0X59wzeg",
+        "note": "Mengiringi konfrontasi Ishmael melawan Ahab di jantung Paus Pucat."
+      }
+    ]
   },
   {
     "id": "intervallo3a",
@@ -433,14 +547,21 @@ const CANTOS = [
         "h": "Pintu belakang menuju pabrik hadiah",
         "p": [
           "Setelah keluar dari Great Lake, LCB terseret lewat Backdoor Mephistopheles ke sebuah pabrik hadiah di wilayah Outskirts dekat District 20. Tempat itu dijalankan oleh para Gnome — makhluk non-manusia yang mengolah warga kota menjadi bahan 'hadiah' dengan logika dongeng yang kejam sekaligus absurd.",
-          "Di sana mereka bertemu Crayon, gadis desa yang diculik bersama warga lain, serta Domino dari pemburu lokal. Heathcliff yang biasanya kasar dan Don Quixote yang penuh semangat kepahlawanan terpaksa bekerja sama menghadapi Santata, sosok monster yang memelintir makna perayaan musim dingin menjadi pabrik jagal."
+          "Di sana mereka bertemu Crayon, gadis desa yang diculik bersama warga lain, serta Domino dari pemburu lokal yang berusaha menyelamatkan mereka. Suasana salju dan ornamen perayaan musim dingin justru mempertegas kengerian tempat itu: setiap pita dan kotak kado menyembunyikan tubuh manusia yang diproses sebagai komoditas."
+        ]
+      },
+      {
+        "h": "Heathcliff, Don Quixote, dan Santata",
+        "p": [
+          "Heathcliff yang biasanya kasar dan Don Quixote yang penuh semangat kepahlawanan terpaksa bekerja sama menghadapi Santata, sosok monster yang memelintir makna perayaan musim dingin menjadi pabrik jagal. Don Quixote melihatnya sebagai penistaan terhadap cita-cita ksatria dan keadilan, sementara Heathcliff bereaksi dengan amarah visceral terhadap nasib para sandera.",
+          "Pertarungan melawan para Gnome dan Santata menguji kekompakan tim di luar konteks kontrak Golden Bough — mereka bertempur semata-mata untuk mengeluarkan diri dan warga sipil dari mimpi buruk Outskirts."
         ]
       },
       {
         "h": "Pertemuan pertama dengan keasingan Outskirts",
         "p": [
           "Miracle in District 20 memperluas skala dunia Limbus Company melampaui batas Wing dan Backstreets: Outskirts ternyata menyimpan ekosistem, hukum, dan entitas yang sama sekali tak tunduk pada logika manusia di the City.",
-          "Bagi Heathcliff, melihat ketulusan Crayon dan keterikatan antarwarga desa pelan-pelan membuka kembali luka lamanya tentang rumah dan janji — tepat sebelum undangan dari Wuthering Heights memanggilnya pulang."
+          "Bagi Heathcliff, melihat ketulusan Crayon dan keterikatan antarwarga desa pelan-pelan membuka kembali luka lamanya tentang rumah, keluarga, dan janji yang tak pernah tuntas — tepat sebelum undangan dari Wuthering Heights memanggilnya pulang."
         ]
       }
     ],
@@ -450,7 +571,12 @@ const CANTOS = [
     "philosophy": [
       "Miracle in District 20 membenturkan kepolosan ritual perayaan dengan brutalitas utilitarian: bagi para Gnome, mengubah manusia menjadi 'kado' bukanlah kejahatan, melainkan sekadar tradisi kerja.",
       "Kontras antara kekejaman yang tampak polos ini menjadi cermin awal bagi Heathcliff sebelum ia berhadapan dengan kehancuran domestik di Canto VI."
-    ]
+    ],
+    "group": "intervallo",
+    "subtitle": "Pabrik Hadiah Gnome di Outskirts",
+    "sinnerKey": "donquixote",
+    "atmosphere": "frost",
+    "videoId": null
   },
   {
     "id": "intervallo3b",
@@ -465,24 +591,46 @@ const CANTOS = [
       {
         "h": "Sisa pedang dari S Corp di District 20",
         "p": [
-          "LCB diminta menyelidiki insiden berdarah di sebuah gedung District 20 tempat faksi Blade Lineage dan Kurokumo Clan saling membantai. Di lokasi itu mereka bertemu Aeng-du, pendekar Blade Lineage yang selamat, serta mendapati jejak Monolith yang memicu Distortion di tengah pertempuran.",
-          "Sumber kekacauan ternyata adalah Bamboo-hatted Kim — pemimpin Blade Lineage yang dulu pernah terlempar keluar dari Library of Ruina. Setelah gagal melindungi para muridnya dari kehancuran beruntun, rasa bersalah dan keputusasaannya meledak menjadi Distortion yang memotong apa pun yang mendekat."
+          "LCB diminta menyelidiki insiden berdarah di sebuah gedung District 20 tempat faksi Blade Lineage dan Kurokumo Clan saling membantai. Di lokasi itu mereka bertemu Aeng-du, pendekar Blade Lineage yang selamat, serta mendapati jejak Monolith misterius yang memicu Distortion di tengah pertempuran.",
+          "Gedung itu berubah menjadi panggung kehormatan yang membusuk: para pendekar yang dulu menjunjung tinggi kode etik pedang kini terperangkap antara dendam klan dan tekanan Monolith yang mengamplifikasi keputusasaan mereka."
+        ]
+      },
+      {
+        "h": "Bamboo-hatted Kim dan beban seorang pemimpin",
+        "p": [
+          "Sumber kekacauan ternyata adalah Bamboo-hatted Kim — pemimpin Blade Lineage yang dulu pernah terlempar keluar dari Library of Ruina. Setelah gagal melindungi para muridnya dari kehancuran beruntun, rasa bersalah dan keputusasaannya meledak menjadi Distortion yang memotong apa pun yang mendekat.",
+          "Dalam duel yang brutal, para Sinner harus menahan tebasan Kim yang lahir dari tekad untuk menanggung seluruh dosa klannya sendirian. Meursault dan Yi Sang mengamati dengan tajam harga kesetiaan seorang pemimpin ketika cita-cita yang ia bela sudah runtuh di depan matanya."
         ]
       },
       {
         "h": "Menekan Distortion dan benih LCD",
         "p": [
-          "Para Sinner bertarung habis-habisan untuk menundukkan Kim tanpa membiarkannya larut sepenuhnya menjadi monster. Setelah Distortion-nya berhasil dipatahkan, tim Limbus Company Distortion (LCD) yang dipimpin Moses dan Ezra datang mengambil alih penanganan Kim serta Aeng-du — membuka benang cerita yang kelak berlanjut jauh hingga Intervallo VII: Mnestic Experience.",
-          "Pertemuan ini juga memperlihatkan Meursault dan Yi Sang mengamati harga kesetiaan seorang pemimpin ketika cita-cita yang ia bela sudah runtuh di depan matanya."
+          "Para Sinner berhasil menundukkan Kim tanpa membiarkannya larut sepenuhnya menjadi monster. Setelah Distortion-nya dipatahkan, tim Limbus Company Distortion (LCD) yang dipimpin Moses dan Ezra datang mengambil alih penanganan Kim serta Aeng-du.",
+          "Kemunculan Moses dan Ezra menandai bahwa jaringan operasi Limbus Company jauh lebih luas daripada sekadar bus LCB — membuka benang cerita divisi Distortion yang kelak berlanjut jauh hingga Intervallo VII: Mnestic Experience."
         ]
       }
     ],
     "quote": "“Biarlah dagingku terbelah, asal tulang mereka tak lagi bisa melangkah.”",
-    "song": null,
-    "songNote": null,
+    "song": "Yield My Flesh to Claim Their Bones",
+    "songNote": "Tema resmi Intervallo III-2 saat menghadapi Bamboo-hatted Kim yang terdistorsi.",
     "philosophy": [
       "Yield My Flesh to Claim Their Bones menyoroti kehormatan yang berubah menjadi penjara: Bamboo-hatted Kim memikul kegagalan seluruh klannya sampai rasa tanggung jawab itu sendiri berubah menjadi Distortion.",
       "Kisah ini menanamkan satu motif penting yang terus berulang hingga Canto X: menyelamatkan seseorang dari Distortion bukan berarti menghapus rasa bersalahnya, melainkan memutus dorongan untuk membinasakan diri."
+    ],
+    "group": "intervallo",
+    "subtitle": "Pedang Blade Lineage & Monolith",
+    "sinnerKey": "heathcliff",
+    "atmosphere": "ash",
+    "songArtist": "ProjectMoon Official",
+    "videoId": "CaFH0VX9yZE",
+    "tracks": [
+      {
+        "title": "Yield My Flesh to Claim Their Bones",
+        "artist": "ProjectMoon Official",
+        "role": "Intervallo OST",
+        "videoId": "CaFH0VX9yZE",
+        "note": "Tema resmi Intervallo III-2 saat menghadapi Bamboo-hatted Kim yang terdistorsi."
+      }
     ]
   },
   {
@@ -532,7 +680,21 @@ const CANTOS = [
       "Ini secara harfiah mensimulasikan tema judul Canto ini dalam bahasa aslinya: 'kesalahsejajaran' (misalignment). Heathcliff dan Catherine menjalani hidup mereka berdampingan, tetapi tidak pernah benar-benar selaras satu sama lain — jurang kelas sosial, kesalahpahaman yang terus berulang, dan kebanggaan masing-masing terus memisahkan mereka dari waktu ke waktu. Liriknya sendiri berisi pengakuan penyesalan dari kedua belah pihak: penderitaan yang mereka timbulkan satu sama lain, serta kontras antara sikap 'canggung' dan 'tulus' yang mencerminkan jurang kelas itu dengan jelas.",
       "Secara filosofis, ini adalah eksplorasi tentang <strong>keterlambatan sebagai bagian yang tidak terpisahkan dari cinta manusia</strong> — momen paling jujur dan paling harmonis dalam hubungan mereka baru bisa terjadi tepat sebelum salah satu dari mereka lenyap untuk selamanya. Bukan berarti kejujuran itu sia-sia karena datang terlambat — justru sebaliknya, ini menegaskan bahwa kejujuran tetap bernilai penuh, bahkan ketika ia sudah tidak lagi bisa mengubah nasib yang sudah terjadi."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "Badai Petir di Wuthering Heights",
+    "sinnerKey": "heathcliff",
+    "atmosphere": "violet-storm",
+    "songArtist": "Mili",
+    "tracks": [
+      {
+        "title": "Through Patches of Violet",
+        "artist": "Mili",
+        "role": "Main Theme",
+        "videoId": "G_JfKOjwzwo",
+        "note": "Duet dua suara yang tak pernah selaras, sampai fase terakhir mereka menyatu."
+      }
+    ]
   },
   {
     "id": "intervallo4a",
@@ -548,7 +710,14 @@ const CANTOS = [
         "h": "Pencurian waktu di distrik monokrom",
         "p": [
           "Usai tragedi Wuthering Heights, LCB terjerat utang pajak waktu raksasa milik T Corp. Sebagai kompensasi, Hubert — direktur T Corp — menugaskan mereka menyelidiki kasus misterius 'Time Ripper', entitas yang mencuri jatah waktu warga kaya hingga korban membeku di tempat seperti patung hidup.",
-          "Penyelidikan membawa Rodion, Hong Lu, dan Ryoshu menyamar sebagai detektif dan bersinggungan kembali dengan cabang Yurodiviye di T Corp. Di balik aksinya, Time Ripper ternyata merupakan Distortion gabungan dari orang-orang miskin yang frustrasi karena waktu hidup mereka terus diperas oleh sistem kelas T Corp."
+          "Di distrik yang warnanya sendiri disedot oleh Singularity T Corp, perbedaan kelas terlihat kasatmata: kaum berada membeli detik demi detik untuk memperpanjang hari mereka, sementara buruh di Backstreets bergerak lambat karena jatah waktu mereka terus diperas."
+        ]
+      },
+      {
+        "h": "Penyamaran detektif dan kembalinya Yurodiviye",
+        "p": [
+          "Penyelidikan membawa Rodion, Hong Lu, dan Ryoshu menyamar sebagai detektif. Di tengah pelacakan jejak Time Ripper, mereka kembali bersinggungan dengan cabang Yurodiviye di T Corp — gerakan revolusioner yang dulu pernah menjadi bagian dari hidup Rodion.",
+          "Di balik aksinya, Time Ripper ternyata merupakan Distortion gabungan dari orang-orang miskin yang frustrasi karena waktu hidup mereka terus diperas oleh sistem kelas T Corp. Mereka tidak sekadar mencuri waktu, melainkan menuntut balik detik-detik yang dirampas dari hidup mereka."
         ]
       },
       {
@@ -560,11 +729,26 @@ const CANTOS = [
       }
     ],
     "quote": "“Di distrik ini, orang miskin bahkan tidak memiliki detik yang cukup untuk menyesali hidupnya.”",
-    "song": null,
-    "songNote": null,
+    "song": "Timekilling Time",
+    "songNote": "Tema resmi Intervallo IV-1 di tengah distrik T Corp yang memajaki setiap detik.",
     "philosophy": [
       "Timekilling Time mengubah waktu — hal paling egaliter dalam pengalaman manusia — menjadi komoditas kelas sosial. Time Ripper lahir dari kemarahan yang sah terhadap ketimpangan, tetapi cara balas dendamnya hanya meniru logika perampasan yang ia benci.",
       "Bagi Rodion, episode ini menggemakan konflik terdalamnya sejak Canto II: ketakutan bahwa ia hanyalah orang biasa yang tak sanggup mengubah apa pun."
+    ],
+    "group": "intervallo",
+    "subtitle": "Pencurian Waktu di Distrik Monokrom",
+    "sinnerKey": "rodion",
+    "atmosphere": "clockwork",
+    "songArtist": "ProjectMoon Official",
+    "videoId": "Tn-0PjW5WfI",
+    "tracks": [
+      {
+        "title": "Timekilling Time",
+        "artist": "ProjectMoon Official",
+        "role": "Intervallo OST",
+        "videoId": "Tn-0PjW5WfI",
+        "note": "Tema resmi Intervallo IV-1 di tengah distrik T Corp yang memajaki setiap detik."
+      }
     ]
   },
   {
@@ -581,23 +765,45 @@ const CANTOS = [
         "h": "Gerbong sunyi dan Faust tanpa jaringan",
         "p": [
           "Demi menempuh perjalanan lintas distrik menuju P Corp dengan cepat, LCB menumpangi kereta WARP Express — di mana kapsul hibernasi kelas satu mestinya melindungi mereka dari kengerian ribuan tahun perjalanan ruang-waktu W Corp. Namun mereka terbangun lebih cepat di gerbong yang sudah dipenuhi penumpang hilang dan mayat yang diubah menjadi 'Bloodbag'.",
-          "Situasi makin genting ketika Faust mendadak terputus dari Gesellschaft (jaringan pengetahuan para Faust lintas dunia cermin). Untuk pertama kalinya, Faust harus berpikir dan mengambil keputusan sendirian tanpa suara-suara yang biasanya selalu memberinya jawaban."
+          "Situasi makin genting ketika Faust mendadak terputus dari Gesellschaft (jaringan pengetahuan para Faust lintas dunia cermin). Untuk pertama kalinya, Faust harus berpikir, meragu, dan mengambil keputusan sendirian tanpa suara-suara yang biasanya selalu memberinya jawaban."
         ]
       },
       {
-        "h": "Cassetti dan lepasnya Rocinante",
+        "h": "Cassetti dan kerajaan darah di dalam kereta",
         "p": [
-          "Dalang kekacauan di kereta adalah Cassetti, seorang Bloodfiend pelarian yang mencoba mendirikan 'kerajaan' kecil di dalam gerbong tertutup bersama Sasha. Ketika para Sinner terdesak, sepatu milik Don Quixote — Rocinante — terlepas, dan sosok di baliknya bangkit sebagai Bloodfiend tingkat tinggi bernama Sancho yang langsung menundukkan Cassetti dengan otoritas darah yang mengerikan.",
-          "Meski Don Quixote kembali seperti semula setelah sepatu itu dipasang lagi, rahasia terbesarnya telah retak terbuka di hadapan Dante — menjadi pintu masuk langsung menuju La Manchaland di Canto VII."
+          "Dalang kekacauan di kereta adalah Cassetti, seorang Bloodfiend pelarian yang mencoba mendirikan 'kerajaan' kecil di dalam gerbong tertutup bersama Sasha dan para Bloodbag hasil ubahannya. Terkurung di ruang tanpa waktu, Cassetti memperlakukan kereta WARP sebagai istana pribadi di mana ia bisa melarikan diri dari hierarki Bloodfiend aslinya.",
+          "Pertarungan di lorong sempit kereta menguras tenaga para Sinner karena setiap luka yang mereka terima justru memberi bahan bakar bagi kekuatan darah Cassetti."
+        ]
+      },
+      {
+        "h": "Lepasnya Rocinante dan bangkitnya Sancho",
+        "p": [
+          "Ketika para Sinner terdesak, sepatu milik Don Quixote — Rocinante — terlepas. Sosok di balik topeng ceria itu bangkit sebagai Bloodfiend tingkat tinggi bernama Sancho, yang langsung menundukkan Cassetti dengan otoritas darah yang mengerikan dan dingin.",
+          "Meski Don Quixote kembali seperti semula setelah sepatu itu dipasang lagi, rahasia terbesarnya telah retak terbuka di hadapan Dante dan seluruh tim — menjadi pintu masuk langsung menuju tragedi La Manchaland di Canto VII."
         ]
       }
     ],
     "quote": "“Ketika sepatu itu terlepas, mimpi tentang ksatria runtuh dan digantikan lapar yang jauh lebih tua.”",
-    "song": null,
-    "songNote": null,
+    "song": "Murder on the WARP Express Medley",
+    "songNote": "Medley tema Intervallo IV-2 di dalam kereta WARP yang terisolasi.",
     "philosophy": [
       "Murder on the WARP Express mempertemukan dua jenis ketergantungan: Faust yang baru merasakan rapuhnya berpikir sendiri tanpa Gesellschaft, dan Don Quixote yang identitas cerianya ternyata ditopang oleh penekanan diri yang ekstrem.",
       "Episode ini menunjukkan bahwa 'topeng' yang dipakai para Sinner bukan sekadar keanehan sifat, melainkan mekanisme bertahan hidup terhadap masa lalu yang terlalu berat."
+    ],
+    "group": "intervallo",
+    "subtitle": "Gerbong Sunyi & Bangkitnya Sancho",
+    "sinnerKey": "donquixote",
+    "atmosphere": "neon-warp",
+    "songArtist": "ProjectMoon / Studio EIM",
+    "videoId": "rJIXDZEMLX8",
+    "tracks": [
+      {
+        "title": "Murder on the WARP Express Medley",
+        "artist": "ProjectMoon / Studio EIM",
+        "role": "Intervallo OST",
+        "videoId": "rJIXDZEMLX8",
+        "note": "Medley tema Intervallo IV-2 di dalam kereta WARP yang terisolasi."
+      }
     ]
   },
   {
@@ -647,7 +853,21 @@ const CANTOS = [
       "Novel asli karya Cervantes sendiri sebenarnya adalah sebuah satir tentang seorang pria yang membaca terlalu banyak kisah kesatria, sampai kehilangan pijakan pada kenyataan — tetapi Limbus Company membalik pembacaan itu menjadi jauh lebih simpatik: <strong>mungkin memilih untuk terus percaya pada mimpi yang terasa 'mustahil', meski dunia mengatakan itu delusi belaka, sebenarnya adalah bentuk keberanian, bukan kegilaan.</strong>",
       "Judul lagu 'Hero' terasa ironis sekaligus tulus pada saat bersamaan: Sancho bukanlah pahlawan dalam pengertian konvensional — tidak ada monster besar yang dikalahkan demi menyelamatkan dunia — tetapi dia justru menjadi pahlawan bagi dirinya sendiri, dengan sadar memilih untuk mengangkat kembali nama dan mimpi itu, bukan lagi karena terpaksa mewarisinya, melainkan karena akhirnya dia benar-benar meyakininya sepenuh hati. Lagu ini merayakan momen ketika sebuah kewajiban berubah menjadi sebuah pilihan."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "Taman Hiburan Darah & Mimpi Sang Ksatria",
+    "sinnerKey": "donquixote",
+    "atmosphere": "carnival-sparks",
+    "songArtist": "Mili",
+    "tracks": [
+      {
+        "title": "Hero",
+        "artist": "Mili",
+        "role": "Main Theme",
+        "videoId": "ZuifkacZ0TA",
+        "note": "Tentang hancurnya sebuah mimpi — dan keberanian untuk bangkit mengejarnya lagi."
+      }
+    ]
   },
   {
     "id": "intervallo5a",
@@ -667,6 +887,13 @@ const CANTOS = [
         ]
       },
       {
+        "h": "Skala kekuatan, hierarki Sinner, dan agenda LCE",
+        "p": [
+          "Lewat serangkaian uji tempur dan evaluasi psikologis, Hohenheim memetakan siapa saja Sinner yang dulunya jauh lebih mematikan sebelum disetarakan oleh rantai kontrak Dante. Data ini memperjelas bahwa perusahaan tidak hanya melihat para Sinner sebagai petarung, tetapi juga sebagai subjek eksperimen jangka panjang.",
+          "Di sisi lain, ketegangan antara pendekatan dingin LCE dan ikatan personal yang mulai tumbuh di dalam bus LCB menjadi semakin nyata."
+        ]
+      },
+      {
         "h": "Distortion sang peneliti dan pelajaran tentang batas",
         "p": [
           "Eksperimen di fasilitas mendadak lepas kendali saat Hohenheim sendiri — yang diam-diam memikul rasa bersalah sebagai penyintas keruntuhan cabang L Corp lama — mengalami Distortion di hadapan para Sinner. Mereka harus menundukkannya di dalam arena uji sambil menahan gelombang Abnormality yang ikut bereaksi.",
@@ -680,7 +907,12 @@ const CANTOS = [
     "philosophy": [
       "LCB Regular Check-up menyingkap paradoks kontrak Dante: kelemahan yang membuat para Sinner kuat harus diturunkan skalanya justru menjadi alasan mereka belajar bergantung satu sama lain.",
       "Hohenheim menjadi cermin bagi para penyintas Wing lama — orang-orang yang selamat dari tragedi Lobotomy Corporation tetapi tak pernah benar-benar keluar dari rasa bersalahnya."
-    ]
+    ],
+    "group": "intervallo",
+    "subtitle": "Evaluasi LCE & Distorsi Hohenheim",
+    "sinnerKey": "faust",
+    "atmosphere": "clockwork",
+    "videoId": null
   },
   {
     "id": "intervallo5b",
@@ -696,7 +928,14 @@ const CANTOS = [
         "h": "Terjebak di Backstreets saat Night in the Backstreets",
         "p": [
           "Dalam perjalanan memasuki District 8 (wilayah H Corp) untuk menghadiri suksesi keluarga Hong Lu, LCB terjebak di kawasan Backstreets tepat ketika jam terlarang 'Night in the Backstreets' tiba — saat gelombang Sweeper keluar memburu dan melarutkan siapa pun yang berada di luar perlindungan bangunan resmi.",
-          "Di tengah kepungan yang nyaris mustahil ditahan, mereka berhadapan dengan intrik politik klan Hongyuan sejak langkah pertama. Serangan terencana dari pasukan pembunuh Heishou Pack menunjukkan bahwa kepulangan Hong Lu bukanlah reuni keluarga, melainkan jebakan berdarah."
+          "Di tengah kepungan yang nyaris mustahil ditahan tanpa perlindungan penuh, Dante dan para Sinner harus bertahan hidup di jalanan gelap yang berubah menjadi zona pembersihan massal."
+        ]
+      },
+      {
+        "h": "Serangan Heishou Pack dan intrik Hongyuan",
+        "p": [
+          "Belum sempat bernapas dari ancaman para Sweeper, mereka langsung berhadapan dengan intrik politik klan Hongyuan sejak langkah pertama. Serangan terencana dari pasukan pembunuh Heishou Pack menunjukkan bahwa kepulangan Hong Lu bukanlah reuni keluarga, melainkan jebakan berdarah.",
+          "Setiap gerakan Heishou Pack memperlihatkan bagaimana keluarga-keluarga besar di District 8 memperlakukan nyawa manusia sebagai pion yang bisa dibuang sebelum matahari terbit."
         ]
       },
       {
@@ -708,11 +947,26 @@ const CANTOS = [
       }
     ],
     "quote": "“Malam di Backstreets tidak menanyakan namamu; ia hanya menyapu siapa pun yang tak punya tempat berlindung.”",
-    "song": null,
-    "songNote": null,
+    "song": "Nocturnal Sweeping",
+    "songNote": "Tema resmi Intervallo V-2 di tengah malam Backstreets District 8.",
     "philosophy": [
       "Nocturnal Sweeping mempertemukan kengerian ekologis the City (para Sweeper) dengan kengerian politis keluarga besar: keduanya sama-sama menganggap nyawa individu sekadar residu yang bisa dibersihkan.",
       "Ketenangan Hong Lu di tengah bahaya bukan tanda keberanian biasa, melainkan gejala panjang dari seseorang yang sejak kecil diajari bahwa perasaannya tak punya hak untuk menentukan apa pun."
+    ],
+    "group": "intervallo",
+    "subtitle": "Malam Sweeper & Heishou Pack di District 8",
+    "sinnerKey": "honglu",
+    "atmosphere": "jade-mist",
+    "songArtist": "ProjectMoon Official",
+    "videoId": "LO9d25om1JM",
+    "tracks": [
+      {
+        "title": "Nocturnal Sweeping",
+        "artist": "ProjectMoon Official",
+        "role": "Intervallo OST",
+        "videoId": "LO9d25om1JM",
+        "note": "Tema resmi Intervallo V-2 di tengah malam Backstreets District 8."
+      }
     ]
   },
   {
@@ -758,7 +1012,7 @@ const CANTOS = [
       }
     ],
     "quote": "“Menyaksikan dalam diam bukanlah kedamaian — hanya penundaan dari rasa sakit yang sama.”",
-    "song": "Tian Tian",
+    "song": "TIAN TIAN",
     "songNote": "Menyertai proses Hong Lu menghadapi ingatan-ingatan yang selama ini dia bisukan.",
     "videoId": "szyPY8nbBF4",
     "philosophy": [
@@ -766,7 +1020,21 @@ const CANTOS = [
       "Ini kritik filosofis yang cukup tajam terhadap gagasan bahwa <strong>kepasifan sama artinya dengan kedamaian</strong>. Menyaksikan sesuatu dalam diam mungkin terasa aman secara emosional dalam jangka pendek, tetapi Canto ini justru menunjukkan bahwa hal itu hanya menunda rasa sakit yang sama, bukan benar-benar menghilangkannya — dan yang lebih penting lagi, kepasifan itu secara tidak sengaja membiarkan siklus kekerasan (yang sejak awal sudah direncanakan Jia Mu) terus berulang tanpa pernah dilawan.",
       "Lagu 'Tian Tian' menyertai proses Hong Lu ketika dia akhirnya berani menghadapi ingatan-ingatan yang selama ini sengaja dia bisukan — sebuah lagu yang menemani transisi dari sosok 'saksi yang pasrah' menjadi seseorang yang berani bertindak, dengan memberikan 'Cruel Mercy' kepada dalang sesungguhnya di balik penderitaan keluarganya. Temanya selaras dengan gagasan bahwa keberanian sejati kadang bukan soal tidak merasa takut sama sekali, melainkan soal akhirnya tetap bertindak meski rasa takut itu masih ada di dalam diri."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "Istana Hongyuan & Saksi yang Membisu",
+    "sinnerKey": "honglu",
+    "atmosphere": "jade-mist",
+    "songArtist": "Mili",
+    "tracks": [
+      {
+        "title": "TIAN TIAN",
+        "artist": "Mili",
+        "role": "Main Theme",
+        "videoId": "szyPY8nbBF4",
+        "note": "Menyertai proses Hong Lu menghadapi ingatan-ingatan yang selama ini dia bisukan."
+      }
+    ]
   },
   {
     "id": "intervallo6",
@@ -780,14 +1048,22 @@ const CANTOS = [
       {
         "h": "Tiga puluh hari untuk membuktikan diri",
         "p": [
-          "Setelah dewan Daguanyuan meragukan kelayakan Jia Xichun sebagai Hierarch, Sinclair membelanya dan Zigong meminta agar ia diberi kesempatan. Xichun mendapat waktu tiga puluh hari untuk berlatih, dengan ujian tanding setiap enam hari. Para Sinner bergantian mengajarinya strategi dan cara membaca orang; permainan petualangan yang dipandu Ishmael juga membantu Xichun, Sinclair, dan Ishmael menjadi lebih dekat.",
-          "Dalam prosesnya, Sinclair mengakui kepada Dante bahwa ia merasa dipilih sebagai murid Xichun sebagai kompensasi karena belum memenuhi harapan perusahaan. Xichun akhirnya menghadapi ujian yang ternyata jebakan, menyelamatkan diri dari Night Drifter, dan memperoleh dukungan untuk memimpin Hongyuan."
+          "Setelah dewan Daguanyuan meragukan kelayakan Jia Xichun sebagai Hierarch, Sinclair membelanya dan Zigong meminta agar ia diberi kesempatan. Xichun mendapat waktu tiga puluh hari untuk berlatih, dengan ujian tanding setiap enam hari melawan para kandidat dan penguji yang keras.",
+          "Para Sinner bergantian mengajarinya strategi, etiket politik, dan cara membaca niat orang lain. Permainan petualangan yang dipandu Ishmael juga membantu Xichun, Sinclair, dan Ishmael menjadi lebih dekat, meruntuhkan sekat kaku antara bangsawan Hongyuan dan para Sinner."
+        ]
+      },
+      {
+        "h": "Pengakuan Sinclair dan ujian yang ternyata jebakan",
+        "p": [
+          "Dalam prosesnya, Sinclair mengakui kepada Dante bahwa ia merasa dipilih sebagai pendamping Xichun sebagai kompensasi karena belum memenuhi harapan perusahaan. Keraguan dirinya kembali muncul, namun kali ini ia memilih tetap berdiri di sisi orang yang ia bela.",
+          "Xichun akhirnya menghadapi ujian penentuan yang ternyata merupakan jebakan politik. Dengan mengandalkan pelajaran dari para Sinner, ia berhasil menyelamatkan diri dari Night Drifter dan memperoleh dukungan resmi untuk memimpin Hongyuan."
         ]
       },
       {
         "h": "Sisipan 8.5-EX: Pilgrimage of Compassion",
         "p": [
-          "Cerita kolaborasi terbatas ini berlangsung setelah Spring Cultivation: LCB menyelidiki anomali di Iberia yang terhubung ke pintu dimensional, lalu bertemu dengan Doctor dan para operator Rhodes Island dari Arknights. Cerita ini memperluas tema perjalanan lintas dunia dan bantuan kepada orang asing; ia merupakan event khusus, bukan bagian bernomor dari Intervallo VI."
+          "Cerita kolaborasi terbatas ini berlangsung setelah Spring Cultivation: LCB menyelidiki anomali di Iberia yang terhubung ke pintu dimensional, lalu bertemu dengan Doctor dan para operator Rhodes Island dari Arknights.",
+          "Cerita ini memperluas tema perjalanan lintas dunia dan bantuan kepada orang asing yang terdampar di tengah krisis; ia merupakan event khusus, bukan bagian bernomor dari Intervallo VI."
         ]
       }
     ],
@@ -798,7 +1074,12 @@ const CANTOS = [
       "Xichun memperoleh kepercayaan bukan dengan menjadi paling kuat, melainkan dengan mendengar keberatan, menahan diri dari menghukum tanpa bukti, dan tetap bertindak saat orang yang ia sayangi dalam bahaya.",
       "Bagi Sinclair, masa latihan itu menunjukkan bahwa membantu seseorang tidak berarti mengendalikan hasil hidupnya. Ia bisa mendampingi Xichun tanpa mengetahui bagaimana perjalanannya sendiri akan berakhir."
     ],
-    "kind": "intervallo"
+    "kind": "intervallo",
+    "group": "intervallo",
+    "subtitle": "Tiga Puluh Hari Ujian Hierarch Hongyuan",
+    "sinnerKey": "sinclair",
+    "atmosphere": "jade-mist",
+    "videoId": null
   },
   {
     "id": "canto9",
@@ -838,7 +1119,7 @@ const CANTOS = [
       }
     ],
     "quote": "“S is not for sayonara. Will you forgive me at last?”",
-    "song": "Saikai",
+    "song": "SAIKAI",
     "songNote": "‘Reuni’ — pengakuan dan permintaan maaf yang datang terlambat, namun tetap bermakna.",
     "videoId": "h0djuhl97Kw",
     "philosophy": [
@@ -846,7 +1127,21 @@ const CANTOS = [
       "'SAIKAI' (再会) secara harfiah berarti <strong>'reuni'</strong> dalam bahasa Jepang. Liriknya membawa pesan paling tajam dari seluruh soundtrack Limbus Company: sebuah pengakuan bahwa <strong>'pengorbanan sebenarnya adalah jalan yang gampang'</strong> — menjauh atau menghilang 'demi kebaikan orang lain' pada kenyataannya sering kali hanyalah pelarian dari kerja yang jauh lebih sulit, yaitu kehadiran yang jujur dan penuh kerentanan. Ketiadaan tidak pernah benar-benar mengubah fakta yang sudah terlanjur terjadi.",
       "Ini kritik langsung terhadap apa yang sering disebut sebagai 'martyr complex' — pengorbanan diri yang dari luar terlihat begitu mulia, tetapi sebenarnya adalah cara menghindari tanggung jawab emosional yang jauh lebih berat. Rien, dalam permintaan maafnya, mengakui bahwa inilah kesalahannya yang sesungguhnya: memilih jarak, alih-alih tetap hadir untuk Ryoshu. Judul 'reuni' pun terasa ironis sekaligus indah pada saat bersamaan — pertemuan paling jujur di antara mereka justru datang tepat di ambang perpisahan permanen, sebuah gema dari pola yang konsisten muncul di banyak karakter tragis lainnya: kejujuran emosional yang paling murni sering kali baru muncul ketika semuanya sudah terlambat, tetapi itu tidak pernah membuatnya menjadi kurang bermakna."
     ],
-    "kind": "canto"
+    "kind": "canto",
+    "group": "canto",
+    "subtitle": "House of Spiders & Lukisan Neraka",
+    "sinnerKey": "ryoshu",
+    "atmosphere": "crimson-threads",
+    "songArtist": "Mili",
+    "tracks": [
+      {
+        "title": "SAIKAI",
+        "artist": "Mili",
+        "role": "Main Theme",
+        "videoId": "h0djuhl97Kw",
+        "note": "‘Reuni’ — pengakuan dan permintaan maaf yang datang terlambat, namun tetap bermakna."
+      }
+    ]
   },
   {
     "id": "intervallo7a",
@@ -858,16 +1153,24 @@ const CANTOS = [
     "sigil": "🧵",
     "sections": [
       {
-        "h": "Duka, pintu, dan kenangan",
+        "h": "Duka di markas dan kehendak di balik sarung pedang",
         "p": [
-          "Setelah serangan terhadap markas, para Sinner menghadiri pemakaman Marton dan para peneliti LCE yang gugur. Sinclair dibawa untuk pemeriksaan Sign-nya; Dante, Faust, Don Quixote, dan Ryoshu membantu Kira yang baru sadar setelah terluka di House of Spiders. Penelitian Hohenheim mengungkap bahwa sarung pedang Ryoshu menyimpan kehendak Araya.",
-          "Saat menjelajahi pintu-pintu Koridor, para Sinner berhadapan dengan kenangan pribadi: Gregor bertemu mantan rekan kerjanya, sementara Ryoshu menelusuri jejak putrinya. Mereka berdebat dengan Rufo, seorang Docent Fauvisme, tentang seni dan nilai pengalaman. Untuk membuka jalan keluar, Ryoshu memutuskan menggunakan Arayashiki dan menerima bahwa sebagian kenangan akan hilang, bukan lenyap selamanya."
+          "Setelah serangan terhadap markas, para Sinner menghadiri pemakaman Marton dan para peneliti LCE yang gugur. Suasana duka itu mengingatkan mereka bahwa setiap langkah menuju Golden Bough selalu meninggalkan korban di belakang layar.",
+          "Sinclair dibawa untuk pemeriksaan Sign-nya, sementara Dante, Faust, Don Quixote, dan Ryoshu membantu Kira yang baru sadar setelah terluka di House of Spiders. Penelitian Hohenheim mengungkap fakta penting bahwa sarung pedang Ryoshu menyimpan kehendak Araya."
+        ]
+      },
+      {
+        "h": "Pintu-pintu Koridor dan pertaruhan Arayashiki",
+        "p": [
+          "Saat menjelajahi pintu-pintu Koridor, para Sinner berhadapan dengan kenangan pribadi: Gregor bertemu bayangan mantan rekan kerjanya, sementara Ryoshu menelusuri jejak putrinya. Mereka juga berdebat dengan Rufo, seorang Docent Fauvisme, tentang seni dan nilai pengalaman.",
+          "Untuk membuka jalan keluar yang terkunci, Ryoshu memutuskan menggunakan Arayashiki dan menerima konsekuensi bahwa sebagian kenangannya akan hilang — bukan lenyap selamanya, melainkan tersimpan sebagai harga untuk terus melangkah."
         ]
       },
       {
         "h": "Keberangkatan menuju District 14",
         "p": [
-          "Ryoshu percaya kenangan yang dikorbankan masih bisa dipulihkan setelah Golden Bough terkumpul. Sebelum berpisah, Alan memperingatkan bahwa runtuhnya L Corp. dan W Corp. akan memicu perebutan bisnis baru. LCB meninggalkan Hongyuan dan menuju District 14, tujuan yang membuat Sinclair dan Gregor tegang."
+          "Ryoshu percaya kenangan yang dikorbankan masih bisa dipulihkan setelah Golden Bough terkumpul. Sebelum berpisah, Alan memperingatkan bahwa runtuhnya L Corp. dan W Corp. akan memicu perebutan kekuasaan dan bisnis baru di seluruh the City.",
+          "LCB meninggalkan Hongyuan dan bertolak menuju District 14 — tujuan yang seketika membuat Sinclair dan Gregor tegang karena bayang-bayang masa lalu mereka di wilayah N Corp."
         ]
       }
     ],
@@ -878,7 +1181,12 @@ const CANTOS = [
       "Twining Threads memandang ingatan sebagai sesuatu yang bisa berubah bentuk, tetapi hubungan tidak selalu hilang bersamanya. Ryoshu memilih kehilangan sebagian memori secara sadar; Gregor menemukan bahwa percakapan sederhana dapat meringankan beban lama.",
       "Duka di markas, masa lalu para Sinner, dan dampak kejatuhan Wing lama mulai membentuk konflik baru setelah mereka meninggalkan Hongyuan."
     ],
-    "kind": "intervallo"
+    "kind": "intervallo",
+    "group": "intervallo",
+    "subtitle": "Pemakaman Markas & Koridor Kenangan",
+    "sinnerKey": "ryoshu",
+    "atmosphere": "crimson-threads",
+    "videoId": null
   },
   {
     "id": "intervallo7b",
@@ -897,10 +1205,17 @@ const CANTOS = [
         ]
       },
       {
-        "h": "Kim, Aeng-du, dan akhir kasus",
+        "h": "Kim, Aeng-du, dan kebangkitan Volatile E.G.O",
         "p": [
-          "Di dalam Fathoms, Kim berhadapan dengan bayangan Im Gyeong-eop—versi dirinya yang menyerah pada keyakinan bahwa S Corp. tidak mungkin berubah. Aeng-du menolak membiarkannya menyerah. Kim menerima kegagalannya tanpa terus memikulnya sebagai hukuman, lalu membangkitkan Volatile E.G.O. Pertarungan itu mengungkap Docugrapher sebagai sumber Distortion dan menutup kasus.",
-          "Sesudah perpisahan dengan Kim, Aeng-du, dan Ezra, staf Pinframe N Corp. menangkap Meursault. Ia disebut mantan One Who Nails dan anggota tim pemeliharaan Grand Magasin Sisyphe yang kembali setelah diusir dari District 14. Para Sinner diberi tahu bahwa hukuman eksekusinya akan ditinjau kembali; penangkapan itu mengantar langsung ke Canto X."
+          "Di dalam Fathoms, Kim berhadapan dengan bayangan Im Gyeong-eop — versi dirinya yang menyerah pada keyakinan bahwa S Corp. tidak mungkin berubah. Aeng-du menolak membiarkannya menyerah pada keputusasaan itu.",
+          "Kim akhirnya menerima kegagalannya tanpa terus memikulnya sebagai hukuman abadi, lalu membangkitkan Volatile E.G.O. Pertarungan itu mengungkap Docugrapher sebagai sumber Distortion dan menutup kasus."
+        ]
+      },
+      {
+        "h": "Penangkapan Meursault dan gerbang menuju Canto X",
+        "p": [
+          "Sesudah perpisahan dengan Kim, Aeng-du, dan Ezra, staf Pinframe N Corp. menangkap Meursault. Ia disebut sebagai mantan One Who Nails dan anggota tim pemeliharaan Grand Magasin Sisyphe yang kembali setelah diusir dari District 14.",
+          "Para Sinner diberi tahu bahwa hukuman eksekusinya akan ditinjau kembali; penangkapan itu menutup Intervallo VII dan mengantar LCB langsung ke gerbang Canto X."
         ]
       }
     ],
@@ -911,7 +1226,12 @@ const CANTOS = [
       "Canned Experiences menawarkan jalan pintas untuk merasakan sesuatu tanpa menjalaninya. Docugrapher menolak anggapan bahwa pengalaman sehari-hari tak berarti, tetapi upaya memaksa orang lain mengakui nilai fotonya justru menjebaknya dalam Distortion.",
       "Kim menemukan arah bukan dengan menghapus kegagalannya, melainkan dengan mengakuinya dan bergerak lagi. Kisahnya berpasangan dengan Meursault yang dibawa kembali ke pengadilan."
     ],
-    "kind": "intervallo"
+    "kind": "intervallo",
+    "group": "intervallo",
+    "subtitle": "Foto Distorsi & Penangkapan Meursault",
+    "sinnerKey": "meursault",
+    "atmosphere": "solar-glare",
+    "videoId": null
   },
   {
     "id": "canto10",
@@ -961,10 +1281,25 @@ const CANTOS = [
     ],
     "quote": "“Apa bukti keberadaan ‘aku’ dalam hidup ini? Ingatan? Pengalaman? Bukan keduanya. Yang kupilih untuk kuterima… adalah saat ini.”",
     "song": "Rendezvous",
-    "songNote": "Waltz lambat karya Mili yang mengiringi tarian terakhir antara Meursault dan Jeanne di puncak Canto X. Alih-alih menawarkan jawaban mutlak di dunia yang absurd, lagu ini merayakan sikap anti-nihilis: terus menghela napas, jatuh, terluka, namun tetap mengulurkan tangan dan memilih berulang kali — karena justru dalam pengulangan itulah seseorang menjadi dirinya sendiri.",
+    "songNote": "Tema vokal Canto X yang mengiringi benturan antara tatapan penghakiman dan ketenangan Meursault.",
     "philosophy": [
       "Canto X adalah pembacaan ulang paling utuh atas absurdisme Albert Camus — memadukan L'Étranger, The Myth of Sisyphus, dan The Rebel (Cogito). Grand Magasin Sisyphe menawarkan dua pelarian palsu dari kecemasan eksistensial: Ataraxie yang membekukan keinginan agar tak ada rasa sakit, dan Bon Appétit yang menenggelamkan kekosongan dalam konsumsi tiada henti.",
       "Jawaban Meursault di Part III (Cogito) menolak keduanya: manusia memang tidak pernah punya jaminan mutlak bahwa persepsinya seratus persen benar, tetapi menyerahkan keputusan kepada institusi atau pengalaman buatan hanya mematikan diri sendiri. Dengan menerima beban batu Sisyphus secara sadar — terus mencoba, gagal, dan memilih lagi demi orang yang ia jangkau — Meursault menemukan makna justru di dalam 'saat ini'."
+    ],
+    "group": "canto",
+    "subtitle": "Pengadilan N Corp, Cogito & Matahari District 14",
+    "sinnerKey": "meursault",
+    "atmosphere": "solar-glare",
+    "songArtist": "Mili",
+    "videoId": "paIa7Iu3Lu4",
+    "tracks": [
+      {
+        "title": "Rendezvous",
+        "artist": "Mili",
+        "role": "Main Theme",
+        "videoId": "paIa7Iu3Lu4",
+        "note": "Tema vokal Canto X yang mengiringi benturan antara tatapan penghakiman dan ketenangan Meursault."
+      }
     ]
   }
 ];
@@ -1714,3 +2049,195 @@ const SINNER_PROFILES = {
     "certainty": "mixed"
   }
 };
+
+const SOUNDTRACKS = [
+  {
+    "id": "ost-prologue",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "In Hell We Live, Lament",
+    "artist": "Mili feat. KIHOW",
+    "chapterId": "prologue",
+    "videoId": "Ea8VCdy7LfM",
+    "note": "Tema pembuka Limbus Company"
+  },
+  {
+    "id": "ost-canto1",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "Pass On (Sarajinae) — Gregor Ver.",
+    "artist": "ProjectMoon Official",
+    "chapterId": "canto1",
+    "videoId": "SupBa5JJuO0",
+    "note": "Ending Canto I"
+  },
+  {
+    "id": "ost-canto2",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "Pass On (Sarajinae) — Rodion Ver.",
+    "artist": "Mili / ProjectMoon",
+    "chapterId": "canto2",
+    "videoId": "jbGYIP2IXCw",
+    "note": "Ending Canto II"
+  },
+  {
+    "id": "ost-canto3",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "Between Two Worlds",
+    "artist": "Mili",
+    "chapterId": "canto3",
+    "videoId": "lu8i-OyjLYk",
+    "note": "Boss Theme Canto III"
+  },
+  {
+    "id": "ost-canto4",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "Fly, My Wings",
+    "artist": "Mili",
+    "chapterId": "canto4",
+    "videoId": "_PSjoVXFGAQ",
+    "note": "Boss Theme Canto IV"
+  },
+  {
+    "id": "ost-canto5",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "Compass",
+    "artist": "Mili",
+    "chapterId": "canto5",
+    "videoId": "92E0X59wzeg",
+    "note": "Boss Theme Canto V"
+  },
+  {
+    "id": "ost-canto6",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "Through Patches of Violet",
+    "artist": "Mili",
+    "chapterId": "canto6",
+    "videoId": "G_JfKOjwzwo",
+    "note": "Boss Theme Canto VI"
+  },
+  {
+    "id": "ost-canto7",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "Hero",
+    "artist": "Mili",
+    "chapterId": "canto7",
+    "videoId": "ZuifkacZ0TA",
+    "note": "Boss Theme Canto VII"
+  },
+  {
+    "id": "ost-canto8",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "TIAN TIAN",
+    "artist": "Mili",
+    "chapterId": "canto8",
+    "videoId": "szyPY8nbBF4",
+    "note": "Boss Theme Canto VIII"
+  },
+  {
+    "id": "ost-canto9",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "SAIKAI",
+    "artist": "Mili",
+    "chapterId": "canto9",
+    "videoId": "h0djuhl97Kw",
+    "note": "Boss Theme Canto IX"
+  },
+  {
+    "id": "ost-canto10",
+    "era": "Limbus Company — Prolog & Canto",
+    "title": "Rendezvous",
+    "artist": "Mili",
+    "chapterId": "canto10",
+    "videoId": "paIa7Iu3Lu4",
+    "note": "Tema Canto X"
+  },
+  {
+    "id": "ost-int1",
+    "era": "Limbus Company — Intervallo",
+    "title": "Hell's Chicken Boss Battle Theme",
+    "artist": "ProjectMoon / Studio EIM",
+    "chapterId": "intervallo1",
+    "videoId": "Z_nhFWdbdDQ",
+    "note": "Intervallo I (3.5)"
+  },
+  {
+    "id": "ost-int3b",
+    "era": "Limbus Company — Intervallo",
+    "title": "Yield My Flesh to Claim Their Bones",
+    "artist": "ProjectMoon Official",
+    "chapterId": "intervallo3b",
+    "videoId": "CaFH0VX9yZE",
+    "note": "Intervallo III-2 (5.5)"
+  },
+  {
+    "id": "ost-int4a",
+    "era": "Limbus Company — Intervallo",
+    "title": "Timekilling Time",
+    "artist": "ProjectMoon Official",
+    "chapterId": "intervallo4a",
+    "videoId": "Tn-0PjW5WfI",
+    "note": "Intervallo IV-1 (6.5)"
+  },
+  {
+    "id": "ost-int4b",
+    "era": "Limbus Company — Intervallo",
+    "title": "Murder on the WARP Express Medley",
+    "artist": "ProjectMoon / Studio EIM",
+    "chapterId": "intervallo4b",
+    "videoId": "rJIXDZEMLX8",
+    "note": "Intervallo IV-2 (6.5)"
+  },
+  {
+    "id": "ost-int5b",
+    "era": "Limbus Company — Intervallo",
+    "title": "Nocturnal Sweeping",
+    "artist": "ProjectMoon Official",
+    "chapterId": "intervallo5b",
+    "videoId": "LO9d25om1JM",
+    "note": "Intervallo V-2 (7.5)"
+  },
+  {
+    "id": "ost-lc-2w",
+    "era": "Lobotomy Corporation",
+    "title": "Second Warning",
+    "artist": "ProjectMoon Official",
+    "chapterId": null,
+    "videoId": "pe3h62MrlPE",
+    "note": "Tema darurat klasik Lobotomy Corporation"
+  },
+  {
+    "id": "ost-lor-st",
+    "era": "Library of Ruina",
+    "title": "String Theocracy",
+    "artist": "Mili",
+    "chapterId": null,
+    "videoId": "zuKk6EVbtNc",
+    "note": "Tema pembuka Library of Ruina"
+  },
+  {
+    "id": "ost-lor-ga",
+    "era": "Library of Ruina",
+    "title": "Gone Angels",
+    "artist": "Mili",
+    "chapterId": null,
+    "videoId": "qh7CFsnfdpk",
+    "note": "Tema Roland / Black Silence"
+  },
+  {
+    "id": "ost-lor-il",
+    "era": "Library of Ruina",
+    "title": "Iron Lotus",
+    "artist": "Mili",
+    "chapterId": null,
+    "videoId": "LxduFWbbndE",
+    "note": "Tema Xiao — Floor of Philosophy"
+  },
+  {
+    "id": "ost-lor-cc",
+    "era": "Library of Ruina",
+    "title": "Children of the City",
+    "artist": "Mili",
+    "chapterId": null,
+    "videoId": "uzG5JFreTWQ",
+    "note": "Tema Yan — Index"
+  }
+];
